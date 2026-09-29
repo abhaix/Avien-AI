@@ -14,35 +14,39 @@ const Header = () => {
     return router.pathname.startsWith(path)
   }
 
-  // Automatically close mobile menu when route changes
   useEffect(() => {
     setOpen(false)
   }, [router.asPath])
 
-  // Automatically close mobile menu if screen resizes to desktop width
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 992) {
-        setOpen(false)
-      }
+      if (window.innerWidth > 992) setOpen(false)
     }
     window.addEventListener("resize", handleResize)
     return () => window.removeEventListener("resize", handleResize)
   }, [])
 
-  // Lock body scroll when mobile menu is open to prevent background scrolling
   useEffect(() => {
     if (open) {
       document.body.style.overflow = "hidden"
     } else {
       document.body.style.overflow = ""
     }
-    return () => {
-      document.body.style.overflow = ""
-    }
+    return () => { document.body.style.overflow = "" }
   }, [open])
 
   const closeMenu = () => setOpen(false)
+
+  const navLinks = (
+    <>
+      <Link href="/" className={isActive("/") ? "activeLink" : "navLink"} onClick={closeMenu}>Home</Link>
+      <Link href="/services" className={isActive("/services") ? "activeLink" : "navLink"} onClick={closeMenu}>Services</Link>
+      <Link href="/showcase" className={isActive("/showcase") ? "activeLink" : "navLink"} onClick={closeMenu}>Showcase</Link>
+      <Link href="/blogs" className={isActive("/blogs") ? "activeLink" : "navLink"} onClick={closeMenu}>Blog</Link>
+      <Link href="/agency" className={isActive("/agency") ? "activeLink" : "navLink"} onClick={closeMenu}>About</Link>
+      <a href="mailto:hello@avien.ai" className="button-primary header-cta" onClick={closeMenu}>Book Free Consultation</a>
+    </>
+  )
 
   return (
     <>
@@ -53,52 +57,9 @@ const Header = () => {
               <TitleLogo title="Avien" caption=" AI" className="logomin" />
             </Link>
           </div>
-
-          <nav className={`header-nav ${open ? "openMenu" : "closeMenu"}`}>
-            <Link
-              href="/"
-              className={isActive("/") ? "activeLink" : "navLink"}
-              onClick={closeMenu}
-            >
-              Home
-            </Link>
-            <Link
-              href="/services"
-              className={isActive("/services") ? "activeLink" : "navLink"}
-              onClick={closeMenu}
-            >
-              Services
-            </Link>
-            <Link
-              href="/showcase"
-              className={isActive("/showcase") ? "activeLink" : "navLink"}
-              onClick={closeMenu}
-            >
-              Showcase
-            </Link>
-            <Link
-              href="/blogs"
-              className={isActive("/blogs") ? "activeLink" : "navLink"}
-              onClick={closeMenu}
-            >
-              Blog
-            </Link>
-            <Link
-              href="/agency"
-              className={isActive("/agency") ? "activeLink" : "navLink"}
-              onClick={closeMenu}
-            >
-              About
-            </Link>
-            <a
-              href="mailto:hello@avien.ai"
-              className="button-primary header-cta"
-              onClick={closeMenu}
-            >
-              Book Free Consultation
-            </a>
+          <nav className="header-nav header-nav-desktop">
+            {navLinks}
           </nav>
-
           <button
             className="header-burger"
             onClick={() => setOpen(!open)}
@@ -110,13 +71,14 @@ const Header = () => {
         </div>
       </header>
 
-      {/* Backdrop overlay for mobile menu */}
       {open && (
-        <div
-          className="header-backdrop"
-          onClick={closeMenu}
-          aria-hidden="true"
-        />
+        <nav className="mobile-nav-overlay" aria-label="Mobile navigation">
+          {navLinks}
+        </nav>
+      )}
+
+      {open && (
+        <div className="header-backdrop" onClick={closeMenu} aria-hidden="true" />
       )}
     </>
   )

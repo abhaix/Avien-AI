@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 const TESTIMONIALS = [
   {
@@ -52,6 +52,7 @@ function easeInOutCubic(x) {
 }
 
 export default function Testimonial() {
+  const [isMobile, setIsMobile] = useState(false);
   const containerRef = useRef(null);
   const curtainLeftRef = useRef(null);
   const curtainRightRef = useRef(null);
@@ -62,6 +63,14 @@ export default function Testimonial() {
 
   const targetProgressRef = useRef(0);
   const currentProgressRef = useRef(0);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile, { passive: true });
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -82,8 +91,11 @@ export default function Testimonial() {
     const renderLoop = () => {
       const diff = targetProgressRef.current - currentProgressRef.current;
 
+      const isMobileScreen = typeof window !== "undefined" && window.innerWidth <= 768;
+      const lerpSpeed = isMobileScreen ? 0.22 : 0.065;
+
       if (Math.abs(diff) > 0.00001) {
-        currentProgressRef.current += diff * 0.065; // Smooth continuous inertia
+        currentProgressRef.current += diff * lerpSpeed;
       } else {
         currentProgressRef.current = targetProgressRef.current;
       }
@@ -172,7 +184,7 @@ export default function Testimonial() {
       ref={containerRef}
       id="testimonials-scroll-sequence"
       className="testimonials-section"
-      style={{ height: "500vh" }}
+      style={{ height: isMobile ? "320vh" : "500vh" }}
     >
       <div className="testimonials-sticky">
         {/* Seamless Single Image Split Curtain Half Panels */}

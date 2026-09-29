@@ -172,7 +172,7 @@ export default function CinematicHero() {
     <section
       id="avien-identity-sequence"
       className="scroll-cinematic-hero"
-      style={{ height: "420vh" }}
+      style={{ height: isMobile ? "300vh" : "420vh" }}
     >
       <div className="scroll-cinematic-hero__sticky">
         <div className="scroll-cinematic-hero__backdrop" />

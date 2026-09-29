@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 const PROCESS_STEPS = [
   {
@@ -88,10 +88,19 @@ function stepVisibility(progress, start, end) {
 }
 
 export default function ProcessSequence() {
+  const [isMobile, setIsMobile] = useState(false);
   const containerRef = useRef(null);
   const cardRefs = useRef([]);
   const targetProgressRef = useRef(0);
   const currentProgressRef = useRef(0);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile, { passive: true });
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -111,9 +120,11 @@ export default function ProcessSequence() {
     // Zero-Friction Direct DOM Mutation Loop
     const renderLoop = () => {
       const diff = targetProgressRef.current - currentProgressRef.current;
+      const isMobileScreen = typeof window !== "undefined" && window.innerWidth <= 768;
+      const lerpSpeed = isMobileScreen ? 0.22 : 0.08;
 
       if (Math.abs(diff) > 0.00001) {
-        currentProgressRef.current += diff * 0.08;
+        currentProgressRef.current += diff * lerpSpeed;
       } else {
         currentProgressRef.current = targetProgressRef.current;
       }
@@ -154,7 +165,7 @@ export default function ProcessSequence() {
       ref={containerRef}
       id="process-scroll-sequence"
       className="process-sequence"
-      style={{ height: "420vh" }}
+      style={{ height: isMobile ? "300vh" : "420vh" }}
     >
       <div className="process-sequence__sticky">
         {/* Header Title Bar */}

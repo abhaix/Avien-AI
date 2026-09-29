@@ -3913,7 +3913,7 @@
         overflow: hidden;
 
         .laser-progress {
-          width: 100%;
+          width: 100% !important;
           background: linear-gradient(to bottom, #ffffff 0%, #38bdf8 100%);
           border-radius: 4px;
           transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -4288,6 +4288,7 @@
       h2 {
         font-size: 2rem;
         font-weight: 800;
+        color: #ffffff;
         margin: 0.75rem 0 0.5rem;
       }
 

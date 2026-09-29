@@ -1,4 +1,15 @@
-header {
+/* ==========================================================================
+   Header / Navigation — Avien AI
+   Matches Header.js JSX classes exactly:
+   .site-header > .container > (.logo | .header-nav.header-nav-desktop | .header-burger)
+   .mobile-nav-overlay  — full-screen slide-down menu
+   .header-backdrop     — dim overlay behind open menu
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   STICKY HEADER BAR
+   -------------------------------------------------------------------------- */
+.site-header {
   position: sticky;
   top: 0;
   width: 100%;
@@ -18,216 +29,234 @@ header {
     max-width: 1320px;
     margin: 0 auto;
     padding: 0 24px;
+  }
 
-    @media (max-width: 768px) {
-      padding: 0 16px;
-    }
+  /* ---- Logo ---- */
+  .logo {
+    display: flex;
+    align-items: center;
+    z-index: 1001;
+    flex-shrink: 0;
 
-    .logo {
-      display: flex;
-      align-items: center;
-      z-index: 1001;
-
-      .title-logo {
-        font-size: clamp(1.35rem, 4vw, 2.1rem);
-        line-height: 1.1;
-        margin: 0;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: baseline;
-        user-select: none;
-        letter-spacing: -0.02em;
-
-        span {
-          font-size: inherit;
-        }
-      }
-    }
-
-    /* Desktop Navigation Bar */
-    .header-nav {
-      display: flex;
-      align-items: center;
-      gap: clamp(14px, 1.8vw, 32px);
-
-      a.navLink,
-      a.activeLink {
-        font-size: 0.92rem;
-        font-weight: 500;
-        color: rgba(255, 255, 255, 0.72);
-        transition: color 0.22s ease, transform 0.2s ease;
-        position: relative;
-        padding: 6px 2px;
-        white-space: nowrap;
-        text-decoration: none;
-
-        &:hover {
-          color: #ffffff;
-        }
-      }
-
-      .activeLink {
-        color: $green !important;
-        font-weight: 600;
-
-        &::after {
-          content: "";
-          position: absolute;
-          bottom: -2px;
-          left: 0;
-          width: 100%;
-          height: 2px;
-          background-color: $green;
-          border-radius: 2px;
-          box-shadow: 0 0 10px rgba($green, 0.65);
-        }
-      }
-
-      .header-cta {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 9px 22px;
-        font-size: 0.86rem;
-        font-weight: 600;
-        border-radius: 50px;
-        background: $green;
-        color: #030509 !important;
-        white-space: nowrap;
-        text-decoration: none;
-        box-shadow: 0 4px 16px rgba($green, 0.35);
-        transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-        cursor: pointer;
-        border: none;
-
-        &:hover {
-          transform: translateY(-1px);
-          box-shadow: 0 6px 22px rgba($green, 0.5);
-          opacity: 0.95;
-        }
-
-        &:active {
-          transform: translateY(0);
-        }
-      }
-    }
-
-    /* Hamburger Button (Mobile / Tablet) */
-    .header-burger {
-      display: none;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      color: #ffffff;
+    .title-logo {
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      line-height: 1.1;
+      margin: 0;
       cursor: pointer;
-      width: 42px;
-      height: 42px;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s ease;
-      z-index: 1001;
+      display: inline-flex;
+      align-items: baseline;
+      user-select: none;
+      letter-spacing: -0.02em;
+
+      span {
+        font-size: inherit;
+      }
+    }
+  }
+
+  /* ---- Desktop Navigation ---- */
+  .header-nav-desktop {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 1.6vw, 28px);
+
+    a.navLink,
+    a.activeLink {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+      transition: color 0.22s ease;
+      position: relative;
+      padding: 6px 2px;
+      white-space: nowrap;
+      text-decoration: none;
 
       &:hover {
-        background: rgba(255, 255, 255, 0.1);
-        border-color: rgba($green, 0.5);
-        color: $green;
+        color: #ffffff;
+      }
+    }
+
+    .activeLink {
+      color: $green !important;
+      font-weight: 600;
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: $green;
+        border-radius: 2px;
+        box-shadow: 0 0 10px rgba($green, 0.65);
+      }
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 20px;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 50px;
+      background: $green;
+      color: #030509 !important;
+      white-space: nowrap;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba($green, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      cursor: pointer;
+      border: none;
+
+      &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 22px rgba($green, 0.5);
+        opacity: 0.95;
       }
 
       &:active {
-        transform: scale(0.95);
+        transform: translateY(0);
       }
+    }
+  }
+
+  /* ---- Hamburger Button (hidden on desktop) ---- */
+  .header-burger {
+    display: none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    color: #ffffff;
+    cursor: pointer;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+    z-index: 1001;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba($green, 0.5);
+      color: $green;
+    }
+
+    &:active {
+      transform: scale(0.95);
     }
   }
 }
 
-/* Tablet & Mobile Screens (<= 992px) */
+/* --------------------------------------------------------------------------
+   MOBILE BREAKPOINT: Show burger, hide desktop nav (≤ 992px)
+   -------------------------------------------------------------------------- */
 @media screen and (max-width: 992px) {
-  header {
+  .site-header {
     padding: 12px 0;
 
-    .container {
-      .header-burger {
-        display: inline-flex !important;
-      }
+    .header-nav-desktop {
+      display: none !important;
+    }
 
-      .closeMenu {
-        display: none !important;
-      }
-
-      /* Animated slide-down menu */
-      .openMenu {
-        display: flex !important;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        width: 100%;
-        max-height: calc(100vh - 65px);
-        overflow-y: auto;
-        background: rgba(6, 10, 18, 0.98);
-        backdrop-filter: blur(24px);
-        -webkit-backdrop-filter: blur(24px);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
-        padding: 20px 20px 30px;
-        gap: 8px;
-        z-index: 1000;
-        animation: mobileMenuDrop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-
-        a.navLink,
-        a.activeLink {
-          display: flex;
-          align-items: center;
-          width: 100%;
-          padding: 12px 16px;
-          border-radius: 10px;
-          font-size: 1.05rem;
-          font-weight: 500;
-          color: rgba(255, 255, 255, 0.85);
-          transition: all 0.2s ease;
-          background: transparent;
-          text-decoration: none;
-
-          &:hover {
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.05);
-          }
-        }
-
-        .activeLink {
-          color: $green !important;
-          font-weight: 600;
-          background: rgba($green, 0.08) !important;
-          border-left: 3px solid $green;
-
-          &::after {
-            display: none !important;
-          }
-        }
-
-        .header-cta {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 100%;
-          padding: 13px 20px;
-          margin-top: 10px;
-          font-size: 0.98rem;
-          font-weight: 700;
-          border-radius: 10px;
-          background: $green;
-          color: #030509 !important;
-          text-align: center;
-          box-shadow: 0 4px 18px rgba($green, 0.4);
-          text-decoration: none;
-        }
-      }
+    .header-burger {
+      display: inline-flex !important;
     }
   }
 }
 
-/* Backdrop dim overlay */
+/* --------------------------------------------------------------------------
+   MOBILE NAV OVERLAY — Rendered outside <header> by Header.js
+   Slides down from below the sticky header bar.
+   -------------------------------------------------------------------------- */
+.mobile-nav-overlay {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 65px; /* aligns just below the sticky header */
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-height: calc(100vh - 65px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: rgba(6, 10, 18, 0.98);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+  padding: 20px 20px 36px;
+  gap: 6px;
+  z-index: 999;
+  animation: mobileMenuSlideDown 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  a.navLink,
+  a.activeLink {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 10px;
+    font-family: "Poppins", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.82);
+    transition: all 0.18s ease;
+    background: transparent;
+    text-decoration: none;
+    border-left: 3px solid transparent;
+
+    &:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+  }
+
+  .activeLink {
+    color: $green !important;
+    font-weight: 600;
+    background: rgba($green, 0.08) !important;
+    border-left-color: $green !important;
+
+    &::after {
+      display: none !important;
+    }
+  }
+
+  .header-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: 8px;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    border-radius: 10px;
+    background: $green;
+    color: #030509 !important;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba($green, 0.4);
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   BACKDROP DIM OVERLAY (behind open mobile menu)
+   -------------------------------------------------------------------------- */
 .header-backdrop {
   position: fixed;
   inset: 0;
@@ -238,10 +267,13 @@ header {
   animation: fadeInBackdrop 0.2s ease forwards;
 }
 
-@keyframes mobileMenuDrop {
+/* --------------------------------------------------------------------------
+   KEYFRAME ANIMATIONS
+   -------------------------------------------------------------------------- */
+@keyframes mobileMenuSlideDown {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-10px);
   }
   to {
     opacity: 1;
@@ -255,5 +287,44 @@ header {
   }
   to {
     opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SMALL SCREEN TUNING — Compact hamburger zone on tiny phones
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 380px) {
+  .site-header {
+    padding: 10px 0;
+
+    .container {
+      padding: 0 14px;
+    }
+
+    .logo .title-logo {
+      font-size: 1.25rem;
+    }
+
+    .header-burger {
+      width: 38px;
+      height: 38px;
+    }
+  }
+
+  .mobile-nav-overlay {
+    top: 61px;
+    max-height: calc(100vh - 61px);
+    padding: 16px 14px 30px;
+
+    a.navLink,
+    a.activeLink {
+      font-size: 1rem;
+      padding: 12px 14px;
+    }
+
+    .header-cta {
+      padding: 12px 16px;
+      font-size: 0.92rem;
+    }
   }
 }

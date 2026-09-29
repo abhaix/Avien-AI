@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiOutlineArrowRight, HiOutlineCheck, HiX } from "react-icons/hi";
@@ -133,32 +133,56 @@ const Services = () => {
   const [selectedService, setSelectedService] = useState(null);
   const [inquirySubmitted, setInquirySubmitted] = useState(false);
   const [formState, setFormState] = useState({ name: "", email: "", phone: "", message: "" });
+  const activeTabRef = useRef(null);
 
-  // IntersectionObserver to auto-update active sticky nav item as user scrolls
+  // Real-time 60fps scroll position sync across all devices
   useEffect(() => {
-    const observerOptions = {
-      root: null,
-      rootMargin: "-20% 0px -40% 0px",
-      threshold: 0.2,
-    };
+    let rafId = null;
 
-    const handleIntersect = (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveId(entry.target.id);
+    const handleScroll = () => {
+      const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+      const targetOffset = 180;
+
+      let currentId = SERVICES_LIST[0].id;
+      for (let i = 0; i < SERVICES_LIST.length; i++) {
+        const el = document.getElementById(SERVICES_LIST[i].id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= targetOffset) {
+            currentId = SERVICES_LIST[i].id;
+          }
         }
-      });
+      }
+
+      setActiveId((prev) => (prev !== currentId ? currentId : prev));
+      rafId = null;
     };
 
-    const observer = new IntersectionObserver(handleIntersect, observerOptions);
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(handleScroll);
+      }
+    };
 
-    SERVICES_LIST.forEach((service) => {
-      const el = document.getElementById(service.id);
-      if (el) observer.observe(el);
-    });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    handleScroll();
 
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
+
+  // Smoothly center the active tab horizontally on mobile and tablet as you scroll
+  useEffect(() => {
+    if (activeTabRef.current && typeof window !== "undefined" && window.innerWidth <= 1024) {
+      activeTabRef.current.scrollIntoView({
+        behavior: "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+    }
+  }, [activeId]);
 
   const scrollToSection = (id) => {
     setActiveId(id);
@@ -230,6 +254,7 @@ const Services = () => {
                   className="laser-progress"
                   style={{
                     height: `${((activeIndex + 1) / SERVICES_LIST.length) * 100}%`,
+                    width: `${((activeIndex + 1) / SERVICES_LIST.length) * 100}%`,
                   }}
                 />
               </div>
@@ -241,6 +266,7 @@ const Services = () => {
                   return (
                     <button
                       key={service.id}
+                      ref={isActive ? activeTabRef : null}
                       onClick={() => scrollToSection(service.id)}
                       className={`sidebar-item ${isActive ? "active" : ""}`}
                     >
@@ -279,7 +305,7 @@ const Services = () => {
                 className="scroll-card"
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-150px" }}
+                viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               >
                 {/* Background Watermark Number */}
