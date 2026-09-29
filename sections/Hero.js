@@ -1,0 +1,170 @@
+import { useState, useEffect } from "react";
+import { home } from "@/assets/data/dummydata";
+import Banner from "@/components/Banner";
+import Expertise from "@/components/Expertise";
+import ShowCase from "@/components/ShowCase";
+import Testimonial from "@/components/Testimonial";
+import { Title, TitleLogo, TitleSm } from "@/components/common/Title";
+import { BlogCard, Brand } from "@/components/router";
+import React from "react";
+import { motion } from "framer-motion";
+
+import CinematicHero from "@/components/CinematicHero";
+import ProcessSequence from "@/components/ProcessSequence";
+import WhoWeAre from "@/components/WhoWeAre";
+
+const TECH_PARTNERS = [
+  ["React", "Next.js"],
+  ["TypeScript", "Node.js"],
+  ["Python", "PyTorch"],
+  ["LLM & AI", "LangChain"],
+  ["Machine Learning", "n8n"],
+  ["Supabase", "PostgreSQL"],
+  ["AWS", "Docker"],
+  ["OpenAI / RAG", "FastAPI"],
+];
+
+const Hero = () => {
+  const [blogs, setBlogs] = useState([]);
+  const [flippedCards, setFlippedCards] = useState({});
+
+  useEffect(() => {
+    fetch("/api/blogs")
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) {
+          const sortedBlogs = data.sort((a, b) => new Date(b.date) - new Date(a.date));
+          setBlogs(sortedBlogs.slice(0, 2));
+        }
+      })
+      .catch((error) => console.error("Error fetching blogs:", error));
+  }, []);
+
+  // Automated sequential auto-flip loop across all cards
+  useEffect(() => {
+    let currentIndex = 0;
+    let timer = null;
+
+    const stepFlip = () => {
+      if (currentIndex < TECH_PARTNERS.length) {
+        const idx = currentIndex;
+        setFlippedCards((prev) => ({
+          ...prev,
+          [idx]: !prev[idx],
+        }));
+        currentIndex++;
+        // 1.5 second interval between each card flipping from first to last
+        timer = setTimeout(stepFlip, 200);
+      } else {
+        // After the last card flips, wait 2 seconds before starting next cycle from first card
+        timer = setTimeout(() => {
+          currentIndex = 0;
+          stepFlip();
+        }, 2000);
+      }
+    };
+
+    timer = setTimeout(stepFlip, 1500);
+
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
+  }, []);
+
+  return (
+    <>
+      {/* ✅ Hero Section with Scroll Sequence */}
+      <CinematicHero />
+
+      {/* ✅ Technologies Partner Grid Section */}
+      <section className="section gr">
+        <div className="spacer-xxl"></div>
+
+        <div className="container">
+          <div className="bottom-grid _1 grd">
+            <p className="top-text">(Technologies)</p>
+            <div className="circle-divider"></div>
+            <p className="top-text">2011-26©</p>
+            <div className="circle-divider"></div>
+          </div>
+
+          <div className="margin-50">
+            <div className="partner-grid">
+              {TECH_PARTNERS.map(([front, back], index) => {
+                const isFlipped = Boolean(flippedCards[index]);
+                return (
+                  <div className="partner-card" key={index}>
+                    <div className="card-container">
+                      <div
+                        className={`card-wrapper _0${index + 1} ${isFlipped ? "is-flipped" : ""}`}
+                        onClick={() =>
+                          setFlippedCards((prev) => ({
+                            ...prev,
+                            [index]: !prev[index],
+                          }))
+                        }
+                      >
+                        <div className="card-side">
+                          <div className="front-logo">
+                            <span>{front}</span>
+                          </div>
+                        </div>
+
+                        <div className="card-side is-back">
+                          <div className="back-logo">
+                            <span>{back}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        <div className="spacer-xxl"></div>
+      </section>
+
+      {/* ✅ Our Work - Scroll Showcase Sequence */}
+      <ProcessSequence />
+
+      {/* ✅ Who We Are Section */}
+      <WhoWeAre />
+
+      {/* ✅ Services / Our Expertise Scroll Section */}
+      <Expertise />
+
+      {/* ✅ Banner Section */}
+      <motion.section
+        className="banner-section"
+        initial={{ opacity: 0, x: -100 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        transition={{ duration: 1 }}
+        viewport={{ once: true }}
+      >
+        <Banner />
+      </motion.section>
+
+      {/* ✅ WHAT CLIENTS SAY ABOUT OUR WORK (Testimonial 3D Scroll Sequence) */}
+      <Testimonial />
+
+      {/* ✅ Selected Cases (ShowCase) */}
+      <motion.section
+        className="showcase-section"
+        initial={{ opacity: 0, scale: 0.9 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1 }}
+        viewport={{ once: true }}
+      >
+        <ShowCase />
+      </motion.section>
+
+      {/* ✅ Blog / Latest News & Articles Section */}
+      <BlogCard blogs={blogs} />
+    </>
+  );
+};
+
+export default Hero;
