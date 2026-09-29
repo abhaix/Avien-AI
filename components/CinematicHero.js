@@ -45,7 +45,7 @@ function clamp(value, min = 0, max = 1) {
 
 function currentFrameSrc(index) {
   const frameNumber = Math.min(240, Math.max(1, index + 30));
-  return `/Extracted_Frames/frame_${String(frameNumber).padStart(4, "0")}.png`;
+  return `/Extracted_Frames_WebP/frame_${String(frameNumber).padStart(4, "0")}.webp`;
 }
 
 function rangeProgress(progress, start, end) {
