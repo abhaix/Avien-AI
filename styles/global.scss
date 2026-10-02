@@ -829,6 +829,28 @@
 
   &__logo-wrap {
     margin-bottom: 1.2rem;
+
+    .footer-logo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .footer-logo-icon {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.45));
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+    }
+
+    &:hover .footer-logo-icon {
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.75));
+    }
   }
 
   &__desc {
@@ -2718,7 +2740,7 @@
   bottom: 0;
   width: 50%;
   z-index: 25;
-  background-image: url("/images/testimonial_curtain.jpg");
+  background-image: url("/images/testimonial_curtain.webp");
   background-size: 200% 100%;
   will-change: transform;
   backface-visibility: hidden;

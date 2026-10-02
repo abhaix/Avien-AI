@@ -38,6 +38,28 @@
     z-index: 1001;
     flex-shrink: 0;
 
+    .site-logo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .site-logo-icon {
+      height: 42px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.45));
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+    }
+
+    &:hover .site-logo-icon {
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.75));
+    }
+
     .title-logo {
       font-size: clamp(1.35rem, 3vw, 2rem);
       line-height: 1.1;
@@ -303,6 +325,10 @@
 
     .logo .title-logo {
       font-size: 1.25rem;
+    }
+
+    .site-logo-icon {
+      height: 34px;
     }
 
     .header-burger {

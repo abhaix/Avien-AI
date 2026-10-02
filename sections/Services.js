@@ -1,8 +1,14 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiOutlineArrowRight, HiOutlineCheck, HiX } from "react-icons/hi";
 import { HiArrowUpRight } from "react-icons/hi2";
+
+const ServiceInquiryModal = dynamic(
+  () => import("@/components/ServiceInquiryModal"),
+  { ssr: false }
+);
 
 const SERVICES_LIST = [
   {
@@ -11,7 +17,7 @@ const SERVICES_LIST = [
     tag: "ENGINEERING",
     title: "Web Architecture & Full-Stack Development",
     subtitle: "High-performance web applications, Next.js architecture, & bespoke UI design.",
-    cover: "/images/e1.jpeg",
+    cover: "/images/e1.webp",
     description:
       "We design and build fast, responsive, and secure web applications tailored for modern brands. From complex web applications and SaaS dashboards to marketing portals, our engineering prioritizes speed, clean code, and intuitive user experiences.",
     deliverables: [
@@ -30,7 +36,7 @@ const SERVICES_LIST = [
     tag: "ARTIFICIAL INTELLIGENCE",
     title: "AI Solutions & Autonomous Workflows",
     subtitle: "Custom generative AI pipelines, RAG document search, & automated agent workflows.",
-    cover: "/images/llm.jpeg",
+    cover: "/images/llm.webp",
     description:
       "Empower your operations with custom AI models, intelligent document retrieval systems (RAG), and automated workflows. We help businesses integrate practical artificial intelligence to eliminate repetitive manual tasks and enhance decision-making.",
     deliverables: [
@@ -49,7 +55,7 @@ const SERVICES_LIST = [
     tag: "RESEARCH & ACADEMIA",
     title: "Master's & PhD Academic Paper Consultation",
     subtitle: "Technical research paper support, algorithm implementation, & paper formatting.",
-    cover: "/images/e5_academic.jpg",
+    cover: "/images/e5_academic.webp",
     description:
       "Comprehensive technical assistance for Master's thesis and PhD research papers in AI, Machine Learning, Computer Science, and Data Science. We provide algorithm coding, experimental benchmark evaluation, dataset modeling, and publication formatting.",
     deliverables: [
@@ -68,7 +74,7 @@ const SERVICES_LIST = [
     tag: "GROWTH",
     title: "Digital Marketing & Performance Growth",
     subtitle: "Data-driven marketing campaigns, technical SEO, & conversion optimization.",
-    cover: "/images/e2.jpeg",
+    cover: "/images/e2.webp",
     description:
       "Grow your brand visibility and user acquisition with structured digital marketing strategies. We combine search engine optimization, performance ad management, and conversion rate optimization to turn visitors into long-term clients.",
     deliverables: [
@@ -87,7 +93,7 @@ const SERVICES_LIST = [
     tag: "COMMERCE",
     title: "E-Commerce Engineering & Digital Stores",
     subtitle: "Custom digital storefronts, subscription platforms, & payment gateway integration.",
-    cover: "/images/e3.jpeg",
+    cover: "/images/e3.webp",
     description:
       "Build high-converting online stores with fast checkout flows, automated inventory tracking, and custom payment integrations. We engineer e-commerce solutions built to handle peak traffic without compromising speed.",
     deliverables: [
@@ -106,7 +112,7 @@ const SERVICES_LIST = [
     tag: "CREATIVE & BRAND",
     title: "Branding & Visual Identity Systems",
     subtitle: "Distinctive brand identity, UI component systems, & visual design assets.",
-    cover: "/images/e4.jpeg",
+    cover: "/images/e4.webp",
     description:
       "Establish a strong, cohesive visual presence. We design visual identity systems, modern UI component libraries, digital brand guidelines, and visual graphics that communicate clarity and trust.",
     deliverables: [
@@ -319,7 +325,12 @@ const Services = () => {
 
                 {/* Media Showcase Banner */}
                 <div className="card-media">
-                  <img src={service.cover} alt={service.title} />
+                  <img
+                    src={service.cover}
+                    alt={service.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <div className="card-media__badge">
                     Est. Timeline: <strong>{service.timeline}</strong>
                   </div>
@@ -421,101 +432,17 @@ const Services = () => {
         </div>
       </div>
 
-      {/* Inquiry Modal */}
-      <AnimatePresence>
-        {selectedService && (
-          <motion.div
-            className="scroll-modal-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedService(null)}
-          >
-            <motion.div
-              className="scroll-modal-card"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 30 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                className="scroll-modal-close"
-                onClick={() => setSelectedService(null)}
-                aria-label="Close"
-              >
-                <HiX />
-              </button>
-
-              {inquirySubmitted ? (
-                <div className="inquiry-success">
-                  <h3>Inquiry Received</h3>
-                  <p>
-                    Thank you. We have received your request regarding <strong>{selectedService.title}</strong>. Our lead engineer will contact you shortly.
-                  </p>
-                </div>
-              ) : (
-                <div className="inquiry-modal-content">
-                  <div className="modal-header-block">
-                    <span className="modal-tag">[{selectedService.tag}]</span>
-                    <h2>{selectedService.title}</h2>
-                    <p>{selectedService.subtitle}</p>
-                  </div>
-
-                  <form onSubmit={handleInquirySubmit} className="scroll-form">
-                    <div className="form-row">
-                      <div className="form-group">
-                        <label>YOUR NAME</label>
-                        <input
-                          type="text"
-                          required
-                          placeholder="Jane Doe"
-                          value={formState.name}
-                          onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                        />
-                      </div>
-                      <div className="form-group">
-                        <label>EMAIL ADDRESS</label>
-                        <input
-                          type="email"
-                          required
-                          placeholder="jane@example.com"
-                          value={formState.email}
-                          onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="form-group">
-                      <label>PHONE / WHATSAPP (OPTIONAL)</label>
-                      <input
-                        type="tel"
-                        placeholder="+1 (555) 000-0000"
-                        value={formState.phone}
-                        onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
-                      />
-                    </div>
-
-                    <div className="form-group">
-                      <label>PROJECT NOTES / REQUIREMENTS</label>
-                      <textarea
-                        rows={4}
-                        placeholder="Briefly describe your scope or timeline..."
-                        value={formState.message}
-                        onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                      />
-                    </div>
-
-                    <button type="submit" className="scroll-submit-btn">
-                      <span>Submit Inquiry</span>
-                      <HiArrowUpRight />
-                    </button>
-                  </form>
-                </div>
-              )}
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Inquiry Modal (Dynamically Loaded) */}
+      {selectedService && (
+        <ServiceInquiryModal
+          selectedService={selectedService}
+          onClose={() => setSelectedService(null)}
+          inquirySubmitted={inquirySubmitted}
+          formState={formState}
+          setFormState={setFormState}
+          handleInquirySubmit={handleInquirySubmit}
+        />
+      )}
     </section>
   );
 };

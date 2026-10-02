@@ -2,6 +2,7 @@ import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { HiOutlineSearch, HiX } from "react-icons/hi";
+import { fetchWithCache } from "@/lib/apiCache";
 
 // Categories configured for the editorial journal
 const CATEGORIES = [
@@ -17,8 +18,7 @@ const Blog = () => {
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
-    fetch("/api/blogs")
-      .then((res) => res.json())
+    fetchWithCache("/api/blogs")
       .then((data) => {
         setBlogs(Array.isArray(data) ? data : []);
       })
@@ -110,7 +110,7 @@ const Blog = () => {
                 <Link href={`/blogs/${popularLead.id}`} className="popular-lead-link">
                   <div className="lead-image-frame">
                     <img
-                      src={popularLead.cover || "/images/llm.jpeg"}
+                      src={popularLead.cover || "/images/llm.webp"}
                       alt={popularLead.title}
                       className="lead-img"
                     />
@@ -255,7 +255,7 @@ const Blog = () => {
                     {/* 16:9 Media Frame */}
                     <div className="grid-media-frame">
                       <img
-                        src={item.cover || "/images/llm.jpeg"}
+                        src={item.cover || "/images/llm.webp"}
                         alt={item.title}
                         className="grid-img"
                       />

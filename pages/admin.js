@@ -4,10 +4,14 @@ import { auth, db } from "../lib/firebase";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { collection, getDocs, updateDoc, doc, deleteDoc } from "firebase/firestore";
 
+import { fetchWithCache, invalidateCache } from "../lib/apiCache";
+
+let cachedPhoneNumbers = null;
+
 const Admin = () => {
   const router = useRouter();
   const [blogs, setBlogs] = useState([]);
-  const [phoneNumbers, setPhoneNumbers] = useState([]);
+  const [phoneNumbers, setPhoneNumbers] = useState(cachedPhoneNumbers || []);
   const [formData, setFormData] = useState({
     title: "",
     cover: "",
@@ -30,27 +34,31 @@ const Admin = () => {
     return () => unsubscribe();
   }, [router]);
 
-  // ✅ Fetch Blogs
+  // ✅ Fetch Blogs with in-memory caching
   useEffect(() => {
-    fetch("/api/blogs")
-      .then((res) => res.json())
+    fetchWithCache("/api/blogs")
       .then((data) => {
         if (Array.isArray(data)) setBlogs(data);
       })
       .catch(console.error);
   }, []);
 
-  // ✅ Fetch Phone Numbers (after user login)
+  // ✅ Fetch Phone Numbers (cached to avoid repeated Firestore queries)
   useEffect(() => {
     if (!user) return;
 
     async function fetchNumbers() {
+      if (cachedPhoneNumbers) {
+        setPhoneNumbers(cachedPhoneNumbers);
+        return;
+      }
       try {
         const querySnapshot = await getDocs(collection(db, "phoneNumbers"));
         const numbers = querySnapshot.docs.map((doc) => ({
           id: doc.id,
           ...doc.data(),
         }));
+        cachedPhoneNumbers = numbers;
         setPhoneNumbers(numbers);
       } catch (error) {
         console.error("Error fetching numbers:", error);
@@ -81,6 +89,8 @@ const Admin = () => {
           : [...prev, newBlog]
       );
 
+      invalidateCache("/api/blogs");
+
       setFormData({
         title: "",
         cover: "",
@@ -105,7 +115,10 @@ const Admin = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id }),
       });
-      if (res.ok) setBlogs((prev) => prev.filter((b) => b.id !== id));
+      if (res.ok) {
+        invalidateCache("/api/blogs");
+        setBlogs((prev) => prev.filter((b) => b.id !== id));
+      }
     } catch (error) {
       console.error(error);
     }
@@ -116,9 +129,11 @@ const Admin = () => {
     try {
       const docRef = doc(db, "phoneNumbers", id);
       await updateDoc(docRef, { status: newStatus });
-      setPhoneNumbers((prev) =>
-        prev.map((num) => (num.id === id ? { ...num, status: newStatus } : num))
-      );
+      setPhoneNumbers((prev) => {
+        const updated = prev.map((num) => (num.id === id ? { ...num, status: newStatus } : num));
+        cachedPhoneNumbers = updated;
+        return updated;
+      });
     } catch (error) {
       console.error(error);
     }
@@ -128,7 +143,11 @@ const Admin = () => {
   const deletePhoneNumber = async (id) => {
     try {
       await deleteDoc(doc(db, "phoneNumbers", id));
-      setPhoneNumbers((prev) => prev.filter((num) => num.id !== id));
+      setPhoneNumbers((prev) => {
+        const updated = prev.filter((num) => num.id !== id);
+        cachedPhoneNumbers = updated;
+        return updated;
+      });
     } catch (error) {
       console.error(error);
     }

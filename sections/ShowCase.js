@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   HiGlobeAlt,
@@ -9,6 +10,10 @@ import {
   HiChevronDown,
 } from "react-icons/hi";
 import { HiArrowUpRight } from "react-icons/hi2";
+
+const TechSpecsModal = dynamic(() => import("@/components/TechSpecsModal"), {
+  ssr: false,
+});
 
 const SHOWCASE_PROJECTS = [
   {
@@ -20,8 +25,8 @@ const SHOWCASE_PROJECTS = [
     year: "2024",
     category: "Industrial & Precision",
     categorySlug: "industrial",
-    cover: "/images/khodiyar_cover.png",
-    chip: "/images/cyber_chip_1.png",
+    cover: "/images/khodiyar_cover.webp",
+    chip: "/images/cyber_chip_1.webp",
     link: "https://khodiyar-theta.vercel.app/index.html",
     domain: "khodiyar-theta.vercel.app",
     tagline: "Industrial Machinery & Precision Engineering Web Platform",
@@ -43,8 +48,8 @@ const SHOWCASE_PROJECTS = [
     year: "2024",
     category: "Fintech & SaaS",
     categorySlug: "fintech",
-    cover: "/images/trading-demo_cover.png",
-    chip: "/images/cyber_chip_3.png",
+    cover: "/images/trading-demo_cover.webp",
+    chip: "/images/cyber_chip_3.webp",
     link: "https://trading-demo-website.vercel.app/",
     domain: "trading-demo-website.vercel.app",
     tagline: "Algorithmic Market Analytics & Real-Time Trading Interface",
@@ -66,8 +71,8 @@ const SHOWCASE_PROJECTS = [
     year: "2024",
     category: "Fintech & SaaS",
     categorySlug: "fintech",
-    cover: "/images/startup-launch_cover.png",
-    chip: "/images/cyber_chip_4.png",
+    cover: "/images/startup-launch_cover.webp",
+    chip: "/images/cyber_chip_4.webp",
     link: "https://startup-launch-page.vercel.app/",
     domain: "startup-launch-page.vercel.app",
     tagline: "High-Conversion SaaS Launch & Beta Waitlist Ecosystem",
@@ -89,8 +94,8 @@ const SHOWCASE_PROJECTS = [
     year: "2024",
     category: "Luxury E-Commerce",
     categorySlug: "commerce",
-    cover: "/images/thecheeseatelier.png",
-    chip: "/images/cyber_chip_1.png",
+    cover: "/images/thecheeseatelier.webp",
+    chip: "/images/cyber_chip_1.webp",
     link: "https://thecheeseatelier.com/",
     domain: "thecheeseatelier.com",
     tagline: "Artisanal Culinary Brand & Digital Storefront",
@@ -112,8 +117,8 @@ const SHOWCASE_PROJECTS = [
     year: "2024",
     category: "Luxury E-Commerce",
     categorySlug: "commerce",
-    cover: "/images/Casa_botanical.png",
-    chip: "/images/cyber_chip_3.png",
+    cover: "/images/Casa_botanical.webp",
+    chip: "/images/cyber_chip_3.webp",
     link: "https://www.casabotanical.com/",
     domain: "casabotanical.com",
     tagline: "Botanical Living & Curated Greenery Lifestyle Store",
@@ -135,8 +140,8 @@ const SHOWCASE_PROJECTS = [
     year: "2024",
     category: "Athletics & Education",
     categorySlug: "health",
-    cover: "/images/devasgym_cover.png",
-    chip: "/images/cyber_chip_4.png",
+    cover: "/images/devasgym_cover.webp",
+    chip: "/images/cyber_chip_4.webp",
     link: "https://gym-demo-delta.vercel.app/devasgym.html",
     domain: "gym-demo-delta.vercel.app/devasgym",
     tagline: "High-Energy Athletic Training & Member Portal",
@@ -158,8 +163,8 @@ const SHOWCASE_PROJECTS = [
     year: "2024",
     category: "Athletics & Education",
     categorySlug: "health",
-    cover: "/images/fitnessone_cover.png",
-    chip: "/images/cyber_chip_1.png",
+    cover: "/images/fitnessone_cover.webp",
+    chip: "/images/cyber_chip_1.webp",
     link: "https://gym-demo-delta.vercel.app/fitnessone.html",
     domain: "gym-demo-delta.vercel.app/fitnessone",
     tagline: "Personalized Fitness & Wellness Booking Platform",
@@ -181,8 +186,8 @@ const SHOWCASE_PROJECTS = [
     year: "2024",
     category: "Athletics & Education",
     categorySlug: "health",
-    cover: "/images/parul_cover.png",
-    chip: "/images/cyber_chip_3.png",
+    cover: "/images/parul_cover.webp",
+    chip: "/images/cyber_chip_3.webp",
     link: "https://paruluniversityacin-eta.vercel.app/",
     domain: "paruluniversityacin-eta.vercel.app",
     tagline: "Academic Degree Directory & Student Experience",
@@ -204,8 +209,8 @@ const SHOWCASE_PROJECTS = [
     year: "2024",
     category: "Industrial & Precision",
     categorySlug: "industrial",
-    cover: "/images/startechengineers_cover.png",
-    chip: "/images/cyber_chip_4.png",
+    cover: "/images/startechengineers_cover.webp",
+    chip: "/images/cyber_chip_4.webp",
     link: "https://startechengineers.vercel.app/",
     domain: "startechengineers.vercel.app",
     tagline: "Heavy Engineering & Precision Fabrication B2B Hub",
@@ -227,8 +232,8 @@ const SHOWCASE_PROJECTS = [
     year: "2024",
     category: "Fintech & SaaS",
     categorySlug: "fintech",
-    cover: "/images/company-portfolio_cover.png",
-    chip: "/images/cyber_chip_1.png",
+    cover: "/images/company-portfolio_cover.webp",
+    chip: "/images/cyber_chip_1.webp",
     link: "https://company-portfolio-one-omega.vercel.app/",
     domain: "company-portfolio-one-omega.vercel.app",
     tagline: "Executive Investment & Enterprise Portfolio",
@@ -576,100 +581,14 @@ const ShowCase = () => {
       </div>
 
       {/* =================================================================
-          4. ARCHITECTURE & TECH SPECS MODAL
+          4. ARCHITECTURE & TECH SPECS MODAL (Dynamically Loaded)
           ================================================================= */}
-      <AnimatePresence>
-        {selectedSpecsProject && (
-          <motion.div
-            className="specs-modal-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedSpecsProject(null)}
-          >
-            <motion.div
-              className="specs-modal-card"
-              initial={{ scale: 0.94, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.94, y: 20 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                className="specs-modal-close"
-                onClick={() => setSelectedSpecsProject(null)}
-                aria-label="Close Specs Modal"
-              >
-                <HiX />
-              </button>
-
-              <div className="modal-hero-cover">
-                <img
-                  src={selectedSpecsProject.cover}
-                  alt={selectedSpecsProject.title}
-                  className="modal-cover-img"
-                />
-                <div className="modal-cover-gradient" />
-                <div className="modal-hero-text">
-                  <span className="modal-sub">
-                    {selectedSpecsProject.category} // {selectedSpecsProject.year}
-                  </span>
-                  <h3 className="modal-name">{selectedSpecsProject.title}</h3>
-                  <span className="modal-client">{selectedSpecsProject.client}</span>
-                </div>
-              </div>
-
-              <div className="modal-body-content">
-                <div className="spec-desc-block">
-                  <h4 className="spec-label">SYSTEM ARCHITECTURE BRIEF</h4>
-                  <p className="spec-text">{selectedSpecsProject.description}</p>
-                </div>
-
-                <div className="spec-stats-row">
-                  <div className="stat-box">
-                    <span className="s-label">VERIFIED DOMAIN</span>
-                    <span className="s-val">{selectedSpecsProject.domain}</span>
-                  </div>
-                  <div className="stat-box">
-                    <span className="s-label">MEASURABLE IMPACT</span>
-                    <span className="s-val green">{selectedSpecsProject.impact}</span>
-                  </div>
-                  <div className="stat-box">
-                    <span className="s-label">VERTICAL</span>
-                    <span className="s-val">{selectedSpecsProject.category}</span>
-                  </div>
-                  <div className="stat-box">
-                    <span className="s-label">STATUS</span>
-                    <span className="s-val live">● Active Live Production</span>
-                  </div>
-                </div>
-
-                <div className="spec-desc-block">
-                  <h4 className="spec-label">ENGINEERING &amp; TECH STACK</h4>
-                  <div className="modal-tech-pills">
-                    {selectedSpecsProject.stack.map((item, idx) => (
-                      <span key={idx} className="m-pill">
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="modal-footer-actions">
-                  <a
-                    href={selectedSpecsProject.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="modal-launch-btn"
-                  >
-                    <span>LAUNCH PRODUCTION DEPLOYMENT</span>
-                    <HiArrowUpRight className="icon" />
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {selectedSpecsProject && (
+        <TechSpecsModal
+          project={selectedSpecsProject}
+          onClose={() => setSelectedSpecsProject(null)}
+        />
+      )}
     </section>
   );
 };

@@ -10,7 +10,7 @@ const TESTIMONIALS = [
       "Working with Avien AI™ felt like having an internal team rather than an external agency. They were proactive, detail-oriented, and genuinely invested in the outcome.",
     authorName: "John Doe",
     authorTitle: "Head of design at Circle®",
-    avatar: "/images/t1.jpg",
+    avatar: "/images/t1.webp",
   },
   {
     id: "02",
@@ -19,7 +19,7 @@ const TESTIMONIALS = [
       "We didn’t just get a website — we got a solid digital foundation. Avien AI™ is the kind of partner you want when building something meant to last.",
     authorName: "Amantha Doe",
     authorTitle: "Founder of Radius®",
-    avatar: "/images/t2.jpg",
+    avatar: "/images/t2.webp",
   },
   {
     id: "03",
@@ -28,8 +28,8 @@ const TESTIMONIALS = [
       "Their ability to listen, challenge assumptions, and translate complex ideas into a clean, intuitive digital system.",
     authorName: "Max Trump",
     authorTitle: "Founder of Light Studio®",
-    avatar: "/images/t3.jpg",
-    coverImg: "/images/t3.jpg",
+    avatar: "/images/t3.webp",
+    coverImg: "/images/t3.webp",
   },
   {
     id: "04",
@@ -38,7 +38,7 @@ const TESTIMONIALS = [
       "What stood out with Avien AI™ was the balance between design quality and technical execution. Everything was thoughtful, scalable, and built with long term use in mind.",
     authorName: "Camila Verga",
     authorTitle: "Head of design at LogoIpsum®",
-    avatar: "/images/t4.jpg",
+    avatar: "/images/t4.webp",
   },
 ];
 

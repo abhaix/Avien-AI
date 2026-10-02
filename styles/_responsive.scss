@@ -168,10 +168,56 @@ body {
     }
   }
 
-  /* Cyber Footer */
+  /* Cyber Footer - Other Laptops (1025px - 1399px) */
   .cyber-footer {
+    padding: 5.5rem 0 2.5rem 0;
+
+    &__container {
+      max-width: 1220px;
+      padding: 0 2.2rem;
+    }
+
+    &__cta-banner {
+      padding-bottom: 3.5rem;
+      margin-bottom: 3.8rem;
+    }
+
+    &__cta-title {
+      font-size: clamp(2.2rem, 3.4vw, 3.2rem);
+    }
+
+    &__cta-btn {
+      padding: 1rem 2.2rem;
+      font-size: 0.9rem;
+    }
+
+    &__grid {
+      grid-template-columns: 2fr 1fr 1fr 1.3fr;
+      gap: 2.2rem;
+      margin-bottom: 3.8rem;
+    }
+
+    &__desc {
+      font-size: 0.9rem;
+      max-width: 340px;
+      line-height: 1.6;
+    }
+
+    &__contact-item {
+      font-size: 0.88rem;
+    }
+
     &__watermark {
-      font-size: clamp(4.5rem, 8.5vw, 8rem);
+      font-size: clamp(4.5rem, 8.5vw, 7.5rem);
+    }
+
+    &__back-top {
+      padding: 0.6rem 1.1rem;
+      font-size: 0.78rem;
+    }
+
+    &__legal-bar {
+      font-size: 0.78rem;
     }
   }
 
@@ -578,19 +624,143 @@ body {
     gap: 1.5rem;
   }
 
-  /* Footer */
+  /* Footer - Tablets (769px - 1024px) */
   .cyber-footer {
+    padding: 4.5rem 0 2.5rem 0;
+
     &__container {
       padding: 0 2rem;
     }
 
+    &__cta-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 2.8rem;
+      margin-bottom: 3.2rem;
+      gap: 1.5rem;
+    }
+
+    &__cta-title {
+      font-size: clamp(2rem, 3.6vw, 2.6rem);
+      line-height: 1.15;
+    }
+
+    &__cta-btn {
+      padding: 0.95rem 2rem;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     &__grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.2rem 1.8rem;
+      margin-bottom: 3.2rem;
+    }
+
+    &__col--brand {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+      .cyber-footer__logo-wrap {
+        margin-bottom: 0.85rem;
+      }
+
+      .cyber-footer__desc {
+        font-size: 0.88rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.65);
+        max-width: 360px;
+        margin-bottom: 0;
+      }
+
+      .cyber-footer__contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+        flex-shrink: 0;
+        min-width: 220px;
+      }
+
+      .cyber-footer__contact-item {
+        font-size: 0.88rem;
+
+        .item-icon {
+          flex-shrink: 0;
+          font-size: 1.1rem;
+        }
+      }
+    }
+
+    &__col--company,
+    &__col--solutions,
+    &__col--connect {
+      grid-column: span 1;
+    }
+
+    &__col-title {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      margin-bottom: 1.25rem;
+    }
+
+    &__links {
+      gap: 0.75rem;
+
+      li a {
+        font-size: 0.88rem;
+      }
+    }
+
+    &__socials {
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+
+    &__social-link {
+      width: 40px;
+      height: 40px;
+      font-size: 1.15rem;
+    }
+
+    &__status-badge {
+      font-size: 0.72rem;
+      padding: 0.45rem 0.9rem;
+      white-space: nowrap;
+    }
+
+    &__watermark-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 1.2rem;
+      margin-bottom: 1.8rem;
     }
 
     &__watermark {
-      font-size: clamp(3.5rem, 9vw, 6.5rem);
+      font-size: clamp(3.2rem, 7.5vw, 4.8rem);
+      line-height: 0.9;
+    }
+
+    &__back-top {
+      padding: 0.6rem 1.1rem;
+      font-size: 0.76rem;
+      margin-bottom: 0.4rem;
+    }
+
+    &__legal-bar {
+      font-size: 0.76rem;
+    }
+
+    &__legal-links {
+      gap: 0.65rem;
     }
   }
 
@@ -1744,65 +1914,186 @@ body {
     line-height: 1.48;
   }
 
-  /* --- 10. CYBER FOOTER --- */
+  /* --- 10. CYBER FOOTER (Mobile <= 768px) --- */
   .cyber-footer {
     padding: 3.5rem 0 2rem 0;
 
     &__container {
-      padding: 0 1rem;
+      padding: 0 1.25rem;
     }
 
     &__cta-banner {
       flex-direction: column;
       align-items: flex-start;
-      gap: 1.3rem;
-      padding-bottom: 2rem;
-      margin-bottom: 2.5rem;
+      gap: 1.4rem;
+      padding-bottom: 2.2rem;
+      margin-bottom: 2.8rem;
+    }
+
+    &__tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.75rem;
     }
 
     &__cta-title {
-      font-size: clamp(1.75rem, 6.2vw, 2.35rem);
-      line-height: 1.18;
+      font-size: clamp(1.85rem, 6.5vw, 2.45rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
     }
 
     &__cta-btn {
       width: 100%;
       justify-content: center;
-      padding: 0.9rem 1.6rem;
-      font-size: 0.86rem;
+      padding: 0.95rem 1.8rem;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      border-radius: 50px;
     }
 
-    /* 2-column neat footer links grid */
+    /* Structured Mobile Footer Grid */
     &__grid {
+      display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 2rem 1.2rem;
-      margin-bottom: 2.5rem;
+      gap: 2rem 1.25rem;
+      margin-bottom: 2.8rem;
+    }
+
+    /* Brand Section - Prominent full-width header */
+    &__col--brand {
+      grid-column: 1 / -1;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 0.25rem;
+
+      .cyber-footer__logo-wrap {
+        margin-bottom: 1rem;
+      }
+
+      .cyber-footer__desc {
+        font-size: 0.88rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.65);
+        max-width: 100%;
+        margin-bottom: 1.5rem;
+      }
+
+      .cyber-footer__contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .cyber-footer__contact-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+
+        .item-icon {
+          flex-shrink: 0;
+          font-size: 1.15rem;
+        }
+      }
+    }
+
+    /* Links columns side-by-side */
+    &__col--company,
+    &__col--solutions {
+      grid-column: span 1;
+    }
+
+    &__col-title {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      margin-bottom: 1.1rem;
+    }
+
+    &__links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+
+      li a {
+        font-size: 0.85rem;
+        line-height: 1.4;
+        display: inline-block;
+      }
+    }
+
+    /* Connect Section - Full width with social buttons & status */
+    &__col--connect {
+      grid-column: 1 / -1;
+      padding-top: 1.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 0.25rem;
+
+      .cyber-footer__socials {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+        flex-wrap: wrap;
+      }
+
+      .cyber-footer__social-link {
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+      }
+
+      .cyber-footer__status-badge {
+        font-size: 0.72rem;
+        padding: 0.45rem 0.95rem;
+        white-space: nowrap;
+      }
+    }
+
+    /* Watermark & Back to Top */
+    &__watermark-wrap {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     &__watermark {
-      font-size: clamp(2.5rem, 13vw, 4.2rem);
+      font-size: clamp(2.2rem, 10.5vw, 3.8rem);
       line-height: 1;
-      letter-spacing: -0.02em;
-    }
-
-    &__watermark-wrap {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-      padding-bottom: 1rem;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      margin: 0;
     }
 
     &__back-top {
-      align-self: flex-start;
+      align-self: center;
       margin-bottom: 0;
+      padding: 0.6rem 1.1rem;
+      font-size: 0.75rem;
+      flex-shrink: 0;
     }
 
+    /* Legal Bar */
     &__legal-bar {
+      display: flex;
       flex-direction: column;
-      gap: 0.5rem;
       align-items: flex-start;
+      gap: 0.75rem;
       font-size: 0.72rem;
+      letter-spacing: 0.06em;
+    }
+
+    &__legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
     }
   }
 
@@ -2834,9 +3125,85 @@ body {
   }
 
   .cyber-footer {
+    &__container {
+      padding: 0 0.85rem;
+    }
+
+    &__cta-title {
+      font-size: clamp(1.6rem, 7vw, 1.95rem);
+      line-height: 1.15;
+    }
+
+    &__cta-btn {
+      padding: 0.85rem 1.4rem;
+      font-size: 0.82rem;
+    }
+
     &__grid {
-      grid-template-columns: 1fr;
-      gap: 1.8rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.6rem 0.9rem;
+    }
+
+    &__col--brand {
+      .cyber-footer__desc {
+        font-size: 0.82rem;
+        line-height: 1.55;
+      }
+
+      .cyber-footer__contact-item {
+        font-size: 0.82rem;
+        gap: 0.6rem;
+      }
+    }
+
+    &__col-title {
+      font-size: 0.72rem;
+      margin-bottom: 0.9rem;
+    }
+
+    &__links {
+      gap: 0.65rem;
+
+      li a {
+        font-size: 0.8rem;
+      }
+    }
+
+    &__col--connect {
+      .cyber-footer__socials {
+        gap: 0.55rem;
+        margin-bottom: 1rem;
+      }
+
+      .cyber-footer__social-link {
+        width: 38px;
+        height: 38px;
+        font-size: 1.05rem;
+      }
+
+      .cyber-footer__status-badge {
+        font-size: 0.68rem;
+        padding: 0.38rem 0.75rem;
+      }
+    }
+
+    &__watermark {
+      font-size: clamp(1.75rem, 9.5vw, 2.3rem);
+    }
+
+    &__back-top {
+      padding: 0.5rem 0.85rem;
+      font-size: 0.7rem;
+    }
+
+    &__legal-bar {
+      font-size: 0.68rem;
+      gap: 0.65rem;
+    }
+
+    &__legal-links {
+      gap: 0.35rem 0.6rem;
+      font-size: 0.66rem;
     }
   }
 

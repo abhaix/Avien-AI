@@ -27,6 +27,7 @@ export default function handler(req, res) {
   let blogs = readBlogs();
 
   if (req.method === "GET") {
+    res.setHeader("Cache-Control", "public, s-maxage=120, stale-while-revalidate=600");
     res.status(200).json(blogs);
   } 
   

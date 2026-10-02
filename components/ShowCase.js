@@ -5,10 +5,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { HiPhone, HiX } from "react-icons/hi";
 
 const CHIP_IMAGES = [
-  "/images/cyber_chip_1.png",
-  "/images/cyber_chip_2.jpg",
-  "/images/cyber_chip_3.png",
-  "/images/cyber_chip_4.png",
+  "/images/cyber_chip_1.webp",
+  "/images/cyber_chip_2.webp",
+  "/images/cyber_chip_3.webp",
+  "/images/cyber_chip_4.webp",
 ];
 
 export default function ShowCase() {

@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-
-const FRAME_COUNT = 240;
+import { FRAME_COUNT, currentFrameSrc, globalFrameCache } from "@/lib/frameCache";
 
 const STORY_BEATS = [
   {
@@ -43,11 +42,6 @@ function clamp(value, min = 0, max = 1) {
   return Math.min(max, Math.max(min, value));
 }
 
-function currentFrameSrc(index) {
-  const frameNumber = Math.min(240, Math.max(1, index + 30));
-  return `/Extracted_Frames_WebP/frame_${String(frameNumber).padStart(4, "0")}.webp`;
-}
-
 function rangeProgress(progress, start, end) {
   if (progress <= start) return 0;
   if (progress >= end) return 1;
@@ -66,7 +60,7 @@ export default function CinematicHero() {
   const [progress, setProgress] = useState(0);
   const [activeFrame, setActiveFrame] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
-  const imageCacheRef = useRef({});
+  const imageCacheRef = useRef(globalFrameCache);
   const pendingFrameRef = useRef(0);
   const imgRef = useRef(null);
 

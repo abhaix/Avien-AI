@@ -46,10 +46,10 @@ const WhoWeAre = () => {
                 <div className="who-we-are__team-meta">
                   <span className="who-we-are__card-tag">(Team of experts)</span>
                   <div className="who-we-are__avatars">
-                    <img src="/images/t1.jpg" alt="Team member" />
-                    <img src="/images/t2.jpg" alt="Team member" />
-                    <img src="/images/t3.jpg" alt="Team member" />
-                    <img src="/images/t4.jpg" alt="Team member" />
+                    <img src="/images/t1.webp" alt="Team member" />
+                    <img src="/images/t2.webp" alt="Team member" />
+                    <img src="/images/t3.webp" alt="Team member" />
+                    <img src="/images/t4.webp" alt="Team member" />
                     <span className="who-we-are__avatar-more">+9</span>
                   </div>
                 </div>
@@ -103,7 +103,7 @@ const WhoWeAre = () => {
 
               <div className="who-we-are__chat-msg who-we-are__chat-msg--left">
                 <img
-                  src="/images/t1.jpg"
+                  src="/images/t1.webp"
                   alt="User Avatar"
                   className="who-we-are__chat-avatar"
                 />

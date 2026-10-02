@@ -53,7 +53,12 @@ const Header = () => {
       <header className="site-header">
         <div className="container">
           <div className="logo">
-            <Link href="/" onClick={closeMenu}>
+            <Link href="/" onClick={closeMenu} className="site-logo-link">
+              <img
+                src="/images/logo_symbol.png"
+                alt="Avien AI Logo"
+                className="site-logo-icon"
+              />
               <TitleLogo title="Avien" caption=" AI" className="logomin" />
             </Link>
           </div>

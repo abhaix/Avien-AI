@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { home } from "@/assets/data/dummydata";
+import dynamic from "next/dynamic";
 import Banner from "@/components/Banner";
 import Expertise from "@/components/Expertise";
-import ShowCase from "@/components/ShowCase";
 import Testimonial from "@/components/Testimonial";
 import { Title, TitleLogo, TitleSm } from "@/components/common/Title";
 import { BlogCard, Brand } from "@/components/router";
@@ -12,6 +12,11 @@ import { motion } from "framer-motion";
 import CinematicHero from "@/components/CinematicHero";
 import ProcessSequence from "@/components/ProcessSequence";
 import WhoWeAre from "@/components/WhoWeAre";
+import LazySection from "@/components/common/LazySection";
+
+const ShowCase = dynamic(() => import("@/components/ShowCase"), { ssr: false });
+
+import { fetchWithCache } from "@/lib/apiCache";
 
 const TECH_PARTNERS = [
   ["React", "Next.js"],
@@ -29,11 +34,10 @@ const Hero = () => {
   const [flippedCards, setFlippedCards] = useState({});
 
   useEffect(() => {
-    fetch("/api/blogs")
-      .then((res) => res.json())
+    fetchWithCache("/api/blogs")
       .then((data) => {
         if (Array.isArray(data)) {
-          const sortedBlogs = data.sort((a, b) => new Date(b.date) - new Date(a.date));
+          const sortedBlogs = [...data].sort((a, b) => new Date(b.date) - new Date(a.date));
           setBlogs(sortedBlogs.slice(0, 2));
         }
       })
@@ -137,32 +141,38 @@ const Hero = () => {
       <Expertise />
 
       {/* ✅ Banner Section */}
-      <motion.section
-        className="banner-section"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-      >
-        <Banner />
-      </motion.section>
+      <LazySection minHeight="250px">
+        <motion.section
+          className="banner-section"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+        >
+          <Banner />
+        </motion.section>
+      </LazySection>
 
       {/* ✅ WHAT CLIENTS SAY ABOUT OUR WORK (Testimonial 3D Scroll Sequence) */}
       <Testimonial />
 
       {/* ✅ Selected Cases (ShowCase) */}
-      <motion.section
-        className="showcase-section"
-        initial={{ opacity: 0, scale: 0.9 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1 }}
-        viewport={{ once: true }}
-      >
-        <ShowCase />
-      </motion.section>
+      <LazySection minHeight="500px">
+        <motion.section
+          className="showcase-section"
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1 }}
+          viewport={{ once: true }}
+        >
+          <ShowCase />
+        </motion.section>
+      </LazySection>
 
       {/* ✅ Blog / Latest News & Articles Section */}
-      <BlogCard blogs={blogs} />
+      <LazySection minHeight="400px">
+        <BlogCard blogs={blogs} />
+      </LazySection>
     </>
   );
 };

@@ -38,7 +38,7 @@ const BlogCard = ({ blogs = [] }) => {
         <div className="editorial-blog-grid">
           {blogs.map((item, index) => {
             const category = item.category || item.catgeory || "Research";
-            const coverImg = item.cover || "/images/llm.jpeg";
+            const coverImg = item.cover || "/images/llm.webp";
             const dateStr = item.date || "2025";
             const snippet =
               item.mainDescription1 ||

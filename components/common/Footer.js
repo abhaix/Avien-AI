@@ -41,7 +41,14 @@ const Footer = () => {
           {/* Column 1: Brand Info & Contact */}
           <div className="cyber-footer__col cyber-footer__col--brand">
             <div className="cyber-footer__logo-wrap">
-              <TitleLogo title="Avien" caption=" AI" className="logobg" />
+              <Link href="/" className="footer-logo-link">
+                <img
+                  src="/images/logo_symbol.png"
+                  alt="Avien AI Logo"
+                  className="footer-logo-icon"
+                />
+                <TitleLogo title="Avien" caption=" AI" className="logobg" />
+              </Link>
             </div>
             <p className="cyber-footer__desc">
               Engineering next-generation AI agents, autonomous multi-agent swarms, and enterprise neural knowledge engines.
@@ -64,7 +71,7 @@ const Footer = () => {
           </div>
 
           {/* Column 2: Navigation Links */}
-          <div className="cyber-footer__col">
+          <div className="cyber-footer__col cyber-footer__col--company">
             <h4 className="cyber-footer__col-title">COMPANY</h4>
             <ul className="cyber-footer__links">
               <li><Link href="/agency">About Agency</Link></li>
@@ -75,7 +82,7 @@ const Footer = () => {
           </div>
 
           {/* Column 3: AI Services & Solutions */}
-          <div className="cyber-footer__col">
+          <div className="cyber-footer__col cyber-footer__col--solutions">
             <h4 className="cyber-footer__col-title">SOLUTIONS</h4>
             <ul className="cyber-footer__links">
               <li><Link href="/services">Autonomous AI Swarms</Link></li>

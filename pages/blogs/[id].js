@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import Head from "next/head";
 import Banner from "@/components/Banner";
 import { Title, TitleSm } from "@/components/common/Title";
+import { fetchWithCache } from "@/lib/apiCache";
 
 const SinglePost = () => {
   const router = useRouter();
@@ -13,11 +14,12 @@ const SinglePost = () => {
   useEffect(() => {
     if (!id) return;
 
-    fetch("/api/blogs")
-      .then((res) => res.json())
+    fetchWithCache("/api/blogs")
       .then((data) => {
-        const foundPost = data.find((post) => post.id.toString() === id.toString()); // Ensure ID comparison works
-        setPost(foundPost || null);
+        if (Array.isArray(data)) {
+          const foundPost = data.find((p) => p.id.toString() === id.toString());
+          setPost(foundPost || null);
+        }
       })
       .catch((error) => console.error("Error fetching blog:", error))
       .finally(() => setLoading(false));
