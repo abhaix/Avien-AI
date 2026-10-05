@@ -1,12 +1,11 @@
 import { useState, useEffect } from "react";
-import { home } from "@/assets/data/dummydata";
 import dynamic from "next/dynamic";
 import Banner from "@/components/Banner";
 import Expertise from "@/components/Expertise";
 import Testimonial from "@/components/Testimonial";
-import { Title, TitleLogo, TitleSm } from "@/components/common/Title";
-import { BlogCard, Brand } from "@/components/router";
+import { BlogCard } from "@/components/router";
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 
 import CinematicHero from "@/components/CinematicHero";
@@ -140,6 +139,28 @@ const Hero = () => {
       {/* ✅ Services / Our Expertise Scroll Section */}
       <Expertise />
 
+      <section className="inquiry-guide section gr">
+        <div className="container">
+          <p className="top-text">(A useful first conversation)</p>
+          <h2>Start with the problem you need to solve</h2>
+          <p className="inquiry-guide__intro">
+            A few details help us understand whether your needs are a fit and what questions to cover next.
+          </p>
+          <div className="inquiry-guide__grid">
+            <article>
+              <h3>For a business software project</h3>
+              <p>Describe the current workflow, teams and users, existing tools, and integrations you need.</p>
+              <Link href="/custom-software">Custom CRM, ERP &amp; business software</Link>
+            </article>
+            <article>
+              <h3>For postgraduate research support</h3>
+              <p>Share your degree and research area, current stage, specific support needed, and target date.</p>
+              <Link href="/research-support">Master’s &amp; PhD research support</Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
       {/* ✅ Banner Section */}
       <LazySection minHeight="250px">
         <motion.section
@@ -153,7 +174,7 @@ const Hero = () => {
         </motion.section>
       </LazySection>
 
-      {/* ✅ WHAT CLIENTS SAY ABOUT OUR WORK (Testimonial 3D Scroll Sequence) */}
+      {/* WHAT CLIENTS SAY ABOUT OUR WORK */}
       <Testimonial />
 
       {/* ✅ Selected Cases (ShowCase) */}

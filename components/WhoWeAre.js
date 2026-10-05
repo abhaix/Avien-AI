@@ -23,11 +23,15 @@ const WhoWeAre = () => {
           <div className="who-we-are__right">
             <span className="who-we-are__brand">Avien AI™</span>
             <h2 className="who-we-are__headline">
-              We shape brands with <span>focus, intention, and impact.</span>
+              We build business software with <span>focus, clarity, and purpose.</span>
             </h2>
             <p className="who-we-are__description">
-              Avien AI brings together strategy, design, and engineering to build intelligent products that feel clear, capable, and ready to scale.
+              Avien AI builds custom CRM, ERP, and business systems, and offers technical research support for master's and PhD students.
             </p>
+            <nav className="who-we-are__service-links" aria-label="Priority services">
+              <Link href="/custom-software">Custom CRM &amp; ERP software</Link>
+              <Link href="/research-support">Master’s &amp; PhD research support</Link>
+            </nav>
             <div className="who-we-are__dots" aria-hidden="true">
               <span>•</span>
               <span>•</span>
@@ -42,21 +46,15 @@ const WhoWeAre = () => {
             {/* Top Left Card: Team of Experts */}
             <div className="who-we-are__card who-we-are__card--team">
               <div className="who-we-are__card-top">
-                <div className="who-we-are__stat-number">+15</div>
+                <div className="who-we-are__stat-number">01</div>
                 <div className="who-we-are__team-meta">
-                  <span className="who-we-are__card-tag">(Team of experts)</span>
-                  <div className="who-we-are__avatars">
-                    <img src="/images/t1.webp" alt="Team member" />
-                    <img src="/images/t2.webp" alt="Team member" />
-                    <img src="/images/t3.webp" alt="Team member" />
-                    <img src="/images/t4.webp" alt="Team member" />
-                    <span className="who-we-are__avatar-more">+9</span>
-                  </div>
+                  <span className="who-we-are__card-tag">(Business software)</span>
+                  <span>CRM / ERP / Integrations</span>
                 </div>
               </div>
               <p className="who-we-are__stat-label">
-                team members <br />
-                across the World
+                Systems scoped around <br />
+                your business workflows
               </p>
             </div>
 
@@ -68,25 +66,25 @@ const WhoWeAre = () => {
                   <span className="who-we-are__brand-title">Avien AI™</span>
                 </div>
                 <span className="who-we-are__card-tag who-we-are__card-tag--dark">
-                  (Performance Boost)
+                  (Project scoping)
                 </span>
               </div>
 
               <div className="who-we-are__perf-body">
                 <div className="who-we-are__perf-main">
                   <h3 className="who-we-are__perf-heading">
-                    Pricing with <br />
-                    complete transparency
+                    Clear requirements <br />
+                    before implementation
                   </h3>
-                  <Link href="/services" className="who-we-are__btn">
-                    View pricing
+                  <Link href="/custom-software" className="who-we-are__btn">
+                    Scope a software project
                   </Link>
                 </div>
 
                 <div className="who-we-are__perf-stats">
                   <p className="who-we-are__perf-text">
-                    <strong>Page speed +78%</strong>, <br />
-                    Bounce rate -13%
+                    <strong>Requirements</strong>, <br />
+                    workflows, integrations
                   </p>
                 </div>
               </div>

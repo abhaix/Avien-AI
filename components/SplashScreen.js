@@ -167,7 +167,7 @@ export default function SplashScreen({ onComplete }) {
         </div>
 
         {/* Brand Identity Headline */}
-        <h1 className="splash-brand-title">AVIEN AI</h1>
+        <p className="splash-brand-title">AVIEN AI</p>
         <p className="splash-brand-sub">Neural Systems &amp; Autonomous AI</p>
 
         {/* Progress Preloader Bar Module */}

@@ -8,44 +8,51 @@ const SERVICES_DATA = [
   {
     id: "001",
     num: "(001)",
-    title: "Web Design",
-    desc: "We design and build ultra-fast, modern websites with intuitive UX, futuristic UI animations, and seamless responsive performance across all devices.",
-    imgSrc: "/images/e1.webp",
+    title: "Custom CRM & ERP Software",
+    desc: "We scope and build custom CRM, ERP, and internal business systems around your workflows, users, data, and integrations.",
+    imgSrc: "/images/service-custom-crm-erp.webp",
   },
   {
     id: "002",
     num: "(002)",
-    title: "Social Media",
-    desc: "We create scroll-stopping social content designed to build brand presence, increase audience trust, and drive meaningful customer engagement.",
-    imgSrc: "/images/e2.webp",
+    title: "Research Paper Support",
+    desc: "We support master's and PhD students with research consultation, technical implementation, data analysis, draft review, and formatting. Students remain the authors.",
+    imgSrc: "/images/service-research-support.webp",
   },
   {
     id: "003",
     num: "(003)",
-    title: "Development",
-    desc: "We develop robust web applications, enterprise platforms, and scalable digital systems tailored to your specific business requirements.",
-    imgSrc: "/images/e3.webp",
+    title: "Web Application Development",
+    desc: "We develop web applications and digital systems tailored to specific product and business requirements.",
+    imgSrc: "/images/service-web-app-development.webp",
   },
   {
     id: "004",
     num: "(004)",
-    title: "Brand Identity",
-    desc: "We shape memorable brand identities, visual systems, custom typography, and strategic guidelines that set your business apart in any market.",
-    imgSrc: "/images/e4.webp",
+    title: "AI Solutions & Workflow Automation",
+    desc: "We plan practical AI systems, document search, and automated workflows for business requirements.",
+    imgSrc: "/images/service-ai-automation.webp",
   },
   {
     id: "005",
     num: "(005)",
-    title: "AI Integration",
-    desc: "We integrate state-of-the-art AI capabilities, automated workflows, and machine learning models directly into your product ecosystem.",
-    imgSrc: "/images/process_step_01.webp",
+    title: "Digital Marketing & Performance Growth",
+    desc: "We support search visibility, campaign planning, and conversion improvements to help businesses reach relevant customers.",
+    imgSrc: "/images/service-digital-marketing.webp",
   },
   {
     id: "006",
     num: "(006)",
-    title: "Research Paper",
-    desc: "We provide comprehensive academic research assistance, methodology formulation, data analysis, and technical paper writing support for Masters and PhD scholars.",
-    imgSrc: "/images/process_step_02.webp",
+    title: "E-Commerce Engineering",
+    desc: "We build online stores, subscription platforms, and payment or inventory integrations around commerce requirements.",
+    imgSrc: "/images/service-ecommerce.webp",
+  },
+  {
+    id: "007",
+    num: "(007)",
+    title: "Branding & Visual Identity",
+    desc: "We create visual identity systems and digital design assets for businesses that need a consistent brand presentation.",
+    imgSrc: "/images/service-brand-identity.webp",
   },
 ];
 
@@ -135,6 +142,10 @@ export default function Expertise() {
         <div className="services-section__content">
           {/* Left Column: Full List of Services (Active item lights up on scroll) */}
           <div className="services-section__left">
+            <div className="services-section__intro">
+              <span className="services-section__eyebrow">WHAT WE DO</span>
+              <h2>Technology and research, built around your goals.</h2>
+            </div>
             <div className="services-section__list">
               {SERVICES_DATA.map((service, index) => {
                 const isActive = index === activeIndex;
@@ -182,6 +193,8 @@ export default function Expertise() {
                       src={currentService.imgSrc}
                       alt={currentService.title}
                       className="services-section__img"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
 

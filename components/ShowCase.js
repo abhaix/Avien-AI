@@ -152,6 +152,13 @@ export default function ShowCase() {
         throw new Error(errorData.error || "Failed to submit");
       }
 
+      if (typeof window !== "undefined" && typeof window.gtag === "function") {
+        window.gtag("event", "generate_lead", {
+          form_name: "showcase_callback_request",
+          lead_type: "callback",
+        });
+      }
+
       setMessage("✅ We have received your request! Calling you back shortly.");
       setPhone("");
       setTimeout(() => {

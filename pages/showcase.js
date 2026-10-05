@@ -1,18 +1,20 @@
 import { ShowCase } from "@/sections"
-import Head from "next/head"
 import React from "react"
+import SeoHead from "@/components/common/SeoHead"
 
 const showcase = () => {
   return (
     <>
-      <Head>
-        <title>Selected Works & Case Studies | Avien AI</title>
-        <meta name="description" content="Explore Avien AI's selected works and client case studies: high-performance web applications, fintech platforms, e-commerce flagship stores, and SaaS products." />
-      </Head>
+      <SeoHead
+        title="Software Projects & Case Studies | Avien AI"
+        description="Explore selected Avien AI software projects, including web applications, SaaS products, and digital platforms."
+        path="/showcase"
+        image="/images/company-portfolio_cover.webp"
+        imageAlt="Selected software projects built by Avien AI"
+      />
       <ShowCase />
     </>
   )
 }
 
 export default showcase
-// 

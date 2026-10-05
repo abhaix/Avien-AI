@@ -9,7 +9,7 @@ import {
 } from "react-icons/ai";
 import { BsFacebook } from "react-icons/bs";
 import { HiArrowUpRight } from "react-icons/hi2";
-import { HiPhone, HiMail, HiLocationMarker } from "react-icons/hi";
+import { HiPhone, HiMail } from "react-icons/hi";
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -51,7 +51,7 @@ const Footer = () => {
               </Link>
             </div>
             <p className="cyber-footer__desc">
-              Engineering next-generation AI agents, autonomous multi-agent swarms, and enterprise neural knowledge engines.
+              Custom CRM, ERP, and business software for companies, alongside technical research support for master's and PhD students.
             </p>
 
             <div className="cyber-footer__contact-info">
@@ -63,10 +63,6 @@ const Footer = () => {
                 <HiMail className="item-icon" />
                 <span>hello@avien.ai</span>
               </a>
-              <div className="cyber-footer__contact-item">
-                <HiLocationMarker className="item-icon" />
-                <span>New York, USA • India</span>
-              </div>
             </div>
           </div>
 
@@ -85,12 +81,11 @@ const Footer = () => {
           <div className="cyber-footer__col cyber-footer__col--solutions">
             <h4 className="cyber-footer__col-title">SOLUTIONS</h4>
             <ul className="cyber-footer__links">
-              <li><Link href="/services">Autonomous AI Swarms</Link></li>
-              <li><Link href="/services">Enterprise RAG Engines</Link></li>
-              <li><Link href="/services">LLM Quantization &amp; Edge</Link></li>
-              <li><Link href="/services">Computer Vision Inspection</Link></li>
-              <li><Link href="/services">Custom Web Development</Link></li>
-              <li><Link href="/services">Cloud &amp; DevOps Scale</Link></li>
+              <li><Link href="/custom-software">Custom CRM &amp; ERP software</Link></li>
+              <li><Link href="/research-support">Master&apos;s &amp; PhD research support</Link></li>
+              <li><Link href="/services#ai-automation">AI automation</Link></li>
+              <li><Link href="/services#web-engineering">Web application development</Link></li>
+              <li><Link href="/services#e-commerce">E-commerce engineering</Link></li>
             </ul>
           </div>
 
@@ -146,7 +141,7 @@ const Footer = () => {
 
         {/* Large Watermark Typography */}
         <div className="cyber-footer__watermark-wrap">
-          <h1 className="cyber-footer__watermark">AVIEN AI</h1>
+          <p className="cyber-footer__watermark">AVIEN AI</p>
           <button onClick={scrollToTop} className="cyber-footer__back-top" aria-label="Back to Top">
             <HiArrowUpRight className="top-arrow" />
             <span>TOP</span>

@@ -6,16 +6,16 @@ import { FRAME_COUNT, currentFrameSrc, globalFrameCache } from "@/lib/frameCache
 const STORY_BEATS = [
   {
     eyebrow: "Avien AI",
-    title: "We build AI products with real-world precision.",
-    body: "From strategy to system design, Avien AI turns complex ideas into clear, usable intelligence.",
+    title: "Custom business software built around your workflows.",
+    body: "Avien AI helps companies plan and build CRM, ERP, and other business systems around their teams and processes.",
     start: 0.15,
     end: 0.38,
     align: "right",
   },
   {
     eyebrow: "What We Do",
-    title: "Research, product, and engineering move together.",
-    body: "We shape intelligent experiences that are not only powerful in demos, but dependable in production.",
+    title: "Research support for master's and PhD students.",
+    body: "Get technical guidance, research consultation, draft review, and formatting support while remaining the author of your work.",
     start: 0.38,
     end: 0.60,
     align: "right",
@@ -192,8 +192,8 @@ export default function CinematicHero() {
 
         {/* Top Right Status Pill */}
         <div className="scroll-cinematic-hero__status-pill">
-          <span>100+ AI SOLUTIONS</span>
-          <span className="scroll-cinematic-hero__status-val">DELIVERED</span>
+            <span>SOFTWARE &amp; RESEARCH</span>
+            <span className="scroll-cinematic-hero__status-val">SUPPORT</span>
         </div>
 
         {/* Left Pinned Headline Section */}
@@ -206,14 +206,14 @@ export default function CinematicHero() {
         >
           <p className="scroll-cinematic-hero__kicker">AVIEN AI</p>
           <h1 className="scroll-cinematic-hero__headline">
-            We design<br />
-            and build AI<br />
-            experiences<br />
-            for the real<br />
-            world.
+            Custom<br />
+            software for<br />
+            companies.<br />
+            Research<br />
+            support for scholars.
           </h1>
           <p className="scroll-cinematic-hero__lede">
-            Avien AI brings together strategy, design, and engineering to create intelligent products that feel clear, capable, and ready to scale.
+            We build CRM, ERP, and other business software, and support master's and PhD students with technical research and writing guidance.
           </p>
         </div>
 

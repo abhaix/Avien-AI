@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { motion, AnimatePresence } from "framer-motion";
-import { HiOutlineArrowRight, HiOutlineCheck, HiX } from "react-icons/hi";
+import { motion } from "framer-motion";
+import { HiOutlineArrowRight, HiOutlineCheck } from "react-icons/hi";
 import { HiArrowUpRight } from "react-icons/hi2";
 
 const ServiceInquiryModal = dynamic(
@@ -12,27 +12,67 @@ const ServiceInquiryModal = dynamic(
 
 const SERVICES_LIST = [
   {
-    id: "web-engineering",
+    id: "custom-business-software",
     num: "01",
+    tag: "CUSTOM BUSINESS SOFTWARE",
+    title: "Custom CRM, ERP & Business Software",
+    subtitle: "Software designed around your workflows, teams, data, and integrations.",
+    cover: "/images/e1.webp",
+    description:
+      "Plan and build business software around the way your company operates. Scope can include CRM workflows, ERP and operations tools, reporting dashboards, internal portals, and integrations with systems your teams already use.",
+    deliverables: [
+      "Requirements and workflow discovery",
+      "CRM, ERP, and internal application planning",
+      "Role-based interfaces and business dashboards",
+      "API integrations and data flow design",
+      "Deployment, documentation, and support planning",
+    ],
+    timeline: "Defined after discovery",
+    page: "/custom-software",
+    stack: ["React", "Next.js", "TypeScript", "Node.js", "Python", "PostgreSQL"],
+  },
+  {
+    id: "academic-support",
+    num: "02",
+    tag: "RESEARCH & ACADEMIA",
+    title: "Master's & PhD Research Paper Support",
+    subtitle: "Student-led research consultation, technical analysis, editing, and formatting.",
+    cover: "/images/e5_academic.webp",
+    description:
+      "Technical and writing support for postgraduate researchers in AI, machine learning, computer science, and data science. Students remain the authors; support can be scoped around research methods, algorithm implementation, reproducible experiments, analysis, draft review, and formatting.",
+    deliverables: [
+      "Research question and methodology consultation",
+      "Algorithm implementation guidance (Python / MATLAB)",
+      "Experiment design, evaluation, and data analysis support",
+      "Technical draft review and academic language editing",
+      "Thesis and paper formatting guidance",
+    ],
+    timeline: "Scoped around the research stage",
+    page: "/research-support",
+    stack: ["Python", "LaTeX", "MATLAB", "PyTorch", "Jupyter Notebooks"],
+  },
+  {
+    id: "web-engineering",
+    num: "03",
     tag: "ENGINEERING",
     title: "Web Architecture & Full-Stack Development",
     subtitle: "High-performance web applications, Next.js architecture, & bespoke UI design.",
     cover: "/images/e1.webp",
     description:
-      "We design and build fast, responsive, and secure web applications tailored for modern brands. From complex web applications and SaaS dashboards to marketing portals, our engineering prioritizes speed, clean code, and intuitive user experiences.",
+      "We design and build web applications tailored to modern product requirements. From SaaS dashboards to portals, engineering can cover frontend architecture, accessible interfaces, API integrations, and deployment planning.",
     deliverables: [
-      "Custom Next.js & React Frontend Architecture",
-      "Responsive & Accessible UI/UX Design",
-      "API & Backend System Integrations",
-      "Speed Optimization & Lighthouse 95+ Score",
-      "Scalable Cloud Hosting & Infrastructure Setup",
+      "Custom Next.js & React frontend architecture",
+      "Responsive and accessible UI/UX design",
+      "API and backend system integrations",
+      "Performance review and optimization",
+      "Cloud hosting and infrastructure setup",
     ],
-    timeline: "2 - 4 Weeks",
+    timeline: "Defined after discovery",
     stack: ["React", "Next.js", "TypeScript", "Node.js", "Tailwind CSS", "PostgreSQL"],
   },
   {
     id: "ai-automation",
-    num: "02",
+    num: "04",
     tag: "ARTIFICIAL INTELLIGENCE",
     title: "AI Solutions & Autonomous Workflows",
     subtitle: "Custom generative AI pipelines, RAG document search, & automated agent workflows.",
@@ -46,31 +86,12 @@ const SERVICES_LIST = [
       "Conversational Chat & Voice AI Interfaces",
       "Secure Data Protection & On-Prem Options",
     ],
-    timeline: "2 - 5 Weeks",
+    timeline: "Scoped to requirements",
     stack: ["Python", "PyTorch", "LangChain", "OpenAI API", "Pinecone", "FastAPI"],
   },
   {
-    id: "academic-support",
-    num: "03",
-    tag: "RESEARCH & ACADEMIA",
-    title: "Master's & PhD Academic Paper Consultation",
-    subtitle: "Technical research paper support, algorithm implementation, & paper formatting.",
-    cover: "/images/e5_academic.webp",
-    description:
-      "Comprehensive technical assistance for Master's thesis and PhD research papers in AI, Machine Learning, Computer Science, and Data Science. We provide algorithm coding, experimental benchmark evaluation, dataset modeling, and publication formatting.",
-    deliverables: [
-      "Algorithm Design & Code Execution (Python / MATLAB)",
-      "Experimental Benchmark Evaluation & Results Charting",
-      "Methodology Formulation & Literature Review Support",
-      "IEEE, Springer, & Elsevier LaTeX Formatting",
-      "Thesis Defense Deck Preparation & Technical Review",
-    ],
-    timeline: "1 - 3 Weeks",
-    stack: ["Python", "LaTeX", "MATLAB", "PyTorch", "Jupyter Notebooks", "IEEE Standard"],
-  },
-  {
     id: "digital-marketing",
-    num: "04",
+    num: "05",
     tag: "GROWTH",
     title: "Digital Marketing & Performance Growth",
     subtitle: "Data-driven marketing campaigns, technical SEO, & conversion optimization.",
@@ -84,12 +105,12 @@ const SERVICES_LIST = [
       "Conversion Rate Optimization (CRO)",
       "Analytics & Monthly Performance Attribution Reports",
     ],
-    timeline: "Ongoing Retainer",
+    timeline: "Scoped to requirements",
     stack: ["Google Analytics 4", "SEMrush", "Meta Ads", "Google Ads", "HubSpot"],
   },
   {
     id: "e-commerce",
-    num: "05",
+    num: "06",
     tag: "COMMERCE",
     title: "E-Commerce Engineering & Digital Stores",
     subtitle: "Custom digital storefronts, subscription platforms, & payment gateway integration.",
@@ -103,12 +124,12 @@ const SERVICES_LIST = [
       "Mobile-First Optimized Checkout Flow",
       "Customer Account & Order Analytics",
     ],
-    timeline: "3 - 5 Weeks",
+    timeline: "Defined after discovery",
     stack: ["Shopify Plus", "WooCommerce", "Next.js", "Stripe API", "Redis"],
   },
   {
     id: "branding-design",
-    num: "06",
+    num: "07",
     tag: "CREATIVE & BRAND",
     title: "Branding & Visual Identity Systems",
     subtitle: "Distinctive brand identity, UI component systems, & visual design assets.",
@@ -122,23 +143,25 @@ const SERVICES_LIST = [
       "Typography & Color Palette Guidelines",
       "Brand Style Vault & Usage Guidelines",
     ],
-    timeline: "2 - 3 Weeks",
+    timeline: "Defined after discovery",
     stack: ["Figma", "Illustrator", "After Effects", "Photoshop", "Spline"],
   },
 ];
 
 const CAPABILITY_METRICS = [
-  { label: "Execution Standard", val: "Production Ready" },
-  { label: "Avg. Sprint Timeline", val: "2 - 4 Weeks" },
+  { label: "Project Scoping", val: "Requirements-led" },
+  { label: "Delivery Timeline", val: "Defined by scope" },
   { label: "Supported Stacks", val: "Next.js, Python, LLMs" },
-  { label: "Client Retainers", val: "Full Support & Maintenance" },
+  { label: "Project Approach", val: "Scoped to requirements" },
 ];
 
 const Services = () => {
   const [activeId, setActiveId] = useState(SERVICES_LIST[0].id);
   const [selectedService, setSelectedService] = useState(null);
   const [inquirySubmitted, setInquirySubmitted] = useState(false);
-  const [formState, setFormState] = useState({ name: "", email: "", phone: "", message: "" });
+  const [formState, setFormState] = useState({ name: "", email: "", phone: "", message: "", budget: "", timeframe: "" });
+  const [inquiryError, setInquiryError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const activeTabRef = useRef(null);
 
   // Real-time 60fps scroll position sync across all devices
@@ -200,14 +223,45 @@ const Services = () => {
     }
   };
 
-  const handleInquirySubmit = (e) => {
+  const handleInquirySubmit = async (e) => {
     e.preventDefault();
-    setInquirySubmitted(true);
-    setTimeout(() => {
-      setInquirySubmitted(false);
-      setSelectedService(null);
-      setFormState({ name: "", email: "", phone: "", message: "" });
-    }, 2600);
+    if (!selectedService || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setInquiryError("");
+    try {
+      const response = await fetch("/api/sendMail", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formState.name,
+          email: formState.email,
+          budget: formState.budget,
+          timeframe: formState.timeframe,
+          projectDetails: `Service: ${selectedService.title}\nPhone / WhatsApp: ${formState.phone || "Not provided"}\nProject requirements: ${formState.message}`,
+        }),
+      });
+
+      if (!response.ok) throw new Error("The inquiry could not be sent. Please try again or email hello@avien.ai.");
+
+      if (typeof window !== "undefined" && typeof window.gtag === "function") {
+        window.gtag("event", "generate_lead", {
+          service_name: selectedService.id,
+          form_name: "service_inquiry",
+        });
+      }
+
+      setInquirySubmitted(true);
+      setTimeout(() => {
+        setInquirySubmitted(false);
+        setSelectedService(null);
+        setFormState({ name: "", email: "", phone: "", message: "", budget: "", timeframe: "" });
+      }, 4000);
+    } catch (error) {
+      setInquiryError(error.message || "The inquiry could not be sent. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const activeIndex = SERVICES_LIST.findIndex((s) => s.id === activeId);
@@ -223,12 +277,12 @@ const Services = () => {
           </div>
 
           <h1 className="scroll-header__title">
-            Engineering Intelligent Products <br />
-            <span className="muted-text">&amp; Digital Systems.</span>
+            Custom CRM, ERP <br />
+            <span className="muted-text">&amp; Research Support.</span>
           </h1>
 
           <p className="scroll-header__lead">
-            We partner with ambitious teams and academic researchers to design high-performance web applications, custom AI systems, growth engines, and research paper solutions.
+            We build custom business software for companies and provide technical research and writing support for master's and PhD students.
           </p>
 
           {/* Minimal Key Metrics Row */}
@@ -338,6 +392,11 @@ const Services = () => {
 
                 <div className="card-body">
                   <p className="card-desc">{service.description}</p>
+                  {service.id === "academic-support" && (
+                    <p className="card-desc">
+                      Students remain the authors and are responsible for following their institution's academic integrity requirements.
+                    </p>
+                  )}
 
                   {/* Deliverables Checklist */}
                   <div className="deliverables-block">
@@ -366,8 +425,16 @@ const Services = () => {
 
                   {/* Action Buttons */}
                   <div className="card-actions">
+                    {service.page && (
+                      <Link href={service.page} className="btn-outline">
+                        View service details
+                      </Link>
+                    )}
                     <button
-                      onClick={() => setSelectedService(service)}
+                      onClick={() => {
+                        setInquiryError("");
+                        setSelectedService(service);
+                      }}
                       className="btn-outline"
                     >
                       Inquire About This Service
@@ -419,7 +486,7 @@ const Services = () => {
               Have a project or research paper in mind?
             </h2>
             <p className="scroll-cta__desc">
-              Reach out to discuss your technical requirements and receive a clear project estimate within 24 hours.
+              Share your requirements, current workflow, and target timing so we can discuss the project scope and next steps.
             </p>
           </div>
 
@@ -441,6 +508,8 @@ const Services = () => {
           formState={formState}
           setFormState={setFormState}
           handleInquirySubmit={handleInquirySubmit}
+          inquiryError={inquiryError}
+          isSubmitting={isSubmitting}
         />
       )}
     </section>

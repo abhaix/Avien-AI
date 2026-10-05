@@ -1,8 +1,7 @@
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { HiOutlineSearch, HiX } from "react-icons/hi";
-import { fetchWithCache } from "@/lib/apiCache";
 
 // Categories configured for the editorial journal
 const CATEGORIES = [
@@ -12,18 +11,10 @@ const CATEGORIES = [
   { slug: "Marketing", label: "Marketing" },
 ];
 
-const Blog = () => {
-  const [blogs, setBlogs] = useState([]);
+const Blog = ({ initialBlogs = [] }) => {
+  const [blogs, setBlogs] = useState(initialBlogs);
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
-
-  useEffect(() => {
-    fetchWithCache("/api/blogs")
-      .then((data) => {
-        setBlogs(Array.isArray(data) ? data : []);
-      })
-      .catch((error) => console.error("Error fetching blogs:", error));
-  }, []);
 
   // Filtered blogs based on active category & search query
   const filteredBlogs = useMemo(() => {
@@ -80,13 +71,12 @@ const Blog = () => {
             </div>
 
             <h1 className="ref-main-title">
-              Our views on marketing,{" "}
-              <span className="ref-title-gradient">design &amp; technology.</span>
+              Practical insights on{" "}
+              <span className="ref-title-gradient">software, AI &amp; research.</span>
             </h1>
 
             <p className="ref-main-sub">
-              Rigorous analysis, architectural blueprints, and strategic perspectives on building
-              high-growth intelligent platforms, luxury design systems, and resilient engineering.
+              Explore ideas on custom business software, AI engineering, and responsible postgraduate research practice.
             </p>
           </motion.div>
         </div>
@@ -136,7 +126,7 @@ const Blog = () => {
                         className="author-avatar"
                       />
                       <span className="author-name">
-                        {popularLead.author || "Alexander Black"}
+                        {popularLead.author}
                       </span>
                     </div>
                     <span className="read-time">
@@ -277,7 +267,7 @@ const Blog = () => {
                           className="author-avatar-sm"
                         />
                         <span className="author-name">
-                          {item.author || "Alexander Black"}
+                          {item.author}
                         </span>
                       </div>
                       <span className="read-time">

@@ -1,12 +1,10 @@
 import { Agency } from "@/sections"
-import Head from "next/head"
+import SeoHead from "@/components/common/SeoHead"
 
 const AgencyPage = () => {
   return (
     <>
-      <Head>
-        <title>About Agency</title>
-      </Head>
+      <SeoHead title="About Avien AI | Custom Software & Research Support" description="Learn about Avien AI's software engineering and academic research support services." path="/agency" />
       <Agency />
     </>
   )

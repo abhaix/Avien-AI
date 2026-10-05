@@ -1,18 +1,20 @@
 import Services from "@/sections/Services"
-import Head from "next/head"
 import React from "react"
+import SeoHead from "@/components/common/SeoHead"
 
 const services = () => {
   return (
     <>
-      <Head>
-        <title>Services & Expertise - Avien AI</title>
-        <meta name="description" content="Discover Avien AI's core services: AI & Autonomous Agents, Web Engineering, Academic Master's & PhD Paper Support, Digital Growth, and E-Commerce." />
-      </Head>
+      <SeoHead
+        title="Custom Software, CRM, ERP & Research Support | Avien AI"
+        description="Explore Avien AI's custom CRM and ERP development, web and AI engineering, and technical research support for master's and PhD scholars."
+        path="/services"
+        image="/images/service-custom-crm-erp.webp"
+        imageAlt="Avien AI custom business software services"
+      />
       <Services />
     </>
   )
 }
 
 export default services
-// 

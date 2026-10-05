@@ -27,6 +27,7 @@ body {
    WITHOUT affecting screen widths >= 1400px (User's Laptop).
    -------------------------------------------------------------------------- */
 @media screen and (min-width: 1025px) and (max-width: 1399px) {
+
   /* Container safe padding */
   .container {
     padding-left: 28px;
@@ -133,7 +134,7 @@ body {
     }
 
     &__title {
-      font-size: clamp(1.4rem, 2vw, 2.2rem) !important;
+      font-size: clamp(1rem, 1.45vw, 1.3rem) !important;
     }
 
     &__card {
@@ -287,6 +288,7 @@ body {
             .item-title {
               font-size: 0.8rem;
             }
+
             .item-tag {
               font-size: 0.62rem;
             }
@@ -397,6 +399,7 @@ body {
           padding: 1.1rem 0;
 
           .stage-typographic-col {
+
             .ghost-stream-prev,
             .ghost-stream-next {
               font-size: clamp(1.3rem, 2.3vw, 1.8rem);
@@ -923,6 +926,7 @@ body {
               overflow: hidden;
               text-overflow: ellipsis;
             }
+
             .item-tag {
               display: none;
             }
@@ -1070,6 +1074,7 @@ body {
           padding: 0.9rem 0;
 
           .stage-typographic-col {
+
             .ghost-stream-prev,
             .ghost-stream-next {
               font-size: clamp(1.1rem, 2vw, 1.45rem);
@@ -1214,6 +1219,7 @@ body {
    Comprehensive, pixel-perfect overhaul for all smartphones.
    -------------------------------------------------------------------------- */
 @media screen and (max-width: 768px) {
+
   /* Container Safe Margins */
   .container {
     padding-left: 16px !important;
@@ -1224,7 +1230,11 @@ body {
   }
 
   /* Global typography wrap */
-  h1, h2, h3, h4, p {
+  h1,
+  h2,
+  h3,
+  h4,
+  p {
     word-break: break-word;
     overflow-wrap: break-word;
   }
@@ -1621,10 +1631,11 @@ body {
     }
 
     &__title {
-      font-size: clamp(0.74rem, 2.9vw, 0.86rem) !important;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: clamp(0.76rem, 2.9vw, 0.9rem) !important;
+      line-height: 1.2;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
     }
 
     &__card-wrap {
@@ -2155,6 +2166,7 @@ body {
           .metric-label {
             font-size: 0.68rem;
           }
+
           .metric-val {
             font-size: 0.98rem;
           }
@@ -2289,6 +2301,7 @@ body {
               overflow: hidden;
               text-overflow: ellipsis;
             }
+
             .item-tag {
               display: none;
             }
@@ -2574,7 +2587,8 @@ body {
             font-size: 0.65rem;
           }
 
-          input, textarea {
+          input,
+          textarea {
             padding: 0.75rem 0.9rem;
             font-size: 0.84rem;
             border-radius: 10px;

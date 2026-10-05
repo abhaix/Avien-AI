@@ -33,6 +33,13 @@ const Banner = () => {
         throw new Error(errorData.error || "Failed to save number");
       }
 
+      if (typeof window !== "undefined" && typeof window.gtag === "function") {
+        window.gtag("event", "generate_lead", {
+          form_name: "homepage_callback_request",
+          lead_type: "callback",
+        });
+      }
+
       setMessage("✅ Thank you! We've received your number and will call you back shortly.");
       setPhone("");
       setTimeout(() => {

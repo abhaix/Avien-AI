@@ -176,14 +176,13 @@ const Agency = () => {
 
               {/* Clear Value Description */}
               <p className="consultation-description">
-                A free 30-minute call with a co-founder. You leave with an actionable
-                architectural plan, technical scope, timeline, price, whatever you decide next.
+                Use the conversation to explain your business software or research support needs, ask questions, and discuss possible next steps.
               </p>
 
               {/* Action Button: Send Email */}
               <div className="consultation-action-row">
                 <a
-                  href="mailto:contact@avienai.com?subject=Discovery%20Consultation%20Inquiry"
+                  href="mailto:hello@avien.ai?subject=Discovery%20Consultation%20Inquiry"
                   className="send-email-cta-btn"
                 >
                   <span>SEND US AN EMAIL</span>

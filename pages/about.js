@@ -1,16 +1,10 @@
 import { Agency } from "@/sections";
-import Head from "next/head";
+import SeoHead from "@/components/common/SeoHead";
 
 const AboutPage = () => {
   return (
     <>
-      <Head>
-        <title>About Us - AvienAI</title>
-        <meta
-          name="description"
-          content="Learn about Avien AI, our founding architects, and book a direct 30-minute consultation with our co-founders."
-        />
-      </Head>
+      <SeoHead title="About Avien AI | Custom Software & Research Support" description="Learn about Avien AI's software engineering and academic research support services." path="/about" noindex />
       <Agency />
     </>
   );

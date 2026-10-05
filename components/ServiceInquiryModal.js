@@ -10,6 +10,8 @@ const ServiceInquiryModal = ({
   formState,
   setFormState,
   handleInquirySubmit,
+  inquiryError,
+  isSubmitting,
 }) => {
   if (!selectedService) return null;
 
@@ -42,8 +44,7 @@ const ServiceInquiryModal = ({
               <h3>Inquiry Received</h3>
               <p>
                 Thank you. We have received your request regarding{" "}
-                <strong>{selectedService.title}</strong>. Our lead engineer will
-                contact you shortly.
+                <strong>{selectedService.title}</strong>. We’ll review the details and reply to the email address you provided.
               </p>
             </div>
           ) : (
@@ -57,8 +58,9 @@ const ServiceInquiryModal = ({
               <form onSubmit={handleInquirySubmit} className="scroll-form">
                 <div className="form-row">
                   <div className="form-group">
-                    <label>YOUR NAME</label>
+                    <label htmlFor="inquiry-name">YOUR NAME</label>
                     <input
+                      id="inquiry-name"
                       type="text"
                       required
                       placeholder="Jane Doe"
@@ -69,8 +71,9 @@ const ServiceInquiryModal = ({
                     />
                   </div>
                   <div className="form-group">
-                    <label>EMAIL ADDRESS</label>
+                    <label htmlFor="inquiry-email">EMAIL ADDRESS</label>
                     <input
+                      id="inquiry-email"
                       type="email"
                       required
                       placeholder="jane@example.com"
@@ -83,8 +86,9 @@ const ServiceInquiryModal = ({
                 </div>
 
                 <div className="form-group">
-                  <label>PHONE / WHATSAPP (OPTIONAL)</label>
+                  <label htmlFor="inquiry-phone">PHONE / WHATSAPP (OPTIONAL)</label>
                   <input
+                    id="inquiry-phone"
                     type="tel"
                     placeholder="+1 (555) 000-0000"
                     value={formState.phone}
@@ -95,19 +99,45 @@ const ServiceInquiryModal = ({
                 </div>
 
                 <div className="form-group">
-                  <label>PROJECT NOTES / REQUIREMENTS</label>
+                  <label htmlFor="inquiry-budget">APPROXIMATE BUDGET (OPTIONAL)</label>
+                  <input
+                    id="inquiry-budget"
+                    type="text"
+                    placeholder="Any currency or 'not decided'"
+                    value={formState.budget}
+                    onChange={(e) => setFormState({ ...formState, budget: e.target.value })}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="inquiry-timeframe">TARGET START OR DEADLINE (OPTIONAL)</label>
+                  <input
+                    id="inquiry-timeframe"
+                    type="text"
+                    placeholder="For example, in 2 months"
+                    value={formState.timeframe}
+                    onChange={(e) => setFormState({ ...formState, timeframe: e.target.value })}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="inquiry-message">PROJECT NOTES / REQUIREMENTS</label>
                   <textarea
+                    id="inquiry-message"
                     rows={4}
                     placeholder="Briefly describe your scope or timeline..."
                     value={formState.message}
+                    required
                     onChange={(e) =>
                       setFormState({ ...formState, message: e.target.value })
                     }
                   />
                 </div>
 
-                <button type="submit" className="scroll-submit-btn">
-                  <span>Submit Inquiry</span>
+                {inquiryError && <p role="alert" className="form-error">{inquiryError}</p>}
+
+                <button type="submit" className="scroll-submit-btn" disabled={isSubmitting}>
+                  <span>{isSubmitting ? "Sending..." : "Submit Inquiry"}</span>
                   <HiArrowUpRight />
                 </button>
               </form>
