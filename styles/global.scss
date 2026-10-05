@@ -388,6 +388,7 @@
 .who-we-are__service-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px 24px;
   margin: 20px 0;
 
@@ -1663,6 +1664,11 @@
     padding-top: 0.5rem;
   }
 
+  &__right {
+    min-width: 0;
+    text-align: center;
+  }
+
   &__pill {
     display: inline-block;
     padding: 0.35rem 0.85rem;
@@ -1690,13 +1696,17 @@
   }
 
   &__headline {
-    font-size: clamp(2.2rem, 5vw, 4.2rem);
+    width: 100%;
+    font-size: clamp(2.2rem, 4.6vw, 3.8rem);
     font-weight: 800;
     line-height: 1.12;
     letter-spacing: -0.03em;
     color: #ffffff;
     margin-bottom: 1.5rem;
     max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
 
     span {
       background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.35) 100%);
@@ -1710,6 +1720,9 @@
     line-height: 1.7;
     color: rgba(255, 255, 255, 0.65);
     max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
   }
 
   /* Bento Grid Layout with High-Contrast Dual Tone Cards */
