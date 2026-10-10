@@ -6,7 +6,7 @@ const description =
 
 export default function ResearchSupportPage() {
   const inquiry =
-    "mailto:hello@avien.ai?subject=Academic%20Research%20Support%20Inquiry&body=Degree%20and%20department%3A%0AResearch%20area%3A%0ACurrent%20stage%3A%0ASupport%20needed%3A%0AInstitution%20guidelines%20or%20format%3A%0ATarget%20date%3A";
+    "mailto:aavienai@gmail.com?subject=Academic%20Research%20Support%20Inquiry&body=Degree%20and%20department%3A%0AResearch%20area%3A%0ACurrent%20stage%3A%0ASupport%20needed%3A%0AInstitution%20guidelines%20or%20format%3A%0ATarget%20date%3A";
 
   return (
     <>
@@ -54,7 +54,7 @@ export default function ResearchSupportPage() {
               <p className="seo-landing__eyebrow">RESEARCH &amp; ACADEMIA</p>
               <h1>Master’s &amp; PhD research paper writing support</h1>
               <p className="seo-landing__lead">
-              Practical technical and writing support for postgraduate researchers. Get help clarifying methods, analyzing data, implementing algorithms, improving a draft, or preparing it for your institution’s required format.
+                Practical technical and writing support for postgraduate researchers. Get help clarifying methods, analyzing data, implementing algorithms, improving a draft, or preparing it for your institution’s required format.
               </p>
               <a className="seo-landing__button" href={inquiry}>Discuss research support <span aria-hidden="true">↗</span></a>
               <p className="seo-landing__microcopy">Ethical, student-led support at the stage you need it.</p>

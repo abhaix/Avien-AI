@@ -3,7 +3,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { HiOutlineSearch, HiX } from "react-icons/hi";
 
-// Categories configured for the editorial journal
 const CATEGORIES = [
   { slug: "All", label: "All articles" },
   { slug: "Design", label: "Design" },
@@ -12,15 +11,15 @@ const CATEGORIES = [
 ];
 
 const Blog = ({ initialBlogs = [] }) => {
-  const [blogs, setBlogs] = useState(initialBlogs);
+  const blogs = initialBlogs;
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+
 
   // Filtered blogs based on active category & search query
   const filteredBlogs = useMemo(() => {
     return blogs.filter((item) => {
       const cat = (item.category || item.catgeory || "Technology").toLowerCase();
-      
       const matchesCategory =
         activeCategory === "All" ||
         (activeCategory === "Technology" && cat.includes("tech")) ||
@@ -32,6 +31,7 @@ const Blog = ({ initialBlogs = [] }) => {
         !q ||
         (item.title && item.title.toLowerCase().includes(q)) ||
         (item.mainDescription1 && item.mainDescription1.toLowerCase().includes(q)) ||
+        (item.description && item.description.toLowerCase().includes(q)) ||
         (item.author && item.author.toLowerCase().includes(q)) ||
         (item.category && item.category.toLowerCase().includes(q));
 
@@ -113,7 +113,7 @@ const Blog = ({ initialBlogs = [] }) => {
                   <h3 className="lead-title">{popularLead.title}</h3>
 
                   <p className="lead-excerpt">
-                    {popularLead.mainDescription1 ||
+                    {popularLead.description || popularLead.mainDescription1 ||
                       popularLead.description1 ||
                       "You just raised. The balance sheet looks healthy for the first time, and design is finally an investment you can afford. Then comes the question that splits founding teams..."}
                   </p>

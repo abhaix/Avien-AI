@@ -6,7 +6,7 @@ const description =
 
 export default function CustomSoftwarePage() {
   const inquiry =
-    "mailto:hello@avien.ai?subject=Custom%20Business%20Software%20Inquiry&body=Company%20and%20role%3A%0ACurrent%20tools%20or%20process%3A%0AWhat%20the%20software%20should%20do%3A%0AUsers%20and%20teams%3A%0ARequired%20integrations%3A%0ATarget%20timeline%3A";
+    "mailto:aavienai@gmail.com?subject=Custom%20Business%20Software%20Inquiry&body=Company%20and%20role%3A%0ACurrent%20tools%20or%20process%3A%0AWhat%20the%20software%20should%20do%3A%0AUsers%20and%20teams%3A%0ARequired%20integrations%3A%0ATarget%20timeline%3A";
 
   return (
     <>
@@ -54,7 +54,7 @@ export default function CustomSoftwarePage() {
               <p className="seo-landing__eyebrow">BUSINESS SOFTWARE ENGINEERING</p>
               <h1>Custom CRM, ERP &amp; business software</h1>
               <p className="seo-landing__lead">
-              Avien AI plans and builds software around the way your company works—from customer and sales management to operations, reporting, and connections between existing systems.
+                Avien AI plans and builds software around the way your company works—from customer and sales management to operations, reporting, and connections between existing systems.
               </p>
               <a className="seo-landing__button" href={inquiry}>Discuss your software project <span aria-hidden="true">↗</span></a>
               <p className="seo-landing__microcopy">A focused first conversation. Clear scope before build.</p>

@@ -29,7 +29,7 @@ const Footer = () => {
             </h2>
           </div>
           <div className="cyber-footer__cta-right">
-            <a href="mailto:hello@avien.ai" className="cyber-footer__cta-btn">
+            <a href="mailto:aavienai@gmail.com" className="cyber-footer__cta-btn">
               <span>GET IN TOUCH</span>
               <HiArrowUpRight className="cta-icon" />
             </a>
@@ -55,13 +55,13 @@ const Footer = () => {
             </p>
 
             <div className="cyber-footer__contact-info">
-              <a href="tel:+919106952894" className="cyber-footer__contact-item">
+              <a href="tel:+916353279323" className="cyber-footer__contact-item">
                 <HiPhone className="item-icon" />
-                <span>+91 9106952894</span>
+                <span>+91 6353279323</span>
               </a>
-              <a href="mailto:hello@avien.ai" className="cyber-footer__contact-item">
+              <a href="mailto:aavienai@gmail.com" className="cyber-footer__contact-item">
                 <HiMail className="item-icon" />
-                <span>hello@avien.ai</span>
+                <span>aavienai@gmail.com</span>
               </a>
             </div>
           </div>
@@ -71,6 +71,7 @@ const Footer = () => {
             <h4 className="cyber-footer__col-title">COMPANY</h4>
             <ul className="cyber-footer__links">
               <li><Link href="/agency">About Agency</Link></li>
+              <li><Link href="/contact">Contact Us</Link></li>
               <li><Link href="/showcase">Showcase &amp; Cases</Link></li>
               <li><Link href="/blogs">Research &amp; Blog</Link></li>
               <li><Link href="/services">Services &amp; Stack</Link></li>
@@ -93,7 +94,7 @@ const Footer = () => {
           <div className="cyber-footer__col cyber-footer__col--connect">
             <h4 className="cyber-footer__col-title">CONNECT</h4>
             <div className="cyber-footer__socials">
-              <a
+              {/* <a
                 href="https://facebook.com"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -101,9 +102,9 @@ const Footer = () => {
                 className="cyber-footer__social-link"
               >
                 <BsFacebook />
-              </a>
+              </a> */}
               <a
-                href="https://github.com"
+                href="https://github.com/Avien-ai"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
@@ -112,7 +113,7 @@ const Footer = () => {
                 <AiFillGithub />
               </a>
               <a
-                href="https://www.instagram.com/avien_ai_official"
+                href="https://www.instagram.com/avien_ai"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -121,7 +122,7 @@ const Footer = () => {
                 <AiFillInstagram />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://linkedin.com/company/avien-ai/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"

@@ -13,6 +13,11 @@ const nextConfig = {
         destination: "/agency",
         permanent: true,
       },
+      {
+        source: "/blogs/:id(\\d{10,})",
+        destination: "/blogs",
+        permanent: true,
+      },
     ];
   },
 }

@@ -35,3 +35,35 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 # avienai_test
+
+## Consultation booking setup
+
+The About page booking calendar saves requests to the Firestore collections
+`consultationBookings` and `consultationSlots`. Manage requests at
+`/admin/bookings`.
+
+Before using the booking admin in a deployment:
+
+1. Enable **Email/Password** under Firebase Authentication sign-in providers and
+   create an account for each staff member who should manage bookings.
+2. Copy the staff account's Firebase Authentication UID and set the server
+   environment variable `ADMIN_FIREBASE_UIDS` to the allowed UID or a
+   comma-separated list of allowed UIDs. Do not expose this variable with a
+   `NEXT_PUBLIC_` prefix.
+3. Configure the existing `NEXT_PUBLIC_FIREBASE_*` client settings and
+   `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, and
+   `FIREBASE_PRIVATE_KEY` server credentials in the deployment environment.
+   The client and server project IDs must match.
+4. Restart the local server or redeploy after setting environment variables.
+
+Booking requests are pending until an admin confirms or cancels them. The admin
+page provides the request details and a mail link for follow-up. Confirmation
+does not currently send an automatic email or calendar invitation. Open weekday
+slots are generated for the next 90 days; edit `lib/booking-config.js` to change
+the offered times or time zones.
+
+In the admin page, **Manage unavailable dates** can block every open time on a
+date or one specific time when a booking came through another channel. Existing
+customer requests are preserved. Manually blocked times can be reopened from
+the same control. The About page checks Firestore when it loads or changes
+months.

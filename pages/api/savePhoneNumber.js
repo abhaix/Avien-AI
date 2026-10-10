@@ -1,4 +1,4 @@
-import { adminDb } from '../../lib/firebase-admin';
+import { getAdminDb, FieldValue } from '../../lib/firebase-admin';
 
 export default async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json');
@@ -24,9 +24,9 @@ export default async function handler(req, res) {
     }
 
     // Save to Firestore
-    const docRef = await adminDb.collection('phoneNumbers').add({
+    const docRef = await getAdminDb().collection('phoneNumbers').add({
       number: cleanPhone,
-      timestamp: new Date().toISOString(),
+      timestamp: FieldValue.serverTimestamp(),
       status: 'pending'
     });
 

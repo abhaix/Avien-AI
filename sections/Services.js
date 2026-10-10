@@ -242,7 +242,7 @@ const Services = () => {
         }),
       });
 
-      if (!response.ok) throw new Error("The inquiry could not be sent. Please try again or email hello@avien.ai.");
+      if (!response.ok) throw new Error("The inquiry could not be sent. Please try again or email aavienai@gmail.com.");
 
       if (typeof window !== "undefined" && typeof window.gtag === "function") {
         window.gtag("event", "generate_lead", {
@@ -348,7 +348,7 @@ const Services = () => {
               </nav>
 
               <div className="sidebar-footer">
-                <a href="mailto:hello@avien.ai" className="sidebar-contact-btn">
+                <a href="mailto:aavienai@gmail.com" className="sidebar-contact-btn">
                   <span>Start a Conversation</span>
                   <HiArrowUpRight />
                 </a>
@@ -440,7 +440,7 @@ const Services = () => {
                       Inquire About This Service
                     </button>
 
-                    <a href="mailto:hello@avien.ai" className="btn-fill">
+                    <a href="mailto:aavienai@gmail.com" className="btn-fill">
                       <span>Start Project</span>
                       <HiArrowUpRight className="icon" />
                     </a>
@@ -491,7 +491,7 @@ const Services = () => {
           </div>
 
           <div className="scroll-cta__right">
-            <a href="mailto:hello@avien.ai" className="scroll-cta-btn">
+            <a href="mailto:aavienai@gmail.com" className="scroll-cta-btn">
               <span>TALK TO US</span>
               <HiOutlineArrowRight />
             </a>

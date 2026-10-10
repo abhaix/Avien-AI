@@ -15,8 +15,6 @@ import LazySection from "@/components/common/LazySection";
 
 const ShowCase = dynamic(() => import("@/components/ShowCase"), { ssr: false });
 
-import { fetchWithCache } from "@/lib/apiCache";
-
 const TECH_PARTNERS = [
   ["React", "Next.js"],
   ["TypeScript", "Node.js"],
@@ -28,20 +26,8 @@ const TECH_PARTNERS = [
   ["OpenAI / RAG", "FastAPI"],
 ];
 
-const Hero = () => {
-  const [blogs, setBlogs] = useState([]);
+const Hero = ({ blogs = [] }) => {
   const [flippedCards, setFlippedCards] = useState({});
-
-  useEffect(() => {
-    fetchWithCache("/api/blogs")
-      .then((data) => {
-        if (Array.isArray(data)) {
-          const sortedBlogs = [...data].sort((a, b) => new Date(b.date) - new Date(a.date));
-          setBlogs(sortedBlogs.slice(0, 2));
-        }
-      })
-      .catch((error) => console.error("Error fetching blogs:", error));
-  }, []);
 
   // Automated sequential auto-flip loop across all cards
   useEffect(() => {

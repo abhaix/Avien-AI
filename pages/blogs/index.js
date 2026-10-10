@@ -7,16 +7,24 @@ const Blogs = ({ blogs }) => {
   return (
     <>
       <SeoHead
-        title="Software Engineering & Research Insights | Avien AI"
-        description="Read Avien AI perspectives on custom software, AI engineering, and responsible academic research practice."
+        title="Business Software & CRM Insights | Avien AI"
+        description="Practical guidance on choosing and building custom CRM, ERP, and business software from Avien AI."
         path="/blogs"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://avienai.com/" },
+            { "@type": "ListItem", position: 2, name: "Blog", item: "https://avienai.com/blogs" },
+          ],
+        }}
       />
       <Blog initialBlogs={blogs} />
     </>
   )
 }
 
-export async function getServerSideProps() {
+export async function getStaticProps() {
   const dataPath = path.join(process.cwd(), "public", "data", "blogdata.json")
   try {
     const blogs = JSON.parse(await fs.readFile(dataPath, "utf8"))

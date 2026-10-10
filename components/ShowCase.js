@@ -233,7 +233,7 @@ export default function ShowCase() {
           <div className="impact-cta-wrapper">
             <motion.button
               className="impact-book-btn"
-              onClick={() => setShowModal(true)}
+              onClick={() => window.location.assign("/agency#consultation-calendar")}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >

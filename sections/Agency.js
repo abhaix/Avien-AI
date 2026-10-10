@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
+import { BOOKING_BASE_TIME_ZONE, BOOKING_TIME_SLOTS, BOOKING_TIMEZONES, formatAppointmentForTimeZone, formatLocalDate, formatSlotForTimeZone, isBookableDate } from "@/lib/booking-config";
 import {
   HiOutlineCalendar,
   HiOutlineClock,
@@ -26,43 +27,60 @@ const AgencyVideoModal = dynamic(
   { ssr: false }
 );
 
-// Time slots available for discovery call
-const AVAILABLE_TIME_SLOTS = [
-  "10:00 AM",
-  "11:30 AM",
-  "02:00 PM",
-  "03:30 PM",
-  "05:00 PM",
-];
-
-// Timezones supported
-const TIMEZONES = [
-  { label: "India Standard Time (IST)", city: "Mumbai", offset: "+05:30" },
-  { label: "Pacific Standard Time (PST)", city: "San Francisco", offset: "-08:00" },
-  { label: "Eastern Standard Time (EST)", city: "New York", offset: "-05:00" },
-  { label: "Central European Time (CET)", city: "Paris", offset: "+01:00" },
-  { label: "Greenwich Mean Time (GMT)", city: "London", offset: "+00:00" },
-];
+function getFirstBookableDate(from = new Date()) {
+  const parts = new Intl.DateTimeFormat("en", { timeZone: BOOKING_BASE_TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit" })
+    .formatToParts(from).reduce((value, part) => {
+      if (part.type !== "literal") value[part.type] = Number(part.value);
+      return value;
+    }, {});
+  const date = new Date(parts.year, parts.month - 1, parts.day + 1);
+  while (date.getDay() === 0 || date.getDay() === 6) date.setDate(date.getDate() + 1);
+  return date;
+}
 
 const Agency = () => {
   // Calendar state
-  const [currentYear, setCurrentYear] = useState(2026);
-  const [currentMonthIndex, setCurrentMonthIndex] = useState(8); // September (0-indexed)
-  const [selectedDay, setSelectedDay] = useState(29);
+  const [initialDate] = useState(() => getFirstBookableDate());
+  const [currentYear, setCurrentYear] = useState(initialDate.getFullYear());
+  const [currentMonthIndex, setCurrentMonthIndex] = useState(initialDate.getMonth());
+  const [selectedDay, setSelectedDay] = useState(initialDate.getDate());
   const [selectedTimeSlot, setSelectedTimeSlot] = useState("02:00 PM");
-  const [selectedTimezone, setSelectedTimezone] = useState(TIMEZONES[0]);
+  const [selectedTimezone, setSelectedTimezone] = useState(BOOKING_TIMEZONES[0]);
   const [showTimezoneDropdown, setShowTimezoneDropdown] = useState(false);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
 
   // Booking form state
   const [bookingName, setBookingName] = useState("");
   const [bookingEmail, setBookingEmail] = useState("");
+  const [bookingPhone, setBookingPhone] = useState("");
   const [bookingNote, setBookingNote] = useState("");
   const [isBooked, setIsBooked] = useState(false);
   const [showBookingModal, setShowBookingModal] = useState(false);
+  const [bookedSlots, setBookedSlots] = useState([]);
+  const [availabilityLoading, setAvailabilityLoading] = useState(true);
+  const [availabilityError, setAvailabilityError] = useState("");
+  const [bookingError, setBookingError] = useState("");
+  const [isSubmittingBooking, setIsSubmittingBooking] = useState(false);
 
   // Live clocks state
   const [liveParisTime, setLiveParisTime] = useState("09:01 AM");
+
+  useEffect(() => {
+    let active = true;
+    const month = `${currentYear}-${String(currentMonthIndex + 1).padStart(2, "0")}`;
+    setAvailabilityLoading(true);
+    setAvailabilityError("");
+    fetch(`/api/bookings?month=${month}`)
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not check availability.");
+        return result;
+      })
+      .then((result) => { if (active) setBookedSlots(result.booked || []); })
+      .catch((error) => { if (active) { setBookedSlots([]); setAvailabilityError(error.message); } })
+      .finally(() => { if (active) setAvailabilityLoading(false); });
+    return () => { active = false; };
+  }, [currentYear, currentMonthIndex]);
 
   useEffect(() => {
     const updateTime = () => {
@@ -97,6 +115,7 @@ const Agency = () => {
   const startDayOffset = firstDayOfWeek === 0 ? 6 : firstDayOfWeek - 1;
 
   const handlePrevMonth = () => {
+    setSelectedDay(null);
     if (currentMonthIndex === 0) {
       setCurrentMonthIndex(11);
       setCurrentYear(currentYear - 1);
@@ -106,6 +125,7 @@ const Agency = () => {
   };
 
   const handleNextMonth = () => {
+    setSelectedDay(null);
     if (currentMonthIndex === 11) {
       setCurrentMonthIndex(0);
       setCurrentYear(currentYear + 1);
@@ -114,13 +134,44 @@ const Agency = () => {
     }
   };
 
-  const handleConfirmBooking = (e) => {
+  const isSlotBooked = (day, slot) => bookedSlots.includes(`${formatLocalDate(currentYear, currentMonthIndex, day)}|${slot}`);
+  const selectedDate = selectedDay ? formatLocalDate(currentYear, currentMonthIndex, selectedDay) : "";
+  const isDayBookable = (day) => isBookableDate(formatLocalDate(currentYear, currentMonthIndex, day))
+    && !BOOKING_TIME_SLOTS.every((slot) => isSlotBooked(day, slot));
+
+  const handleConfirmBooking = async (e) => {
     e.preventDefault();
-    if (bookingName.trim() && bookingEmail.trim()) {
+    if (!bookingName.trim() || !bookingEmail.trim() || !selectedDay) return;
+    setIsSubmittingBooking(true);
+    setBookingError("");
+    try {
+      const response = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: bookingName,
+          email: bookingEmail,
+          phone: bookingPhone,
+          note: bookingNote,
+          date: formatLocalDate(currentYear, currentMonthIndex, selectedDay),
+          timeSlot: selectedTimeSlot,
+          timeZone: selectedTimezone.timeZone,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "We could not save your consultation request.");
+      setBookedSlots((slots) => [...slots, `${formatLocalDate(currentYear, currentMonthIndex, selectedDay)}|${selectedTimeSlot}`]);
       setIsBooked(true);
       setTimeout(() => {
         setShowBookingModal(false);
       }, 2500);
+    } catch (error) {
+      setBookingError(error.message);
+      if (error.message.toLowerCase().includes("just taken")) {
+        setBookedSlots((slots) => [...slots, `${formatLocalDate(currentYear, currentMonthIndex, selectedDay)}|${selectedTimeSlot}`]);
+      }
+    } finally {
+      setIsSubmittingBooking(false);
     }
   };
 
@@ -182,7 +233,7 @@ const Agency = () => {
               {/* Action Button: Send Email */}
               <div className="consultation-action-row">
                 <a
-                  href="mailto:hello@avien.ai?subject=Discovery%20Consultation%20Inquiry"
+                  href="mailto:aavienai@gmail.com?subject=Discovery%20Consultation%20Inquiry"
                   className="send-email-cta-btn"
                 >
                   <span>SEND US AN EMAIL</span>
@@ -202,7 +253,7 @@ const Agency = () => {
                 >
                   <img
                     src="/images/testimonial_curtain.webp"
-                    alt="Founder studio film"
+                    alt="Avien AI Enterprise CRM and ERP executive presentation"
                     className="video-poster-img"
                   />
                   <div className="video-scrim-overlay" />
@@ -221,7 +272,7 @@ const Agency = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <div className="porcelain-calendar-desk">
+              <div className="porcelain-calendar-desk" id="consultation-calendar">
                 {/* Desk Header */}
                 <h3 className="desk-title">Select a Day</h3>
 
@@ -268,18 +319,21 @@ const Agency = () => {
                   {Array.from({ length: daysInMonth }).map((_, i) => {
                     const dayNum = i + 1;
                     const isSelected = selectedDay === dayNum;
-                    const isAvailable = dayNum >= 28 && dayNum <= 30; // Active demo dates matching reference
+                    const isAvailable = !availabilityLoading && !availabilityError && isDayBookable(dayNum);
 
                     return (
                       <button
                         key={dayNum}
+                        type="button"
+                        disabled={!isAvailable}
                         onClick={() => {
                           setSelectedDay(dayNum);
-                          setShowBookingModal(true);
+                          setIsBooked(false);
+                          setBookingError("");
                         }}
-                        className={`date-cell ${isSelected ? "selected" : ""} ${
-                          isAvailable ? "available" : "standard"
-                        }`}
+                        className={`date-cell ${isSelected ? "selected" : ""} ${isAvailable ? "available" : "standard unavailable"
+                          }`}
+                        aria-label={`${MONTH_NAMES[currentMonthIndex]} ${dayNum}${isAvailable ? ", available" : ", unavailable"}`}
                       >
                         <span className="day-number">{dayNum}</span>
                         {isSelected && <span className="selection-dot" />}
@@ -294,22 +348,26 @@ const Agency = () => {
                     <HiOutlineClock className="icon" /> Available Slots:
                   </span>
                   <div className="slots-pills">
-                    {AVAILABLE_TIME_SLOTS.map((slot) => (
+                    {BOOKING_TIME_SLOTS.map((slot) => (
                       <button
                         key={slot}
+                        type="button"
+                        disabled={!selectedDay || !isDayBookable(selectedDay) || isSlotBooked(selectedDay, slot) || availabilityLoading || Boolean(availabilityError)}
                         onClick={() => {
                           setSelectedTimeSlot(slot);
+                          setBookingError("");
                           setShowBookingModal(true);
                         }}
-                        className={`slot-pill ${
-                          selectedTimeSlot === slot ? "active" : ""
-                        }`}
+                        className={`slot-pill ${selectedTimeSlot === slot ? "active" : ""
+                          }`}
                       >
-                        {slot}
+                        {formatSlotForTimeZone(selectedDate, slot, selectedTimezone.timeZone)}
                       </button>
                     ))}
                   </div>
                 </div>
+                {availabilityError && <p className="calendar-availability-message" role="status">Availability is temporarily unavailable. Please email aavienai@gmail.com.</p>}
+                {!availabilityError && <p className="calendar-availability-message" role="status">{availabilityLoading ? "Checking live availability…" : "Appointments use India Standard Time and are converted to your selected time zone."}</p>}
 
                 {/* Timezone Selector Footer */}
                 <div className="calendar-timezone-footer">
@@ -328,20 +386,19 @@ const Agency = () => {
 
                     {showTimezoneDropdown && (
                       <div className="tz-dropdown-menu">
-                        {TIMEZONES.map((tz) => (
+                        {BOOKING_TIMEZONES.map((tz) => (
                           <button
                             key={tz.city}
                             onClick={() => {
                               setSelectedTimezone(tz);
                               setShowTimezoneDropdown(false);
                             }}
-                            className={`tz-option ${
-                              selectedTimezone.city === tz.city ? "active" : ""
-                            }`}
+                            className={`tz-option ${selectedTimezone.city === tz.city ? "active" : ""
+                              }`}
                           >
                             <span>{tz.label}</span>
                             <span className="tz-city-badge">
-                              {tz.city} ({tz.offset})
+                              {tz.city} ({new Intl.DateTimeFormat("en", { timeZone: tz.timeZone, timeZoneName: "short" }).formatToParts(new Date()).find((part) => part.type === "timeZoneName")?.value})
                             </span>
                           </button>
                         ))}
@@ -374,7 +431,7 @@ const Agency = () => {
         <div className="container">
           <div className="manifesto-header-row">
             <span className="manifesto-pill-tag">(Who We Are &amp; Why We Exist)</span>
-            <span className="manifesto-code">[ 01 // FOUNDING BLUEPRINT ]</span>
+            <span className="manifesto-code">[ 01 // FOUNDING BLUEPRINT • EST. 01/11/2025 ]</span>
           </div>
 
           <div className="manifesto-split-layout">
@@ -387,7 +444,7 @@ const Agency = () => {
 
             <div className="manifesto-text-col">
               <p className="manifesto-lead-p">
-                Avien AI was founded on a simple conviction: technology companies waste millions of dollars
+                AvienAI (also referred to as Avien AI) was founded on <strong>November 1, 2025 (01/11/2025)</strong> on a simple conviction: technology companies waste millions of dollars
                 navigating bloated agency hierarchies, junior account managers, and disconnected design templates.
               </p>
               <p className="manifesto-body-p">
@@ -435,6 +492,12 @@ const Agency = () => {
       <section className="agency-metrics-strip">
         <div className="container">
           <div className="metrics-open-row">
+            <div className="metric-box">
+              <span className="metric-num">2025</span>
+              <span className="metric-label">Founded • 01/11/2025</span>
+            </div>
+            <div className="metric-separator" />
+
             <div className="metric-box">
               <span className="metric-num">$180M+</span>
               <span className="metric-label">Client Valuation Supported</span>
@@ -568,7 +631,7 @@ const Agency = () => {
                 <span>Select a Day Above</span>
                 <HiOutlineCalendar />
               </button>
-              <a href="mailto:hello@avien.ai" className="colophon-inquiry-link">
+              <a href="mailto:aavienai@gmail.com" className="colophon-inquiry-link">
                 <span>Detailed Project Inquiry</span>
                 <HiOutlineArrowRight />
               </a>
@@ -589,6 +652,8 @@ const Agency = () => {
         setBookingName={setBookingName}
         bookingEmail={bookingEmail}
         setBookingEmail={setBookingEmail}
+        bookingPhone={bookingPhone}
+        setBookingPhone={setBookingPhone}
         bookingNote={bookingNote}
         setBookingNote={setBookingNote}
         handleConfirmBooking={handleConfirmBooking}
@@ -596,7 +661,12 @@ const Agency = () => {
         selectedDay={selectedDay}
         currentYear={currentYear}
         selectedTimeSlot={selectedTimeSlot}
+        selectedTimeLabel={formatSlotForTimeZone(selectedDate, selectedTimeSlot, selectedTimezone.timeZone)}
+        selectedAppointmentLabel={formatAppointmentForTimeZone(selectedDate, selectedTimeSlot, selectedTimezone.timeZone)}
         timezoneCity={selectedTimezone.city}
+        timezoneLabel={selectedTimezone.label}
+        isSubmitting={isSubmittingBooking}
+        bookingError={bookingError}
       />
 
       {/* =================================================================

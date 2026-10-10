@@ -30,7 +30,7 @@ const BlogCard = ({ blogs = [] }) => {
             Latest news &amp; <span className="title-gradient">articles</span>
           </h2>
           <p className="editorial-blog-sub">
-            Deep-dives into enterprise LLM deployment, local RAG architectures, and autonomous agent swarms.
+            Practical guides to choosing and building custom business software, CRM, and ERP systems.
           </p>
         </div>
 
@@ -39,8 +39,16 @@ const BlogCard = ({ blogs = [] }) => {
           {blogs.map((item, index) => {
             const category = item.category || item.catgeory || "Research";
             const coverImg = item.cover || "/images/llm.webp";
-            const dateStr = item.date || "2025";
+            const dateStr = item.date
+              ? new Date(`${item.date}T00:00:00Z`).toLocaleDateString("en", {
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                  timeZone: "UTC",
+                })
+              : null;
             const snippet =
+              item.description ||
               item.mainDescription1 ||
               item.description1 ||
               "Explore our latest engineering insights on building scalable AI infrastructure.";
@@ -68,9 +76,8 @@ const BlogCard = ({ blogs = [] }) => {
                 <div className="editorial-blog-body">
                   <div className="editorial-blog-date">
                     <HiOutlineClock />
-                    <span>{dateStr}</span>
-                    <span className="editorial-blog-sep">•</span>
-                    <span>5 MIN READ</span>
+                    {dateStr && <><span>{dateStr}</span><span className="editorial-blog-sep">•</span></>}
+                    <span>{item.readTime || "READ ARTICLE"}</span>
                   </div>
 
                   <h3 className="editorial-blog-card-title">

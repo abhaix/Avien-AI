@@ -85,14 +85,18 @@ export default function Testimonial() {
       const scrollable = Math.max(el.offsetHeight - window.innerHeight, 1);
       const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
       targetProgressRef.current = raw;
+      if (!animId) animId = window.requestAnimationFrame(renderLoop);
     };
 
     // Zero-Friction Direct DOM Mutation Loop with Even Pacing & Full Card Visibility
     const renderLoop = () => {
+      animId = 0;
       const diff = targetProgressRef.current - currentProgressRef.current;
 
       const isMobileScreen = typeof window !== "undefined" && window.innerWidth <= 768;
-      const lerpSpeed = isMobileScreen ? 0.22 : 0.065;
+      const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      // Reduce the lag between scroll input and the cards, and honor reduced motion.
+      const lerpSpeed = reduceMotion ? 1 : (isMobileScreen ? 0.12 : 0.075);
 
       if (Math.abs(diff) > 0.00001) {
         currentProgressRef.current += diff * lerpSpeed;
@@ -164,13 +168,17 @@ export default function Testimonial() {
         numRef.current.innerText = currentNum;
       }
 
-      animId = window.requestAnimationFrame(renderLoop);
+      if (Math.abs(targetProgressRef.current - currentProgressRef.current) > 0.0005) {
+        animId = window.requestAnimationFrame(renderLoop);
+      } else {
+        currentProgressRef.current = targetProgressRef.current;
+        animId = 0;
+      }
     };
 
     updateTarget();
     window.addEventListener("scroll", updateTarget, { passive: true });
     window.addEventListener("resize", updateTarget);
-    animId = window.requestAnimationFrame(renderLoop);
 
     return () => {
       window.removeEventListener("scroll", updateTarget);

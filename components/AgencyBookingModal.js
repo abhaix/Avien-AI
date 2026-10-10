@@ -11,6 +11,8 @@ const AgencyBookingModal = ({
   setBookingName,
   bookingEmail,
   setBookingEmail,
+  bookingPhone,
+  setBookingPhone,
   bookingNote,
   setBookingNote,
   handleConfirmBooking,
@@ -18,7 +20,12 @@ const AgencyBookingModal = ({
   selectedDay,
   currentYear,
   selectedTimeSlot,
+  selectedTimeLabel,
+  selectedAppointmentLabel,
   timezoneCity,
+  timezoneLabel,
+  isSubmitting,
+  bookingError,
 }) => {
   if (!showBookingModal) return null;
 
@@ -44,13 +51,13 @@ const AgencyBookingModal = ({
               <div className="success-icon-circ">
                 <HiOutlineCheck />
               </div>
-              <h3 className="success-modal-title">Consultation Reserved!</h3>
+              <h3 className="success-modal-title">Request received</h3>
               <p className="success-modal-desc">
-                You are scheduled for a direct 30-minute discovery call with Alexander Black on{" "}
+                Your consultation request has been saved. Our team will contact you to confirm the call on{" "}
                 <strong>
-                  {currentMonthName} {selectedDay}, {currentYear} at {selectedTimeSlot} ({timezoneCity})
+                  {selectedAppointmentLabel || `${currentMonthName} ${selectedDay}, ${currentYear} at ${selectedTimeLabel || selectedTimeSlot}`} ({timezoneLabel || timezoneCity})
                 </strong>
-                . A calendar invite has been sent to your email.
+                . This is a request, not a confirmed calendar invitation.
               </p>
               <button
                 onClick={() => {
@@ -66,15 +73,15 @@ const AgencyBookingModal = ({
             <div className="booking-form-view">
               <div className="modal-header-meta">
                 <span className="modal-eyebrow">
-                  <HiOutlineSparkles /> 30-Minute Founder Consultation
+                  <HiOutlineSparkles /> CONSULTATION REQUEST
                 </span>
-                <h3 className="modal-main-title">Confirm Your Session</h3>
+                <h3 className="modal-main-title">Request a consultation</h3>
                 <p className="modal-slot-display">
                   <HiOutlineCalendar className="icon" />{" "}
                   <strong>
-                    {currentMonthName} {selectedDay}, {currentYear}
+                    {selectedAppointmentLabel || `${currentMonthName} ${selectedDay}, ${currentYear}`}
                   </strong>{" "}
-                  at <strong>{selectedTimeSlot}</strong> ({timezoneCity})
+                  {!selectedAppointmentLabel && <>at <strong>{selectedTimeLabel || selectedTimeSlot}</strong> </>}({timezoneLabel || timezoneCity})
                 </p>
               </div>
 
@@ -104,6 +111,20 @@ const AgencyBookingModal = ({
                 </div>
 
                 <div className="form-group">
+                  <label>Phone / WhatsApp number *</label>
+                  <input
+                    type="tel"
+                    required
+                    autoComplete="tel"
+                    inputMode="tel"
+                    value={bookingPhone}
+                    onChange={(e) => setBookingPhone(e.target.value)}
+                    placeholder="e.g. +1 555 123 4567"
+                    className="modal-input"
+                  />
+                </div>
+
+                <div className="form-group">
                   <label>Project Vision / Tech Stack (Optional)</label>
                   <textarea
                     rows={3}
@@ -114,12 +135,14 @@ const AgencyBookingModal = ({
                   />
                 </div>
 
-                <button type="submit" className="confirm-booking-btn">
-                  <span>Reserve Consultation with Alexander</span>
-                  <HiOutlineArrowRight />
+                {bookingError && <p className="booking-form-error" role="alert">{bookingError}</p>}
+
+                <button type="submit" className="confirm-booking-btn" disabled={isSubmitting}>
+                  <span>{isSubmitting ? "Saving your request…" : "Request this consultation"}</span>
+                  {!isSubmitting && <HiOutlineArrowRight />}
                 </button>
                 <span className="privacy-reassurance">
-                  Strict NDA compliance. No sales reps, guaranteed.
+                  Our team will use these details to follow up on your consultation request.
                 </span>
               </form>
             </div>

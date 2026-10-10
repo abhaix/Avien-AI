@@ -1,44 +1,86 @@
 import nodemailer from 'nodemailer';
+import { getAdminDb, FieldValue } from '../../lib/firebase-admin';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ message: 'Method Not Allowed' });
   }
 
-  const { name, email, budget, timeframe, projectDetails } = req.body;
+  const { name, email, budget, timeframe, projectDetails } = req.body || {};
 
   if (!name || !email || !projectDetails) {
-    return res.status(400).json({ message: 'Missing required fields' });
+    return res.status(400).json({ message: 'Missing required fields (name, email, projectDetails)' });
   }
 
+  let firestoreSaved = false;
+  let emailSent = false;
+  let firestoreError = null;
+  let emailError = null;
+
+  // 1. Persist inquiry to Firestore (fail-safe)
   try {
-    // Configure SMTP transporter using environment variables
-    const transporter = nodemailer.createTransport({
-      service: 'Gmail', // Use your email provider
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
+    const db = getAdminDb();
+    await db.collection('contactInquiries').add({
+      name: String(name).slice(0, 100),
+      email: String(email).slice(0, 150),
+      budget: budget ? String(budget).slice(0, 50) : null,
+      timeframe: timeframe ? String(timeframe).slice(0, 50) : null,
+      projectDetails: String(projectDetails).slice(0, 4000),
+      createdAt: FieldValue.serverTimestamp(),
+      status: 'new',
     });
-
-    const mailOptions = {
-      from: process.env.EMAIL_USER,
-      to: process.env.EMAIL_TO, // Your receiving email
-      subject: `New Contact Form Submission from ${name}`,
-      text: `
-        Name: ${name}
-        Email: ${email}
-        Budget: ${budget || 'Not specified'}
-        Timeframe: ${timeframe || 'Not specified'}
-        Project Details: ${projectDetails}
-      `,
-    };
-
-    await transporter.sendMail(mailOptions);
-
-    res.status(200).json({ message: 'Email sent successfully!' });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: 'Error sending email', error: error.message });
+    firestoreSaved = true;
+  } catch (err) {
+    firestoreError = err.message;
+    console.warn('Firestore inquiry storage notice:', err.message);
   }
+
+  // 2. Dispatch email via Nodemailer if SMTP credentials are provided
+  if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+    try {
+      const transporter = nodemailer.createTransport({
+        service: 'Gmail',
+        auth: {
+          user: process.env.EMAIL_USER,
+          pass: process.env.EMAIL_PASS,
+        },
+      });
+
+      const recipient = process.env.EMAIL_TO || 'aavienai@gmail.com';
+
+      const mailOptions = {
+        from: process.env.EMAIL_USER,
+        to: recipient,
+        subject: `New Inquiry from ${name} via avienai.com`,
+        text: `
+Name: ${name}
+Email: ${email}
+Budget: ${budget || 'Not specified'}
+Timeframe: ${timeframe || 'Not specified'}
+
+Project Details:
+${projectDetails}
+        `.trim(),
+      };
+
+      await transporter.sendMail(mailOptions);
+      emailSent = true;
+    } catch (err) {
+      emailError = err.message;
+      console.error('Nodemailer dispatch error:', err.message);
+    }
+  }
+
+  if (firestoreSaved || emailSent) {
+    return res.status(200).json({
+      message: 'Inquiry received successfully!',
+      firestoreSaved,
+      emailSent,
+    });
+  }
+
+  return res.status(500).json({
+    message: 'Unable to process inquiry at this time. Please contact us directly at aavienai@gmail.com.',
+    details: { firestoreError, emailError },
+  });
 }

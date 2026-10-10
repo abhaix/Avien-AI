@@ -1,8 +1,10 @@
 import { Hero } from "@/sections"
 import SplashScreen from "@/components/SplashScreen"
 import SeoHead from "@/components/common/SeoHead"
+import fs from "fs/promises"
+import path from "path"
 
-export default function Home() {
+export default function Home({ blogs }) {
   return (
     <>
       <SeoHead
@@ -17,11 +19,18 @@ export default function Home() {
             {
               "@type": "Organization",
               "@id": "https://avienai.com/#organization",
-              name: "Avien AI",
+              name: "AvienAI",
+              alternateName: "Avien AI",
               url: "https://avienai.com/",
               logo: "https://avienai.com/logo.png",
-              email: "hello@avien.ai",
-              telephone: "+91 9106952894",
+              email: "aavienai@gmail.com",
+              telephone: "+91 6353279323",
+              foundingDate: "2025-11-01",
+              sameAs: [
+                "https://www.instagram.com/avien_ai",
+                "https://www.linkedin.com/company/avien-ai/",
+                "https://github.com/Avien-ai",
+              ],
             },
             {
               "@type": "WebSite",
@@ -35,7 +44,17 @@ export default function Home() {
         }}
       />
       <SplashScreen />
-      <Hero />
+      <Hero blogs={blogs} />
     </>
   )
+}
+
+export async function getStaticProps() {
+  try {
+    const dataPath = path.join(process.cwd(), "public", "data", "blogdata.json")
+    const blogs = JSON.parse(await fs.readFile(dataPath, "utf8"))
+    return { props: { blogs: Array.isArray(blogs) ? blogs : [] } }
+  } catch {
+    return { props: { blogs: [] } }
+  }
 }

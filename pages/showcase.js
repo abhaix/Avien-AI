@@ -11,6 +11,14 @@ const showcase = () => {
         path="/showcase"
         image="/images/company-portfolio_cover.webp"
         imageAlt="Selected software projects built by Avien AI"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://avienai.com/" },
+            { "@type": "ListItem", position: 2, name: "Showcase", item: "https://avienai.com/showcase" },
+          ],
+        }}
       />
       <ShowCase />
     </>

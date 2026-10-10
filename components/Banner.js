@@ -81,7 +81,7 @@ const Banner = () => {
             <div className="editorial-cta__actions">
               <motion.button
                 className="editorial-cta__btn"
-                onClick={() => setShowPopup(true)}
+                onClick={() => window.location.assign("/agency#consultation-calendar")}
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
               >
