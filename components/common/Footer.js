@@ -89,11 +89,18 @@ const Footer = () => {
             <h4 className="cyber-footer__col-title">SOLUTIONS</h4>
             <ul className="cyber-footer__links">
               <li><Link href="/custom-software">Custom CRM &amp; ERP software</Link></li>
-              <li><Link href="/edtech">EdTech &amp; live AI training</Link></li>
               <li><Link href="/research-support">Master&apos;s &amp; PhD research support</Link></li>
               <li><Link href="/services#ai-automation">AI automation</Link></li>
               <li><Link href="/services#web-engineering">Web application development</Link></li>
               <li><Link href="/services#e-commerce">E-commerce engineering</Link></li>
+            </ul>
+            <h4 className="cyber-footer__col-title" style={{ marginTop: "22px" }}>EDTECH</h4>
+            <ul className="cyber-footer__links">
+              <li><Link href="/edtech">EdTech Overview</Link></li>
+              <li><Link href="/edtech/machine-learning-deep-learning">ML &amp; Deep Learning</Link></li>
+              <li><Link href="/edtech/building-fine-tuning-llms">Building &amp; Fine-Tuning LLMs</Link></li>
+              <li><Link href="/edtech/rag-agentic-ai">RAG &amp; Agentic AI</Link></li>
+              <li><Link href="/edtech/training">College &amp; Company Training</Link></li>
             </ul>
           </div>
 

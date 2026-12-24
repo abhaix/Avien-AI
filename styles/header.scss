@@ -354,3 +354,135 @@
     }
   }
 }
+
+/* --------------------------------------------------------------------------
+   EDTECH NAVBAR DROPDOWN (Desktop & Mobile)
+   -------------------------------------------------------------------------- */
+.header-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  &__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.72);
+    padding: 6px 2px;
+    white-space: nowrap;
+    transition: color 0.22s ease;
+
+    &:hover {
+      color: #ffffff;
+    }
+  }
+
+  &__chevron {
+    font-size: 1rem;
+    transition: transform 0.2s ease;
+  }
+
+  &.is-open &__chevron,
+  &:hover &__chevron {
+    transform: rotate(180deg);
+  }
+
+  &__menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 270px;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    background: rgba(8, 13, 22, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.75);
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 1005;
+
+    a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+      transition: background 0.18s ease, color 0.18s ease;
+
+      &:hover,
+      &.is-current {
+        background: rgba(0, 174, 232, 0.14);
+        color: #ffffff;
+      }
+    }
+  }
+
+  &.is-open &__menu,
+  &:hover &__menu {
+    display: flex;
+  }
+}
+
+.mobile-nav-dropdown {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 13px 18px;
+    border: 0;
+    border-left: 3px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    font-family: "Poppins", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.82);
+    text-align: left;
+    cursor: pointer;
+
+    &.activeLink {
+      color: $green !important;
+      font-weight: 600;
+      background: rgba($green, 0.08) !important;
+      border-left-color: $green !important;
+    }
+  }
+
+  &__chevron {
+    font-size: 1.15rem;
+    transition: transform 0.2s ease;
+
+    &.is-open {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px 0 8px 16px;
+
+    a.mobile-nav-sublink {
+      font-size: 0.94rem;
+      padding: 10px 14px;
+    }
+  }
+}

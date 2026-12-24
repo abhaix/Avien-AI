@@ -9250,6 +9250,146 @@
     gap: 4px;
   }
 }
+
+.edtech-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 24px;
+  margin-top: 28px;
+
+  .seo-landing__button {
+    margin-top: 0;
+  }
+}
+
+.edtech-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #8bdcff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+
+  &:hover {
+    color: #00e599;
+  }
+}
+
+.edtech-audience-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+
+  @media (max-width: 960px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.edtech-info-card {
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+
+  h3 {
+    margin: 0 0 10px;
+    font-size: 1.08rem;
+  }
+
+  p {
+    margin: 0;
+    color: #9eabb9;
+    font-size: 0.93rem;
+    line-height: 1.65;
+  }
+}
+
+.edtech-path-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.edtech-path-card {
+  padding: 22px 24px;
+  border: 1px solid rgba(0, 174, 232, 0.25);
+  border-radius: 12px;
+  background: rgba(0, 174, 232, 0.05);
+
+  &__step {
+    display: block;
+    margin-bottom: 10px;
+    color: #00e599;
+    font-family: monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+  }
+
+  p {
+    margin: 0;
+    color: #dbe5f0;
+    line-height: 1.7;
+  }
+
+  a {
+    color: #8bdcff;
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+}
+
+.edtech-steps-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.edtech-skills-list {
+  margin: 22px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 10px;
+  max-width: 840px;
+
+  li {
+    color: #cdd7e3;
+    line-height: 1.7;
+  }
+}
+
+.edtech-tools-strip {
+  margin-top: 26px;
+}
+
+.edtech-syllabus-list--standalone {
+  margin-top: 26px;
+}
+
+.edtech-home__subnote {
+  margin-top: 10px !important;
+  color: #93a3b4 !important;
+  font-size: 0.94rem;
+}
+
+.edtech-home__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 /* Keep native page scrolling intact while honoring system motion preferences. */
 @media (prefers-reduced-motion: reduce) {
   html:focus-within {

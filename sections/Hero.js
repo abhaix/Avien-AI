@@ -154,14 +154,21 @@ const Hero = ({ blogs = [] }) => {
             <div>
               <p className="top-text">(Avien AI EdTech · {EDTECH_META.format})</p>
               <h2 id="home-edtech-title">Live AI &amp; Machine Learning training</h2>
-              <p>
-                Project-based tracks in ML/DL, LLM fine-tuning, and RAG &amp; Agentic AI, plus
-                custom workshops for colleges and companies.
+              <p>{EDTECH_META.tagline}</p>
+              <p className="edtech-home__subnote">
+                For students, developers, working professionals, colleges, and company teams. Start
+                with ML &amp; DL then LLMs, or take RAG &amp; Agentic AI separately with Python
+                basics.
               </p>
             </div>
-            <Link href="/edtech" className="edtech-home__all-link">
-              Explore EdTech &amp; syllabus ↗
-            </Link>
+            <div className="edtech-home__actions">
+              <Link href="/edtech" className="edtech-home__all-link">
+                EdTech overview ↗
+              </Link>
+              <Link href="/edtech/training" className="edtech-home__all-link">
+                College &amp; company training ↗
+              </Link>
+            </div>
           </div>
           <div className="edtech-home__grid">
             {EDTECH_TRACKS.map((track) => (
@@ -173,14 +180,15 @@ const Hero = ({ blogs = [] }) => {
                   </span>
                 </div>
                 <h3>{track.title}</h3>
+                <p>{track.overview}</p>
                 <p>
                   <strong>Tools:</strong> {track.tools.join(", ")}
                 </p>
                 <p>
                   <strong>Projects:</strong> {track.projects.join(", ")}
                 </p>
-                <Link href="/edtech" className="edtech-home__card-link">
-                  View syllabus &amp; inquire
+                <Link href={track.href} className="edtech-home__card-link">
+                  View track details &amp; syllabus →
                 </Link>
               </article>
             ))}
