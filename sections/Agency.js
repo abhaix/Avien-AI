@@ -22,10 +22,7 @@ const AgencyBookingModal = dynamic(
   { ssr: false }
 );
 
-const AgencyVideoModal = dynamic(
-  () => import("@/components/AgencyVideoModal"),
-  { ssr: false }
-);
+import AgencyVideoModal, { FOUNDER_VIDEO_SRC } from "@/components/AgencyVideoModal";
 
 function getFirstBookableDate(from = new Date()) {
   const parts = new Intl.DateTimeFormat("en", { timeZone: BOOKING_BASE_TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit" })
@@ -242,26 +239,28 @@ const Agency = () => {
                 </a>
               </div>
 
-              {/* Video Testimonial Preview Card */}
-              <div className="consultation-video-preview">
-                <button
-                  type="button"
-                  className="video-thumb-card"
-                  onClick={() => setIsVideoModalOpen(true)}
-                  aria-label="Open founder video"
-                >
-                  <img
-                    src="/images/testimonial_curtain.webp"
-                    alt="Avien AI Enterprise CRM and ERP executive presentation"
-                    className="video-poster-img"
-                  />
-                  <div className="video-scrim-overlay" />
-                  <span className="video-play-badge">
-                    <HiOutlinePlay className="play-icon" />
-                    <span>Watch Founder Film</span>
-                  </span>
-                </button>
-              </div>
+              {/* Video Testimonial Preview Card (hidden until FOUNDER_VIDEO_SRC is set) */}
+              {FOUNDER_VIDEO_SRC && (
+                <div className="consultation-video-preview">
+                  <button
+                    type="button"
+                    className="video-thumb-card"
+                    onClick={() => setIsVideoModalOpen(true)}
+                    aria-label="Open founder video"
+                  >
+                    <img
+                      src="/images/testimonial_curtain.webp"
+                      alt="Avien AI Enterprise CRM and ERP executive presentation"
+                      className="video-poster-img"
+                    />
+                    <div className="video-scrim-overlay" />
+                    <span className="video-play-badge">
+                      <HiOutlinePlay className="play-icon" />
+                      <span>Watch Founder Film</span>
+                    </span>
+                  </button>
+                </div>
+              )}
             </motion.div>
 
             {/* RIGHT COLUMN: INTERACTIVE PORCELAIN CALENDAR BOOKING WIDGET */}
