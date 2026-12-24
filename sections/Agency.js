@@ -244,11 +244,11 @@ const Agency = () => {
 
               {/* Video Testimonial Preview Card */}
               <div className="consultation-video-preview">
-                <div
+                <button
+                  type="button"
                   className="video-thumb-card"
                   onClick={() => setIsVideoModalOpen(true)}
-                  role="button"
-                  tabIndex={0}
+                  aria-label="Open founder video"
                 >
                   <img
                     src="/images/testimonial_curtain.webp"
@@ -256,11 +256,11 @@ const Agency = () => {
                     className="video-poster-img"
                   />
                   <div className="video-scrim-overlay" />
-                  <button className="video-play-badge">
+                  <span className="video-play-badge">
                     <HiOutlinePlay className="play-icon" />
-                    <span>View Testimonials 2:19</span>
-                  </button>
-                </div>
+                    <span>Watch Founder Film</span>
+                  </span>
+                </button>
               </div>
             </motion.div>
 
