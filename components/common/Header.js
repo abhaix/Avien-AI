@@ -111,7 +111,11 @@ const Header = () => {
         >
           EdTech <HiChevronDown className="header-dropdown__chevron" aria-hidden="true" />
         </button>
-        <div className="header-dropdown__menu" role="menu">
+        <div
+          className="header-dropdown__menu"
+          role="menu"
+          style={edtechOpen ? { display: "flex" } : undefined}
+        >
           {EDTECH_NAV_LINKS.map((item) => (
             <Link
               key={item.href}

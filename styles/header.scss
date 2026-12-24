@@ -429,8 +429,8 @@
     }
   }
 
-  &.is-open &__menu,
-  &:hover &__menu {
+  &.is-open .header-dropdown__menu,
+  &:hover .header-dropdown__menu {
     display: flex;
   }
 }
