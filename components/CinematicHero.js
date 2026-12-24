@@ -57,12 +57,12 @@ function sceneVisibility(progress, start, end) {
 }
 
 export default function CinematicHero() {
-  const [progress, setProgress] = useState(0);
-  const [activeFrame, setActiveFrame] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
   const imageCacheRef = useRef(globalFrameCache);
-  const pendingFrameRef = useRef(0);
+  const lastFrameRef = useRef(0);
   const imgRef = useRef(null);
+  const introRef = useRef(null);
+  const beatRefs = useRef([]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -78,7 +78,6 @@ export default function CinematicHero() {
     let rafId = 0;
     let mounted = true;
 
-    // Load a frame on demand
     const loadFrame = (index) => {
       if (index < 0 || index >= FRAME_COUNT) return;
       if (imageCacheRef.current[index]) return;
@@ -93,7 +92,6 @@ export default function CinematicHero() {
       imageCacheRef.current[index] = img;
     };
 
-    // Preload a sliding window around the current frame
     const preloadNear = (center) => {
       const radius = 8;
       for (
@@ -117,11 +115,9 @@ export default function CinematicHero() {
       : window.setTimeout(idlePreload, 800);
 
     const update = () => {
+      rafId = 0;
       const section = document.getElementById("avien-identity-sequence");
-      if (!section) {
-        rafId = 0;
-        return;
-      }
+      if (!section) return;
 
       const rect = section.getBoundingClientRect();
       const scrollable = Math.max(section.offsetHeight - window.innerHeight, 1);
@@ -130,23 +126,38 @@ export default function CinematicHero() {
         FRAME_COUNT - 1,
         Math.round(nextProgress * (FRAME_COUNT - 1))
       );
-      pendingFrameRef.current = nextFrame;
 
-      preloadNear(nextFrame);
-
-      setProgress((prev) =>
-        Math.abs(prev - nextProgress) > 0.001 ? nextProgress : prev
-      );
-
-      setActiveFrame(nextFrame);
-      if (imgRef.current) {
-        const nextSrc = currentFrameSrc(nextFrame);
-        if (!imgRef.current.src.endsWith(nextSrc)) {
-          imgRef.current.src = nextSrc;
+      if (nextFrame !== lastFrameRef.current) {
+        lastFrameRef.current = nextFrame;
+        preloadNear(nextFrame);
+        if (imgRef.current) {
+          const nextSrc = currentFrameSrc(nextFrame);
+          if (!imgRef.current.src.endsWith(nextSrc)) {
+            imgRef.current.src = nextSrc;
+          }
         }
       }
 
-      rafId = 0;
+      if (introRef.current) {
+        const introOpacity = isMobile ? Math.max(0, 1 - nextProgress * 4.2) : 1;
+        introRef.current.style.opacity = String(introOpacity);
+        introRef.current.style.pointerEvents = isMobile && nextProgress > 0.18 ? "none" : "auto";
+      }
+
+      STORY_BEATS.forEach((beat, idx) => {
+        const el = beatRefs.current[idx];
+        if (!el) return;
+        const visibility = sceneVisibility(nextProgress, beat.start, beat.end);
+        if (visibility <= 0) {
+          el.style.opacity = "0";
+          el.style.visibility = "hidden";
+        } else {
+          const yShift = (1 - visibility) * 20;
+          el.style.visibility = "visible";
+          el.style.opacity = String(visibility);
+          el.style.transform = `translate3d(0, ${yShift}px, 0)`;
+        }
+      });
     };
 
     const requestUpdate = () => {
@@ -154,8 +165,9 @@ export default function CinematicHero() {
       rafId = window.requestAnimationFrame(update);
     };
 
+    update();
     window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate);
+    window.addEventListener("resize", requestUpdate, { passive: true });
 
     return () => {
       mounted = false;
@@ -170,8 +182,6 @@ export default function CinematicHero() {
     };
   }, [isMobile]);
 
-  const introOpacity = isMobile ? Math.max(0, 1 - progress * 4.2) : 1;
-
   return (
     <section
       id="avien-identity-sequence"
@@ -185,7 +195,7 @@ export default function CinematicHero() {
         <div className="scroll-cinematic-hero__media">
           <img
             ref={imgRef}
-            src={currentFrameSrc(activeFrame)}
+            src={currentFrameSrc(0)}
             alt="Avien AI logo identity animation frame"
             className="scroll-cinematic-hero__frame"
             fetchPriority="high"
@@ -203,17 +213,14 @@ export default function CinematicHero() {
 
         {/* Top Right Status Pill */}
         <div className="scroll-cinematic-hero__status-pill">
-            <span>SOFTWARE &amp; RESEARCH</span>
-            <span className="scroll-cinematic-hero__status-val">SUPPORT</span>
+          <span>SOFTWARE &amp; RESEARCH</span>
+          <span className="scroll-cinematic-hero__status-val">SUPPORT</span>
         </div>
 
         {/* Left Pinned Headline Section */}
         <div
+          ref={introRef}
           className="scroll-cinematic-hero__left-intro"
-          style={{
-            opacity: introOpacity,
-            pointerEvents: isMobile && progress > 0.18 ? "none" : "auto",
-          }}
         >
           <p className="scroll-cinematic-hero__kicker">AVIEN AI</p>
           <h1 className="scroll-cinematic-hero__headline">
@@ -230,32 +237,18 @@ export default function CinematicHero() {
 
         {/* Story Beats Section */}
         <div className="scroll-cinematic-hero__beats" aria-hidden="true">
-          {STORY_BEATS.map((beat) => {
-            const visibility = sceneVisibility(progress, beat.start, beat.end);
-            if (visibility <= 0) return null;
-
-            const yShift = (1 - visibility) * 20;
-
-            return (
-              <article
-                key={beat.title}
-                className="scroll-cinematic-hero__beat"
-                style={{
-                  opacity: visibility,
-                  transform: `translate3d(0, ${yShift}px, 0)`,
-                }}
-              >
-                <p className="scroll-cinematic-hero__beat-eyebrow">{beat.eyebrow}</p>
-                <h2 className="scroll-cinematic-hero__beat-title">{beat.title}</h2>
-                <p className="scroll-cinematic-hero__beat-body">{beat.body}</p>
-              </article>
-            );
-          })}
-        </div>
-
-        {/* Right Vertical Scroll Progress Rail */}
-        <div className="scroll-cinematic-hero__progress-rail" aria-hidden="true">
-          <i style={{ transform: `scaleY(${Math.max(progress, 0.02)})` }} />
+          {STORY_BEATS.map((beat, idx) => (
+            <article
+              key={beat.title}
+              ref={(el) => { beatRefs.current[idx] = el; }}
+              className="scroll-cinematic-hero__beat"
+              style={{ opacity: 0, visibility: "hidden" }}
+            >
+              <p className="scroll-cinematic-hero__beat-eyebrow">{beat.eyebrow}</p>
+              <h2 className="scroll-cinematic-hero__beat-title">{beat.title}</h2>
+              <p className="scroll-cinematic-hero__beat-body">{beat.body}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

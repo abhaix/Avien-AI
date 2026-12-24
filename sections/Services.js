@@ -219,7 +219,11 @@ const Services = () => {
     if (element) {
       const yOffset = -120;
       const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
+      if (typeof window !== "undefined" && window.__lenis) {
+        window.__lenis.scrollTo(y);
+      } else {
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
     }
   };
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
@@ -263,34 +263,50 @@ const ShowCase = () => {
 
   const cardRefs = useRef({});
 
-  const filteredProjects =
-    activeCategory === "all"
-      ? SHOWCASE_PROJECTS
-      : SHOWCASE_PROJECTS.filter((p) => p.categorySlug === activeCategory);
+  const filteredProjects = useMemo(
+    () =>
+      activeCategory === "all"
+        ? SHOWCASE_PROJECTS
+        : SHOWCASE_PROJECTS.filter((p) => p.categorySlug === activeCategory),
+    [activeCategory]
+  );
 
-  // Track active card while scrolling
+  // Track active card while scrolling (rAF-throttled)
   useEffect(() => {
+    let rafId = 0;
     const handleScroll = () => {
+      rafId = 0;
       const scrollPos = window.scrollY + window.innerHeight * 0.4;
       for (let i = filteredProjects.length - 1; i >= 0; i--) {
         const item = filteredProjects[i];
         const el = cardRefs.current[item.id];
         if (el && el.offsetTop <= scrollPos) {
-          setActiveVisibleId(item.id);
+          setActiveVisibleId((prev) => (prev === item.id ? prev : item.id));
           break;
         }
       }
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(handleScroll);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, [filteredProjects]);
 
   const scrollToCard = (id) => {
     const el = cardRefs.current[id];
     if (el) {
       const top = el.offsetTop - 95;
-      window.scrollTo({ top, behavior: "smooth" });
+      if (typeof window !== "undefined" && window.__lenis) {
+        window.__lenis.scrollTo(top);
+      } else {
+        window.scrollTo({ top, behavior: "smooth" });
+      }
     }
   };
 

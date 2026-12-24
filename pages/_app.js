@@ -1,6 +1,7 @@
 import Layout from "@/components/common/Layout"
 import Script from "next/script"
 import Head from "next/head"
+import "lenis/dist/lenis.css"
 import "@/styles/main.scss"
 import "@/styles/admin-bookings.scss"
 
