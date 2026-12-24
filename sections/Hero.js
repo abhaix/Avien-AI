@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import Banner from "@/components/Banner";
 import Expertise from "@/components/Expertise";
-import Testimonial from "@/components/Testimonial";
 import { BlogCard } from "@/components/router";
 import React from "react";
 import Link from "next/link";
@@ -159,9 +158,6 @@ const Hero = ({ blogs = [] }) => {
           <Banner />
         </motion.section>
       </LazySection>
-
-      {/* WHAT CLIENTS SAY ABOUT OUR WORK */}
-      <Testimonial />
 
       {/* ✅ Selected Cases (ShowCase) */}
       <LazySection minHeight="500px">
