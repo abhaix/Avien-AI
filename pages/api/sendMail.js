@@ -3,6 +3,8 @@ import { getAdminDb, FieldValue } from '../../lib/firebase-admin';
 import { checkRateLimit } from '../../lib/rate-limit';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_RE = /^[+\d\s().-]{7,25}$/;
+const DEFAULT_RECIPIENTS = ['patelabhay6980@gmail.com', 'aavienai@gmail.com'];
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -15,7 +17,7 @@ export default async function handler(req, res) {
     return res.status(429).json({ message: 'Too many requests. Please try again later.' });
   }
 
-  const { name, email, budget, timeframe, projectDetails } = req.body || {};
+  const { name, email, phone, organization, budget, timeframe, projectDetails } = req.body || {};
 
   if (
     typeof name !== 'string' || name.trim().length < 2 || name.trim().length > 100 ||
@@ -24,6 +26,35 @@ export default async function handler(req, res) {
   ) {
     return res.status(400).json({ message: 'Please provide a valid name, email, and project details.' });
   }
+
+  let cleanPhone = null;
+  if (phone !== undefined && phone !== null && String(phone).trim() !== '') {
+    if (typeof phone !== 'string') {
+      return res.status(400).json({ message: 'Please provide a valid phone number.' });
+    }
+    const trimmedPhone = phone.trim();
+    const digitCount = trimmedPhone.replace(/\D/g, '').length;
+    if (!PHONE_RE.test(trimmedPhone) || digitCount < 7 || digitCount > 15) {
+      return res.status(400).json({ message: 'Please provide a valid phone number.' });
+    }
+    cleanPhone = trimmedPhone.slice(0, 25);
+  }
+
+  let cleanOrganization = null;
+  if (organization !== undefined && organization !== null && String(organization).trim() !== '') {
+    if (typeof organization !== 'string') {
+      return res.status(400).json({ message: 'Please provide a valid organization or college name.' });
+    }
+    const trimmedOrg = organization.trim();
+    if (trimmedOrg.length < 2 || trimmedOrg.length > 120) {
+      return res.status(400).json({ message: 'Organization name must be between 2 and 120 characters.' });
+    }
+    cleanOrganization = trimmedOrg.slice(0, 120);
+  }
+
+  const cleanName = name.trim().slice(0, 100);
+  const cleanEmail = email.trim().slice(0, 150);
+  const cleanDetails = projectDetails.trim().slice(0, 4000);
 
   let firestoreSaved = false;
   let emailSent = false;
@@ -34,11 +65,13 @@ export default async function handler(req, res) {
   try {
     const db = getAdminDb();
     await db.collection('contactInquiries').add({
-      name: String(name).slice(0, 100),
-      email: String(email).slice(0, 150),
+      name: cleanName,
+      email: cleanEmail,
+      phone: cleanPhone,
+      organization: cleanOrganization,
       budget: budget ? String(budget).slice(0, 50) : null,
       timeframe: timeframe ? String(timeframe).slice(0, 50) : null,
-      projectDetails: String(projectDetails).slice(0, 4000),
+      projectDetails: cleanDetails,
       createdAt: FieldValue.serverTimestamp(),
       status: 'new',
     });
@@ -59,20 +92,25 @@ export default async function handler(req, res) {
         },
       });
 
-      const recipient = process.env.EMAIL_TO || 'aavienai@gmail.com';
+      const recipients = process.env.EMAIL_TO
+        ? process.env.EMAIL_TO.split(',').map((addr) => addr.trim()).filter(Boolean)
+        : DEFAULT_RECIPIENTS;
 
       const mailOptions = {
         from: process.env.EMAIL_USER,
-        to: recipient,
-        subject: `New Inquiry from ${name} via avienai.com`,
+        to: recipients,
+        replyTo: cleanEmail,
+        subject: `New Inquiry from ${cleanName} via avienai.com`,
         text: `
-Name: ${name}
-Email: ${email}
+Name: ${cleanName}
+Email: ${cleanEmail}
+Phone: ${cleanPhone || 'Not specified'}
+Organization: ${cleanOrganization || 'Not specified'}
 Budget: ${budget || 'Not specified'}
 Timeframe: ${timeframe || 'Not specified'}
 
 Project Details:
-${projectDetails}
+${cleanDetails}
         `.trim(),
       };
 

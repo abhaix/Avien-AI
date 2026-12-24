@@ -89,6 +89,7 @@ const Footer = () => {
             <h4 className="cyber-footer__col-title">SOLUTIONS</h4>
             <ul className="cyber-footer__links">
               <li><Link href="/custom-software">Custom CRM &amp; ERP software</Link></li>
+              <li><Link href="/edtech">EdTech &amp; live AI training</Link></li>
               <li><Link href="/research-support">Master&apos;s &amp; PhD research support</Link></li>
               <li><Link href="/services#ai-automation">AI automation</Link></li>
               <li><Link href="/services#web-engineering">Web application development</Link></li>

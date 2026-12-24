@@ -23,6 +23,7 @@ module.exports = {
       { loc: "/" },
       { loc: "/agency" },
       { loc: "/services" },
+      { loc: "/edtech" },
       { loc: "/custom-software" },
       { loc: "/research-support" },
       { loc: "/showcase" },

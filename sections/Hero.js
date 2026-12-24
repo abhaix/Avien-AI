@@ -12,6 +12,7 @@ import CinematicHero from "@/components/CinematicHero";
 import ProcessSequence from "@/components/ProcessSequence";
 import WhoWeAre from "@/components/WhoWeAre";
 import LazySection from "@/components/common/LazySection";
+import { EDTECH_META, EDTECH_TRACKS } from "@/lib/edtech-data";
 
 const ShowCase = dynamic(() => import("@/components/ShowCase"), { ssr: false });
 
@@ -143,6 +144,46 @@ const Hero = ({ blogs = [] }) => {
               <p>Share your degree and research area, current stage, specific support needed, and target date.</p>
               <Link href="/research-support">Master’s &amp; PhD research support</Link>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="edtech-home section gr" aria-labelledby="home-edtech-title">
+        <div className="container">
+          <div className="edtech-home__head">
+            <div>
+              <p className="top-text">(Avien AI EdTech · {EDTECH_META.format})</p>
+              <h2 id="home-edtech-title">Live AI &amp; Machine Learning training</h2>
+              <p>
+                Project-based tracks in ML/DL, LLM fine-tuning, and RAG &amp; Agentic AI, plus
+                custom workshops for colleges and companies.
+              </p>
+            </div>
+            <Link href="/edtech" className="edtech-home__all-link">
+              Explore EdTech &amp; syllabus ↗
+            </Link>
+          </div>
+          <div className="edtech-home__grid">
+            {EDTECH_TRACKS.map((track) => (
+              <article className="edtech-home__card" key={track.id}>
+                <div className="edtech-home__meta">
+                  <span>{track.code}</span>
+                  <span>
+                    {track.duration} · {track.format}
+                  </span>
+                </div>
+                <h3>{track.title}</h3>
+                <p>
+                  <strong>Tools:</strong> {track.tools.join(", ")}
+                </p>
+                <p>
+                  <strong>Projects:</strong> {track.projects.join(", ")}
+                </p>
+                <Link href="/edtech" className="edtech-home__card-link">
+                  View syllabus &amp; inquire
+                </Link>
+              </article>
+            ))}
           </div>
         </div>
       </section>

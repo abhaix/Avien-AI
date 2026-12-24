@@ -38,11 +38,12 @@ export default function PrivacyPolicyPage() {
             <p>We only collect personal details that you voluntarily submit through our forms:</p>
             <div className="seo-landing__grid">
               <article>
-                <h3>Project &amp; Service Inquiries</h3>
+                <h3>Project, Service &amp; EdTech Inquiries</h3>
                 <p>
-                  When you submit a form on the Contact or Services pages, we collect your name,
-                  email address, optional phone/WhatsApp number, service interest, and project
-                  details (and optional budget/timeframe where provided).
+                  When you submit a form on the Contact, Services, or EdTech pages, we collect your
+                  name, email address, optional phone/WhatsApp number, optional college or
+                  organization name, track or service interest, and inquiry details (and optional
+                  budget/timeframe where provided).
                 </p>
               </article>
               <article>
@@ -68,14 +69,15 @@ export default function PrivacyPolicyPage() {
             <h2>2. How We Use &amp; Store Your Information</h2>
             <p>
               Submitted details are used solely to respond to your inquiry, schedule and confirm
-              consultations, and communicate with you about requested software or research support
-              services.
+              consultations, coordinate live training or workshop requests, and communicate with
+              you about requested software, EdTech, or research support services.
             </p>
             <p>
               Form submissions are stored in Google Cloud Firestore (Firebase) and, for project
-              inquiries, may also be dispatched via email (Nodemailer / Gmail) to{" "}
-              <a href="mailto:aavienai@gmail.com">aavienai@gmail.com</a>. We do not sell or rent
-              your contact details to third parties.
+              and EdTech inquiries, may also be dispatched via email (Nodemailer / Gmail) to{" "}
+              <a href="mailto:aavienai@gmail.com">aavienai@gmail.com</a> and{" "}
+              <a href="mailto:patelabhay6980@gmail.com">patelabhay6980@gmail.com</a>. We do not
+              sell or rent your contact details to third parties.
             </p>
           </section>
 

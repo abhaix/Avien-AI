@@ -61,6 +61,7 @@ const Header = () => {
     <>
       <Link href="/" className={isActive("/") ? "activeLink" : "navLink"} onClick={closeMenu}>Home</Link>
       <Link href="/services" className={isActive("/services") ? "activeLink" : "navLink"} onClick={closeMenu}>Services</Link>
+      <Link href="/edtech" className={isActive("/edtech") ? "activeLink" : "navLink"} onClick={closeMenu}>EdTech</Link>
       <Link href="/showcase" className={isActive("/showcase") ? "activeLink" : "navLink"} onClick={closeMenu}>Showcase</Link>
       <Link href="/blogs" className={isActive("/blogs") ? "activeLink" : "navLink"} onClick={closeMenu}>Blog</Link>
       <Link href="/agency" className={isActive("/agency") ? "activeLink" : "navLink"} onClick={closeMenu}>About</Link>
