@@ -62,8 +62,8 @@ const Agency = () => {
   const [bookingError, setBookingError] = useState("");
   const [isSubmittingBooking, setIsSubmittingBooking] = useState(false);
 
-  // Live clocks state
-  const [liveParisTime, setLiveParisTime] = useState("09:01 AM");
+  // Live clocks state (Vadodara, India — IST)
+  const [liveIstTime, setLiveIstTime] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -86,16 +86,15 @@ const Agency = () => {
     const updateTime = () => {
       try {
         const now = new Date();
-        const paris = new Intl.DateTimeFormat("en-US", {
-          timeZone: "Europe/Paris",
+        const ist = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Kolkata",
           hour: "numeric",
           minute: "2-digit",
           hour12: true,
         }).format(now);
-        setLiveParisTime(paris);
+        setLiveIstTime(ist);
       } catch (e) {
-        // Fallback
-        setLiveParisTime("09:01 AM");
+        setLiveIstTime("IST");
       }
     };
     updateTime();
@@ -414,9 +413,7 @@ const Agency = () => {
           <div className="hero-live-clock-bar">
             <div className="live-clock-pill">
               <span className="clock-pulse" />
-              <span>Paris, France <strong>{liveParisTime}</strong></span>
-              <span className="sep">•</span>
-              <span>San Francisco <strong>08:30 PM</strong></span>
+              <span>Vadodara, India (IST) {liveIstTime && <strong>{liveIstTime}</strong>}</span>
               <span className="sep">•</span>
               <span>Direct Studio Availability</span>
             </div>
@@ -431,7 +428,7 @@ const Agency = () => {
         <div className="container">
           <div className="manifesto-header-row">
             <span className="manifesto-pill-tag">(Who We Are &amp; Why We Exist)</span>
-            <span className="manifesto-code">[ 01 // FOUNDING BLUEPRINT • EST. 01/11/2025 ]</span>
+            <span className="manifesto-code">[ 01 // FOUNDING BLUEPRINT • EST. 2024 ]</span>
           </div>
 
           <div className="manifesto-split-layout">
@@ -444,7 +441,7 @@ const Agency = () => {
 
             <div className="manifesto-text-col">
               <p className="manifesto-lead-p">
-                AvienAI (also referred to as Avien AI) was founded on <strong>November 1, 2025 (01/11/2025)</strong> on a simple conviction: technology companies waste millions of dollars
+                AvienAI (also referred to as Avien AI) was founded in <strong>2024</strong> on a simple conviction: technology companies waste millions of dollars
                 navigating bloated agency hierarchies, junior account managers, and disconnected design templates.
               </p>
               <p className="manifesto-body-p">
@@ -493,32 +490,26 @@ const Agency = () => {
         <div className="container">
           <div className="metrics-open-row">
             <div className="metric-box">
-              <span className="metric-num">2025</span>
-              <span className="metric-label">Founded • 01/11/2025</span>
+              <span className="metric-num">2024</span>
+              <span className="metric-label">Founded • Vadodara, India</span>
             </div>
             <div className="metric-separator" />
 
             <div className="metric-box">
-              <span className="metric-num">$180M+</span>
+              <span className="metric-num">₹1.5Cr+</span>
               <span className="metric-label">Client Valuation Supported</span>
             </div>
-            <div className="metric-separator" />
+            {/* <div className="metric-separator" />
 
             <div className="metric-box">
               <span className="metric-num">99.98%</span>
               <span className="metric-label">Model Pipeline Reliability</span>
-            </div>
+            </div> */}
             <div className="metric-separator" />
 
             <div className="metric-box">
               <span className="metric-num">14+</span>
-              <span className="metric-label">Global Flagships Deployed</span>
-            </div>
-            <div className="metric-separator" />
-
-            <div className="metric-box">
-              <span className="metric-num">&lt;45ms</span>
-              <span className="metric-label">Average Edge API Latency</span>
+              <span className="metric-label">Flagship Projects</span>
             </div>
           </div>
         </div>
@@ -538,48 +529,48 @@ const Agency = () => {
           </div>
 
           <div className="leadership-open-grid">
-            {/* Leader 1: Alexander Black */}
+            {/* Leader 1: Abhay patel */}
             <div className="leader-open-item">
               <div className="leader-image-frame">
                 <img
-                  src="/images/t1.jpg"
-                  alt="Alexander Black"
+                  src="/images/abhay.avienai.jpeg"
+                  alt="Abhay Patel"
                   className="leader-img"
                 />
               </div>
-              <h3 className="leader-name">Alexander Black</h3>
+              <h3 className="leader-name">Abhay Patel</h3>
               <span className="leader-role">Founder &amp; Principal Architect</span>
               <p className="leader-bio">
                 Ex-distributed systems engineer specializing in high-throughput LLM deployment and low-latency inference pipelines.
               </p>
             </div>
 
-            {/* Leader 2: Anna Kovalenko */}
+            {/* Leader 2: sunny patel*/}
             <div className="leader-open-item">
               <div className="leader-image-frame">
                 <img
-                  src="/images/t2.jpg"
-                  alt="Anna Kovalenko"
+                  src="/images/sunny.avienai.jpeg"
+                  alt="Sunny Patel"
                   className="leader-img"
                 />
               </div>
-              <h3 className="leader-name">Anna Kovalenko</h3>
+              <h3 className="leader-name">Sunny Patel</h3>
               <span className="leader-role">Managing Partner &amp; Operations</span>
               <p className="leader-bio">
                 Directs client sprint delivery, transparent scope auditing, and institutional partner allocations.
               </p>
             </div>
 
-            {/* Leader 3: Tiffany White */}
+            {/* Leader 3: Het parmar */}
             <div className="leader-open-item">
               <div className="leader-image-frame">
                 <img
-                  src="/images/t3.jpg"
-                  alt="Tiffany White"
+                  src="/images/het.avienai.jpeg"
+                  alt="Het Parmar"
                   className="leader-img"
                 />
               </div>
-              <h3 className="leader-name">Tiffany White</h3>
+              <h3 className="leader-name">Het Parmar</h3>
               <span className="leader-role">Creative Director &amp; Spatial UI</span>
               <p className="leader-bio">
                 Pioneering high-trust interface architecture, kinetic typography, and luxury brand design systems.

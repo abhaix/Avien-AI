@@ -17,7 +17,7 @@ const organizationSchema = {
   description: "Custom CRM, ERP, and business software for companies, alongside technical research support for master's and PhD students.",
   email: "aavienai@gmail.com",
   telephone: "+91 6353279323",
-  foundingDate: "2025-11-01",
+  foundingDate: "2024",
   sameAs: [
     "https://www.instagram.com/avien_ai",
     "https://www.linkedin.com/company/avien-ai/",

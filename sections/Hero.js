@@ -72,7 +72,7 @@ const Hero = ({ blogs = [] }) => {
           <div className="bottom-grid _1 grd">
             <p className="top-text">(Technologies)</p>
             <div className="circle-divider"></div>
-            <p className="top-text">2011-26©</p>
+            <p className="top-text">2024–26©</p>
             <div className="circle-divider"></div>
           </div>
 

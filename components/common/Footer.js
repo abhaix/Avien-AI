@@ -131,12 +131,6 @@ const Footer = () => {
                 <AiFillLinkedin />
               </a>
             </div>
-
-            {/* System Status Pill */}
-            <div className="cyber-footer__status-badge">
-              <span className="status-pulse" />
-              <span>SYSTEMS: 100% OPERATIONAL</span>
-            </div>
           </div>
         </div>
 
