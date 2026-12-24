@@ -59,6 +59,7 @@ export default function SmoothScroll() {
       });
       lenisRef.current = lenis;
       window.__lenis = lenis;
+      window.dispatchEvent(new Event("lenis-ready"));
 
       observer = new MutationObserver(syncScrollLock);
       observer.observe(document.body, {

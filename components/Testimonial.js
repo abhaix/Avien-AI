@@ -95,8 +95,9 @@ export default function Testimonial() {
 
       const isMobileScreen = typeof window !== "undefined" && window.innerWidth <= 768;
       const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-      // Reduce the lag between scroll input and the cards, and honor reduced motion.
-      const lerpSpeed = reduceMotion ? 1 : (isMobileScreen ? 0.12 : 0.075);
+      // When Lenis is driving smooth scroll, sync 1:1 to avoid double-lerp lag.
+      const lenisActive = Boolean(window.__lenis);
+      const lerpSpeed = (reduceMotion || lenisActive) ? 1 : (isMobileScreen ? 0.12 : 0.075);
 
       if (Math.abs(diff) > 0.00001) {
         currentProgressRef.current += diff * lerpSpeed;
@@ -176,11 +177,25 @@ export default function Testimonial() {
       }
     };
 
+    let boundLenis = null;
+    const bindLenis = () => {
+      const lenis = window.__lenis;
+      if (lenis && boundLenis !== lenis) {
+        boundLenis?.off?.("scroll", updateTarget);
+        boundLenis = lenis;
+        boundLenis.on("scroll", updateTarget);
+      }
+    };
+
     updateTarget();
+    bindLenis();
+    window.addEventListener("lenis-ready", bindLenis);
     window.addEventListener("scroll", updateTarget, { passive: true });
-    window.addEventListener("resize", updateTarget);
+    window.addEventListener("resize", updateTarget, { passive: true });
 
     return () => {
+      window.removeEventListener("lenis-ready", bindLenis);
+      boundLenis?.off?.("scroll", updateTarget);
       window.removeEventListener("scroll", updateTarget);
       window.removeEventListener("resize", updateTarget);
       if (animId) window.cancelAnimationFrame(animId);
