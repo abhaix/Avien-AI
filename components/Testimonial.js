@@ -2,7 +2,45 @@
 
 import React, { useEffect, useRef, useState } from "react";
 
-const TESTIMONIALS = [];
+const TESTIMONIALS = [
+  {
+    id: "01",
+    logoText: "Circle®",
+    quote:
+      "Working with Avien AI™ felt like having an internal team rather than an external agency. They were proactive, detail-oriented, and genuinely invested in the outcome.",
+    authorName: "John Doe",
+    authorTitle: "Head of design at Circle®",
+    avatar: "/images/t1.webp",
+  },
+  {
+    id: "02",
+    logoText: "Radius®",
+    quote:
+      "We didn’t just get a website — we got a solid digital foundation. Avien AI™ is the kind of partner you want when building something meant to last.",
+    authorName: "Amantha Doe",
+    authorTitle: "Founder of Radius®",
+    avatar: "/images/t2.webp",
+  },
+  {
+    id: "03",
+    logoText: "Light Studio®",
+    quote:
+      "Their ability to listen, challenge assumptions, and translate complex ideas into a clean, intuitive digital system.",
+    authorName: "Max Trump",
+    authorTitle: "Founder of Light Studio®",
+    avatar: "/images/t3.webp",
+    coverImg: "/images/t3.webp",
+  },
+  {
+    id: "04",
+    logoText: "LogoIpsum®",
+    quote:
+      "What stood out with Avien AI™ was the balance between design quality and technical execution. Everything was thoughtful, scalable, and built with long term use in mind.",
+    authorName: "Camila Verga",
+    authorTitle: "Head of design at LogoIpsum®",
+    avatar: "/images/t4.webp",
+  },
+];
 
 // Smooth Easing Utility Functions
 function easeOutCubic(x) {
@@ -58,7 +96,7 @@ export default function Testimonial() {
       const isMobileScreen = typeof window !== "undefined" && window.innerWidth <= 768;
       const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
       // Reduce the lag between scroll input and the cards, and honor reduced motion.
-      const lerpSpeed = reduceMotion ? 1 : (isMobileScreen ? 0.04 : 0.06);
+      const lerpSpeed = reduceMotion ? 1 : (isMobileScreen ? 0.12 : 0.075);
 
       if (Math.abs(diff) > 0.00001) {
         currentProgressRef.current += diff * lerpSpeed;
@@ -154,7 +192,7 @@ export default function Testimonial() {
       ref={containerRef}
       id="testimonials-scroll-sequence"
       className="testimonials-section"
-      style={{ height: isMobile ? "1000vh" : "1200vh" }}
+      style={{ height: isMobile ? "320vh" : "500vh" }}
     >
       <div className="testimonials-sticky">
         {/* Seamless Single Image Split Curtain Half Panels */}

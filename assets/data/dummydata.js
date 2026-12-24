@@ -53,7 +53,36 @@ export const expertise = [
     desc: [{ text: "Thesis & Dissertation Writing" }, { text: "Research Methodology" }, { text: "Literature Review" }, { text: "Journal Publication Support" }],
   },
 ]
-export const testimonial = []
+export const testimonial = [
+  {
+    id: 1,
+    name: "Alexander Black",
+    cover: "../images/e1.jpeg",
+    post: "Seven consulting - CEO",
+    desc: "Nunc fermentum - tempus erat ligula, sit amet lacinia justo cursus ac. Suspendisse quis nulla tincidunt! Lorem ipsum dolor amet at ornare ex, quis fringilla tortor! Nunc consectetur feugiat rutrum. Sed rhoncus sapien!",
+  },
+  {
+    id: 2,
+    name: "Diana Green",
+    cover: "../images/e2.jpeg",
+    post: "Seven Arts - marketing manager",
+    desc: "Cras at ornare fermentum quam et tortor euismod, vel maximus metus tristique at ornare ex, quis fringilla tortor. Aenean semper neque quis consectetur lobortis. Quisque nec convallis ex. Aenean ut metus et nunc cursus aliquet.",
+  },
+  {
+    id: 3,
+    name: "Alexander Black",
+    cover: "../images/e3.jpeg",
+    post: "Seven consulting - CEO",
+    desc: "Nunc fermentum - tempus erat ligula, sit amet lacinia justo cursus ac. Suspendisse quis nulla tincidunt! Lorem ipsum dolor amet at ornare ex, quis fringilla tortor! Nunc consectetur feugiat rutrum. Sed rhoncus sapien!",
+  },
+  {
+    id: 4,
+    name: "Diana Green",
+    cover: "../images/e4.jpeg",
+    post: "Seven Arts - marketing manager",
+    desc: "Cras at ornare fermentum quam et tortor euismod, vel maximus metus tristique at ornare ex, quis fringilla tortor. Aenean semper neque quis consectetur lobortis. Quisque nec convallis ex. Aenean ut metus et nunc cursus aliquet.",
+  },
+]
 export const showcase = [
   {
     id: 1,
