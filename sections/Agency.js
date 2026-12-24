@@ -577,7 +577,7 @@ const Agency = () => {
             </div>
 
             {/* Leader 4: Richard Greenwood */}
-            <div className="leader-open-item">
+            {/* <div className="leader-open-item">
               <div className="leader-image-frame">
                 <img
                   src="/images/t4.jpg"
@@ -590,7 +590,7 @@ const Agency = () => {
               <p className="leader-bio">
                 Architects agent swarm orchestrations, local quantized model backends, and fault-tolerant cloud infrastructure.
               </p>
-            </div>
+            </div> */}
           </div>
         </div>
       </section>

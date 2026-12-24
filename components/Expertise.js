@@ -111,7 +111,7 @@ export default function Expertise() {
   }, []);
 
   const currentService = SERVICES_DATA[activeIndex];
-  const sectionHeight = isMobile ? "300vh" : "420vh";
+  const sectionHeight = isMobile ? "900vh" : "1200vh";
 
   return (
     <section
@@ -152,9 +152,8 @@ export default function Expertise() {
                 return (
                   <div
                     key={service.id}
-                    className={`services-section__item ${
-                      isActive ? "is-active" : ""
-                    }`}
+                    className={`services-section__item ${isActive ? "is-active" : ""
+                      }`}
                     onClick={() => setActiveIndex(index)}
                   >
                     <span className="services-section__num">{service.num}</span>
