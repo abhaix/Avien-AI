@@ -1,15 +1,28 @@
 import nodemailer from 'nodemailer';
 import { getAdminDb, FieldValue } from '../../lib/firebase-admin';
+import { checkRateLimit } from '../../lib/rate-limit';
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ message: 'Method Not Allowed' });
   }
 
+  const rate = checkRateLimit(req, 'sendMail', { limit: 5, windowMs: 10 * 60 * 1000 });
+  if (!rate.allowed) {
+    res.setHeader('Retry-After', String(rate.retryAfterSec));
+    return res.status(429).json({ message: 'Too many requests. Please try again later.' });
+  }
+
   const { name, email, budget, timeframe, projectDetails } = req.body || {};
 
-  if (!name || !email || !projectDetails) {
-    return res.status(400).json({ message: 'Missing required fields (name, email, projectDetails)' });
+  if (
+    typeof name !== 'string' || name.trim().length < 2 || name.trim().length > 100 ||
+    typeof email !== 'string' || email.trim().length > 254 || !EMAIL_RE.test(email.trim()) ||
+    typeof projectDetails !== 'string' || projectDetails.trim().length < 5 || projectDetails.length > 4000
+  ) {
+    return res.status(400).json({ message: 'Please provide a valid name, email, and project details.' });
   }
 
   let firestoreSaved = false;
@@ -81,6 +94,5 @@ ${projectDetails}
 
   return res.status(500).json({
     message: 'Unable to process inquiry at this time. Please contact us directly at aavienai@gmail.com.',
-    details: { firestoreError, emailError },
   });
 }

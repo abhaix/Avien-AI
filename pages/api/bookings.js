@@ -2,6 +2,7 @@ import { randomUUID } from "crypto";
 import { FieldValue, getAdminDb } from "@/lib/firebase-admin";
 import { requireBookingAdmin } from "@/lib/admin-auth";
 import { BOOKING_BASE_TIME_ZONE, BOOKING_TIME_SLOTS, BOOKING_TIMEZONES, isBookableDate } from "@/lib/booking-config";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 const json = (res, status, body) => res.status(status).json(body);
 
@@ -150,6 +151,11 @@ export default async function handler(req, res) {
       } catch (error) {
         return json(res, error.status || 503, { error: error.status ? error.message : "Availability could not be updated." });
       }
+    }
+    const rate = checkRateLimit(req, "bookings", { limit: 8, windowMs: 10 * 60 * 1000 });
+    if (!rate.allowed) {
+      res.setHeader("Retry-After", String(rate.retryAfterSec));
+      return json(res, 429, { error: "Too many booking attempts. Please try again later." });
     }
     if (typeof name !== "string" || name.trim().length < 2 || name.trim().length > 100) return json(res, 400, { error: "Enter your name (2–100 characters)." });
     if (typeof email !== "string" || email.trim().length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return json(res, 400, { error: "Enter a valid email address." });
