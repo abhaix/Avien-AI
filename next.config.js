@@ -1,10 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  experimental: {
-    outputFileTracingIncludes: {
-      "/*": ["./public/data/blogdata.json"],
-    },
+  outputFileTracingIncludes: {
+    "/*": ["./public/data/blogdata.json"],
   },
   async redirects() {
     return [
