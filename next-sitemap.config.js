@@ -28,6 +28,9 @@ module.exports = {
       { loc: "/showcase" },
       { loc: "/blogs" },
       { loc: "/contact" },
+      { loc: "/privacy" },
+      { loc: "/terms" },
+      { loc: "/security" },
     ];
     try {
       const posts = JSON.parse(fs.readFileSync(dataPath, "utf8"));
