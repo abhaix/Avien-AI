@@ -36,6 +36,7 @@ export default async function handler(req, res) {
         .map((doc) => `${doc.data().date}|${doc.data().timeSlot}`);
       return json(res, 200, { booked });
     } catch (error) {
+      if (error.status) return json(res, error.status, { error: error.message });
       console.error("Public availability lookup failed:", error.message);
       return json(res, 503, { error: "Availability could not be loaded." });
     }
