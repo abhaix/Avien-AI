@@ -87,8 +87,8 @@ const Header = () => {
               <img
                 src="/images/logo_symbol.webp"
                 alt="Avien AI Logo"
-                width="36"
-                height="36"
+                width="69"
+                height="42"
                 className="site-logo-icon"
               />
               <TitleLogo title="Avien" caption=" AI" className="logomin" />

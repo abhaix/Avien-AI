@@ -49,7 +49,7 @@ const Footer = () => {
                 <img
                   src="/images/logo_symbol.webp"
                   alt="Avien AI Logo"
-                  width="36"
+                  width="59"
                   height="36"
                   className="footer-logo-icon"
                 />
