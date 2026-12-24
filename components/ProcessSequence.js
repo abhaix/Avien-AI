@@ -174,7 +174,7 @@ export default function ProcessSequence() {
       ref={containerRef}
       id="process-scroll-sequence"
       className="process-sequence"
-      style={{ height: isMobile ? "300vh" : "420vh" }}
+      style={{ height: isMobile ? "900vh" : "1200vh" }}
     >
       <div className="process-sequence__sticky">
         {/* Header Title Bar */}
@@ -201,6 +201,8 @@ export default function ProcessSequence() {
                   <img
                     src={step.imgSrc}
                     alt={step.title}
+                    loading="lazy"
+                    decoding="async"
                     className="process-card__img"
                     draggable="false"
                   />

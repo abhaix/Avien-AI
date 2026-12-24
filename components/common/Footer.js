@@ -43,8 +43,10 @@ const Footer = () => {
             <div className="cyber-footer__logo-wrap">
               <Link href="/" className="footer-logo-link">
                 <img
-                  src="/images/logo_symbol.png"
+                  src="/images/logo_symbol.webp"
                   alt="Avien AI Logo"
+                  width="36"
+                  height="36"
                   className="footer-logo-icon"
                 />
                 <TitleLogo title="Avien" caption=" AI" className="logobg" />

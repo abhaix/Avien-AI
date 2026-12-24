@@ -105,11 +105,16 @@ export default function CinematicHero() {
       }
     };
 
-    // Initial load: frame 0 immediately, then first 10 frames
+    // Initial load: frame 0 immediately, defer frames 1..10 until idle so LCP isn't contended
     loadFrame(0);
-    for (let i = 1; i <= 10; i++) {
-      loadFrame(i);
-    }
+    const idlePreload = () => {
+      for (let i = 1; i <= 10; i++) {
+        loadFrame(i);
+      }
+    };
+    const idleId = typeof window.requestIdleCallback === "function"
+      ? window.requestIdleCallback(idlePreload, { timeout: 1000 })
+      : window.setTimeout(idlePreload, 800);
 
     const update = () => {
       const section = document.getElementById("avien-identity-sequence");
@@ -154,6 +159,11 @@ export default function CinematicHero() {
 
     return () => {
       mounted = false;
+      if (typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      } else {
+        window.clearTimeout(idleId);
+      }
       window.removeEventListener("scroll", requestUpdate);
       window.removeEventListener("resize", requestUpdate);
       if (rafId) window.cancelAnimationFrame(rafId);
@@ -178,6 +188,7 @@ export default function CinematicHero() {
             src={currentFrameSrc(activeFrame)}
             alt="Avien AI logo identity animation frame"
             className="scroll-cinematic-hero__frame"
+            fetchPriority="high"
             draggable="false"
           />
         </div>

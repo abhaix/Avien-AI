@@ -1,3 +1,4 @@
+import Head from "next/head"
 import { Hero } from "@/sections"
 import SeoHead from "@/components/common/SeoHead"
 import fs from "fs/promises"
@@ -42,6 +43,14 @@ export default function Home({ blogs }) {
           ],
         }}
       />
+      <Head>
+        <link
+          rel="preload"
+          as="image"
+          href="/Extracted_Frames_WebP/frame_0030.webp"
+          fetchPriority="high"
+        />
+      </Head>
       <Hero blogs={blogs} />
     </>
   )

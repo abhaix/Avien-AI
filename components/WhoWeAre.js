@@ -103,6 +103,8 @@ const WhoWeAre = () => {
                 <img
                   src="/images/t1.webp"
                   alt="User Avatar"
+                  loading="lazy"
+                  decoding="async"
                   className="who-we-are__chat-avatar"
                 />
                 <div className="who-we-are__chat-bubble">Hey hey!</div>
