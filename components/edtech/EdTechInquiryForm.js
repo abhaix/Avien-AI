@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { HiOutlineArrowRight, HiOutlineCheck } from "react-icons/hi";
-import { BsWhatsapp } from "react-icons/bs";
 import { EDTECH_INQUIRY_OPTIONS, EDTECH_META } from "@/lib/edtech-data";
+import styles from "@/styles/EdTech.module.scss";
 
 export default function EdTechInquiryForm({
   defaultInterest = EDTECH_INQUIRY_OPTIONS[0],
@@ -88,50 +87,46 @@ export default function EdTechInquiryForm({
   return (
     <section
       id="edtech-inquiry"
-      className="seo-landing__section edtech-inquiry-section"
+      className={styles.inquirySection}
       aria-labelledby="edtech-inquiry-title"
     >
-      <div className="avien-contact__inquiry edtech-inquiry-grid">
-        <div className="avien-contact__form-intro">
-          <p className="avien-contact__eyebrow">{eyebrow}</p>
+      <div className={styles.inquiryGrid}>
+        <div className={styles.inquiryIntro}>
+          <p className={styles.eyebrow}>{eyebrow}</p>
           <h2 id="edtech-inquiry-title">
             {headingLine1}
             <br />
-            <span>{headingLine2}</span>
+            {headingLine2}
           </h2>
           <p>{introText}</p>
-          <div className="edtech-direct-links">
-            <a href={EDTECH_META.phoneHref}>{EDTECH_META.phone}</a>
+          <div className={styles.directContacts}>
+            <a href={EDTECH_META.phoneHref}>Phone / WhatsApp: {EDTECH_META.phone}</a>
             <a href="mailto:aavienai@gmail.com">aavienai@gmail.com</a>
             <a href="mailto:patelabhay6980@gmail.com">patelabhay6980@gmail.com</a>
-            <a
-              className="avien-contact__whatsapp"
-              href={EDTECH_META.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <BsWhatsapp aria-hidden="true" /> Message on WhatsApp
+            <a href={EDTECH_META.whatsappHref} target="_blank" rel="noopener noreferrer">
+              Message on WhatsApp →
             </a>
           </div>
         </div>
 
-        <div className="avien-contact__form-wrap">
+        <div>
           {submitSuccess && (
-            <div className="avien-contact__alert is-success" role="status">
-              <HiOutlineCheck aria-hidden="true" /> Your EdTech inquiry has been sent. We will reply
-              shortly.
+            <div className={styles.alertSuccess} role="status">
+              Your EdTech inquiry has been sent. We will reply shortly.
             </div>
           )}
           {submitError && (
-            <div className="avien-contact__alert is-error" role="alert">
+            <div className={styles.alertError} role="alert">
               {submitError}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="avien-contact__form">
-            <div className="avien-contact__field-row">
-              <label className="avien-contact__field">
-                Your name <span>*</span>
+          <form onSubmit={handleSubmit} className={styles.form}>
+            <div className={styles.fieldRow}>
+              <label className={styles.field}>
+                <div>
+                  Your name <span>*</span>
+                </div>
                 <input
                   type="text"
                   name="name"
@@ -142,8 +137,10 @@ export default function EdTechInquiryForm({
                   required
                 />
               </label>
-              <label className="avien-contact__field">
-                Email address <span>*</span>
+              <label className={styles.field}>
+                <div>
+                  Email address <span>*</span>
+                </div>
                 <input
                   type="email"
                   name="email"
@@ -156,8 +153,8 @@ export default function EdTechInquiryForm({
               </label>
             </div>
 
-            <div className="avien-contact__field-row">
-              <label className="avien-contact__field">
+            <div className={styles.fieldRow}>
+              <label className={styles.field}>
                 Phone / WhatsApp
                 <input
                   type="tel"
@@ -168,7 +165,7 @@ export default function EdTechInquiryForm({
                   placeholder="+91 98765 43210"
                 />
               </label>
-              <label className="avien-contact__field">
+              <label className={styles.field}>
                 College / Company
                 <input
                   type="text"
@@ -181,7 +178,7 @@ export default function EdTechInquiryForm({
               </label>
             </div>
 
-            <label className="avien-contact__field">
+            <label className={styles.field}>
               Program or workshop
               <select name="interest" value={formState.interest} onChange={handleFormChange}>
                 {EDTECH_INQUIRY_OPTIONS.map((opt) => (
@@ -192,8 +189,10 @@ export default function EdTechInquiryForm({
               </select>
             </label>
 
-            <label className="avien-contact__field">
-              Questions or workshop requirements <span>*</span>
+            <label className={styles.field}>
+              <div>
+                Questions or workshop requirements <span>*</span>
+              </div>
               <textarea
                 name="message"
                 value={formState.message}
@@ -203,11 +202,10 @@ export default function EdTechInquiryForm({
               />
             </label>
 
-            <div className="avien-contact__form-submit">
+            <div className={styles.formFooter}>
               <p>We’ll only use these details to respond to your inquiry.</p>
-              <button type="submit" disabled={isSubmitting}>
-                {isSubmitting ? "Sending…" : "Send inquiry"}
-                <HiOutlineArrowRight aria-hidden="true" />
+              <button type="submit" className={styles.primaryBtn} disabled={isSubmitting}>
+                {isSubmitting ? "Sending…" : "Send inquiry →"}
               </button>
             </div>
           </form>

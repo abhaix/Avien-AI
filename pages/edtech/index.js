@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { HiOutlineArrowRight } from "react-icons/hi";
 import SeoHead from "@/components/common/SeoHead";
 import EdTechInquiryForm from "@/components/edtech/EdTechInquiryForm";
 import {
@@ -9,6 +8,7 @@ import {
   EDTECH_META,
   EDTECH_TRACKS,
 } from "@/lib/edtech-data";
+import styles from "@/styles/EdTech.module.scss";
 
 const description =
   "Avien AI EdTech offers live online training in machine learning, deep learning, LLMs, RAG and agentic AI, focused on building working projects.";
@@ -56,195 +56,172 @@ export default function EdTechOverviewPage() {
         ]}
       />
 
-      <main className="seo-landing seo-landing--edtech">
-        <div className="seo-landing__container">
-          <nav className="seo-landing__breadcrumb" aria-label="Breadcrumb">
+      <main className={styles.page}>
+        <div className={styles.container}>
+          <nav className={styles.breadcrumb} aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page">EdTech</span>
           </nav>
 
-          {/* Hero / What it is */}
-          <header className="seo-landing__hero">
-            <div className="seo-landing__hero-copy">
-              <p className="seo-landing__eyebrow">AVIEN AI EDTECH · LIVE ONLINE</p>
-              <h1>Live AI &amp; ML training built around working projects.</h1>
-              <p className="seo-landing__lead">{EDTECH_META.tagline}</p>
-              <div className="edtech-hero-actions">
-                <button
-                  type="button"
-                  className="seo-landing__button"
-                  onClick={scrollToInquiry}
-                >
-                  Apply or ask a question <span aria-hidden="true">↗</span>
-                </button>
-                <Link href="/edtech/training" className="edtech-secondary-link">
-                  College &amp; company workshops <HiOutlineArrowRight aria-hidden="true" />
-                </Link>
-              </div>
-              <p className="seo-landing__microcopy">
-                Format: {EDTECH_META.format} · Next batch: {EDTECH_META.nextBatch} · Fees:{" "}
-                {EDTECH_META.fees} · Certificate: {EDTECH_META.certificate}
-              </p>
+          {/* Hero */}
+          <header className={styles.hero}>
+            <p className={styles.eyebrow}>AVIEN AI EDTECH · COURSE CATALOGUE</p>
+            <h1>Live AI &amp; ML training built around working projects.</h1>
+            <p className={styles.lead}>{EDTECH_META.tagline}</p>
+            <div className={styles.heroActions}>
+              <button type="button" className={styles.primaryBtn} onClick={scrollToInquiry}>
+                Apply or ask a question →
+              </button>
+              <Link href="/edtech/training" className={styles.textLink}>
+                College &amp; company workshops →
+              </Link>
             </div>
-
-            <div className="seo-landing__visual" aria-hidden="true">
-              <div className="seo-landing__visual-top">
-                <span>CURRICULUM / 3 TRACKS</span>
-                <span className="seo-landing__live">
-                  <i /> LIVE ONLINE
-                </span>
-              </div>
-              <div className="edtech-visual-tracks">
-                {EDTECH_TRACKS.map((track) => (
-                  <div className="edtech-visual-track" key={track.id}>
-                    <div className="edtech-visual-track__head">
-                      <span>{track.code}</span>
-                      <span>{track.duration}</span>
-                    </div>
-                    <strong>{track.title}</strong>
-                    <p>{track.tools.join(" · ")}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="seo-landing__visual-caption">
-                <span>CONCEPTS</span>
-                <span>CODING</span>
-                <span>PROJECTS</span>
-                <span>WORKSHOPS</span>
-              </div>
-            </div>
+            <p className={styles.metaLine}>
+              Format: {EDTECH_META.format} · Next batch: {EDTECH_META.nextBatch} · Fees:{" "}
+              {EDTECH_META.fees} · Certificate: {EDTECH_META.certificate}
+            </p>
           </header>
 
-          {/* Who it's for */}
-          <section className="seo-landing__section" aria-labelledby="edtech-who-title">
-            <p className="seo-landing__section-kicker">WHO IT&apos;S FOR</p>
-            <h2 id="edtech-who-title">Designed for learners and engineering teams</h2>
-            <div className="edtech-audience-grid">
-              {EDTECH_AUDIENCE.map((item) => (
-                <article className="edtech-info-card" key={item.title}>
-                  <h3>{item.title}</h3>
-                  <p>{item.detail}</p>
-                </article>
-              ))}
+          {/* Who it's for & How learning works */}
+          <section className={styles.section} aria-labelledby="edtech-who-title">
+            <div className={styles.splitGrid}>
+              <div>
+                <p className={styles.eyebrow}>WHO IT&apos;S FOR</p>
+                <h2 id="edtech-who-title">Built for learners and teams</h2>
+                <ul className={styles.lineList}>
+                  {EDTECH_AUDIENCE.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}</strong>
+                      {item.detail}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <p className={styles.eyebrow}>HOW LEARNING WORKS</p>
+                <h2>Concepts, coding, then a project</h2>
+                <ol className={styles.lineList}>
+                  {EDTECH_LEARNING_STEPS.map((step, idx) => (
+                    <li key={step.title}>
+                      <strong>
+                        0{idx + 1}. {step.title}
+                      </strong>
+                      {step.detail}
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
           </section>
 
-          {/* Learning Path */}
-          <section className="seo-landing__section" aria-labelledby="edtech-path-title">
-            <p className="seo-landing__section-kicker">LEARNING PATH</p>
+          {/* Learning Path Diagram */}
+          <section className={styles.section} aria-labelledby="edtech-path-title">
+            <p className={styles.eyebrow}>LEARNING PATH</p>
             <h2 id="edtech-path-title">How the three tracks fit together</h2>
             <p>
-              Start with <strong>Machine Learning and Deep Learning</strong>, then continue to{" "}
-              <strong>Building and Fine-Tuning LLMs</strong> once you are comfortable with Python
-              and deep learning basics. <strong>RAG and Agentic AI</strong> can be taken separately
-              with Python basics.
+              Start with Machine Learning and Deep Learning, then move to Building and Fine-Tuning
+              LLMs. RAG and Agentic AI is a separate entry point if you already know Python basics.
             </p>
-            <div className="edtech-path-grid">
-              <div className="edtech-path-card">
-                <span className="edtech-path-card__step">CORE SEQUENCE · STEP 1 → STEP 2</span>
-                <p>
-                  <Link href="/edtech/machine-learning-deep-learning">
-                    Machine Learning and Deep Learning (8 weeks)
-                  </Link>{" "}
-                  →{" "}
-                  <Link href="/edtech/building-fine-tuning-llms">
-                    Building and Fine-Tuning LLMs (8 weeks)
+
+            <div className={styles.pathDiagram} role="region" aria-label="Curriculum learning path">
+              <div className={styles.pathGroup}>
+                <span className={styles.pathLabel}>Core Sequence (ML → LLMs)</span>
+                <div className={styles.pathChain}>
+                  <Link href={EDTECH_TRACKS[0].href} className={styles.pathNode}>
+                    <span>01 · 8 WEEKS</span>
+                    <strong>{EDTECH_TRACKS[0].title}</strong>
+                    <small>Python for data, ML, PyTorch, CNNs</small>
                   </Link>
-                </p>
+                  <div className={styles.pathArrow} aria-hidden="true">
+                    →
+                  </div>
+                  <Link href={EDTECH_TRACKS[1].href} className={styles.pathNode}>
+                    <span>02 · 8 WEEKS</span>
+                    <strong>{EDTECH_TRACKS[1].title}</strong>
+                    <small>Requires Python &amp; deep learning basics</small>
+                  </Link>
+                </div>
               </div>
-              <div className="edtech-path-card">
-                <span className="edtech-path-card__step">STANDALONE TRACK · PYTHON BASICS</span>
-                <p>
-                  <Link href="/edtech/rag-agentic-ai">RAG and Agentic AI (6 weeks)</Link> can be
-                  taken independently with Python basics.
-                </p>
+
+              <div className={styles.pathGroup}>
+                <span className={styles.pathLabel}>Separate Entry (Python basics)</span>
+                <Link href={EDTECH_TRACKS[2].href} className={styles.pathNode}>
+                  <span>03 · 6 WEEKS</span>
+                  <strong>{EDTECH_TRACKS[2].title}</strong>
+                  <small>Prompting, retrieval, reranking, LangChain &amp; LangGraph agents</small>
+                </Link>
               </div>
             </div>
           </section>
 
-          {/* Three Track Cards */}
-          <section className="seo-landing__section" aria-labelledby="edtech-tracks-title">
-            <p className="seo-landing__section-kicker">TRAINING TRACKS</p>
-            <h2 id="edtech-tracks-title">Explore each track in detail</h2>
-            <div className="seo-landing__grid edtech-tracks-grid">
-              {EDTECH_TRACKS.map((track) => (
-                <article className="edtech-track-card" key={track.id}>
-                  <div className="edtech-track-card__meta">
-                    <span>{track.code}</span>
-                    <span>
-                      {track.duration} · {track.format}
-                    </span>
+          {/* Numbered List of Tracks */}
+          <section className={styles.section} aria-labelledby="edtech-tracks-title">
+            <p className={styles.eyebrow}>COURSE INDEX</p>
+            <h2 id="edtech-tracks-title">Three live online tracks</h2>
+            <ol className={styles.trackList}>
+              {EDTECH_TRACKS.map((track, idx) => (
+                <li className={styles.trackRow} key={track.id}>
+                  <div className={styles.trackNum}>0{idx + 1}</div>
+                  <div className={styles.trackMain}>
+                    <h3>
+                      <Link href={track.href}>{track.title}</Link>
+                    </h3>
+                    <p>{track.overview}</p>
                   </div>
-                  <h3>{track.title}</h3>
-                  <p>{track.overview}</p>
-                  <div className="edtech-track-card__block">
-                    <span className="edtech-track-card__label">Tools</span>
-                    <div className="edtech-pill-list">
-                      {track.tools.map((tool) => (
-                        <span className="edtech-pill" key={tool}>
-                          {tool}
-                        </span>
-                      ))}
+                  <div className={styles.trackSpecs}>
+                    <div>
+                      <span>Duration</span>
+                      {track.duration} ({track.format})
+                    </div>
+                    <div>
+                      <span>Level</span>
+                      {track.level}
+                    </div>
+                    <div>
+                      <span>Tools</span>
+                      {track.tools.join(", ")}
                     </div>
                   </div>
-                  <div className="edtech-track-card__block">
-                    <span className="edtech-track-card__label">Projects</span>
-                    <ul className="edtech-track-card__projects">
-                      {track.projects.map((proj) => (
-                        <li key={proj}>{proj}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="edtech-track-card__footer">
-                    <Link href={track.href} className="edtech-inline-btn">
-                      View track syllabus <HiOutlineArrowRight aria-hidden="true" />
+                  <div className={styles.trackAction}>
+                    <Link href={track.href} className={styles.textLink}>
+                      View syllabus →
                     </Link>
                   </div>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          {/* How learning works */}
-          <section className="seo-landing__section" aria-labelledby="edtech-how-title">
-            <p className="seo-landing__section-kicker">HOW LEARNING WORKS</p>
-            <h2 id="edtech-how-title">Concepts, hands-on coding, then a project</h2>
-            <ol className="seo-landing__steps edtech-steps-three">
-              {EDTECH_LEARNING_STEPS.map((step) => (
-                <li key={step.title}>
-                  <strong>{step.title}:</strong> {step.detail}
                 </li>
               ))}
             </ol>
           </section>
 
-          {/* College & Company Training Callout */}
-          <section className="seo-landing__section" aria-labelledby="edtech-training-callout">
-            <p className="seo-landing__section-kicker">INSTITUTIONAL &amp; TEAM TRAINING</p>
+          {/* College & Company Training */}
+          <section className={styles.section} aria-labelledby="edtech-training-callout">
+            <p className={styles.eyebrow}>INSTITUTIONAL &amp; TEAM TRAINING</p>
             <h2 id="edtech-training-callout">Custom workshops for colleges and companies</h2>
             <p>
-              Looking to run a focused workshop for your department or engineering team on ML,
-              LLMs, or RAG &amp; Agentic AI?
+              We run custom live online workshops for academic departments and engineering teams on
+              Machine Learning &amp; Deep Learning, Building &amp; Fine-Tuning LLMs, and RAG &amp;
+              Agentic AI.
             </p>
-            <Link href="/edtech/training" className="seo-landing__button">
-              Explore college &amp; company training <span aria-hidden="true">↗</span>
-            </Link>
+            <div className={styles.heroActions}>
+              <Link href="/edtech/training" className={styles.textLink}>
+                See how to request a workshop →
+              </Link>
+            </div>
           </section>
 
           {/* FAQ */}
-          <section
-            className="seo-landing__section seo-landing__section--questions"
-            aria-labelledby="edtech-faq-title"
-          >
-            <p className="seo-landing__section-kicker">FREQUENTLY ASKED QUESTIONS</p>
+          <section className={styles.section} aria-labelledby="edtech-faq-title">
+            <p className={styles.eyebrow}>FREQUENTLY ASKED QUESTIONS</p>
             <h2 id="edtech-faq-title">Prerequisites, format, fees &amp; applying</h2>
-            {EDTECH_FAQS.map((faq) => (
-              <div key={faq.question}>
-                <h3>{faq.question}</h3>
-                <p>{faq.answer}</p>
-              </div>
-            ))}
+            <div className={styles.faqList}>
+              {EDTECH_FAQS.map((faq) => (
+                <div className={styles.faqItem} key={faq.question}>
+                  <h3>{faq.question}</h3>
+                  <p>{faq.answer}</p>
+                </div>
+              ))}
+            </div>
           </section>
 
           <EdTechInquiryForm />

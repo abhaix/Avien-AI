@@ -13,6 +13,7 @@ import ProcessSequence from "@/components/ProcessSequence";
 import WhoWeAre from "@/components/WhoWeAre";
 import LazySection from "@/components/common/LazySection";
 import { EDTECH_META, EDTECH_TRACKS } from "@/lib/edtech-data";
+import edtechStyles from "@/styles/EdTech.module.scss";
 
 const ShowCase = dynamic(() => import("@/components/ShowCase"), { ssr: false });
 
@@ -148,51 +149,61 @@ const Hero = ({ blogs = [] }) => {
         </div>
       </section>
 
-      <section className="edtech-home section gr" aria-labelledby="home-edtech-title">
+      <section className={edtechStyles.homeSection} aria-labelledby="home-edtech-title">
         <div className="container">
-          <div className="edtech-home__head">
+          <div className={edtechStyles.homeHead}>
             <div>
-              <p className="top-text">(Avien AI EdTech · {EDTECH_META.format})</p>
+              <p className={edtechStyles.eyebrow}>AVIEN AI EDTECH · {EDTECH_META.format.toUpperCase()}</p>
               <h2 id="home-edtech-title">Live AI &amp; Machine Learning training</h2>
               <p>{EDTECH_META.tagline}</p>
-              <p className="edtech-home__subnote">
+              <p className={edtechStyles.homeSubnote}>
                 For students, developers, working professionals, colleges, and company teams. Start
                 with ML &amp; DL then LLMs, or take RAG &amp; Agentic AI separately with Python
                 basics.
               </p>
             </div>
-            <div className="edtech-home__actions">
-              <Link href="/edtech" className="edtech-home__all-link">
-                EdTech overview ↗
+            <div className={edtechStyles.heroActions}>
+              <Link href="/edtech" className={edtechStyles.primaryBtn}>
+                EdTech overview →
               </Link>
-              <Link href="/edtech/training" className="edtech-home__all-link">
-                College &amp; company training ↗
+              <Link href="/edtech/training" className={edtechStyles.textLink}>
+                College &amp; company training →
               </Link>
             </div>
           </div>
-          <div className="edtech-home__grid">
-            {EDTECH_TRACKS.map((track) => (
-              <article className="edtech-home__card" key={track.id}>
-                <div className="edtech-home__meta">
-                  <span>{track.code}</span>
-                  <span>
-                    {track.duration} · {track.format}
-                  </span>
+
+          <ol className={edtechStyles.trackList}>
+            {EDTECH_TRACKS.map((track, idx) => (
+              <li className={edtechStyles.trackRow} key={track.id}>
+                <div className={edtechStyles.trackNum}>0{idx + 1}</div>
+                <div className={edtechStyles.trackMain}>
+                  <h3>
+                    <Link href={track.href}>{track.title}</Link>
+                  </h3>
+                  <p>{track.overview}</p>
                 </div>
-                <h3>{track.title}</h3>
-                <p>{track.overview}</p>
-                <p>
-                  <strong>Tools:</strong> {track.tools.join(", ")}
-                </p>
-                <p>
-                  <strong>Projects:</strong> {track.projects.join(", ")}
-                </p>
-                <Link href={track.href} className="edtech-home__card-link">
-                  View track details &amp; syllabus →
-                </Link>
-              </article>
+                <div className={edtechStyles.trackSpecs}>
+                  <div>
+                    <span>Duration</span>
+                    {track.duration} · {track.format}
+                  </div>
+                  <div>
+                    <span>Tools</span>
+                    {track.tools.join(", ")}
+                  </div>
+                  <div>
+                    <span>Projects</span>
+                    {track.projects.join(", ")}
+                  </div>
+                </div>
+                <div className={edtechStyles.trackAction}>
+                  <Link href={track.href} className={edtechStyles.textLink}>
+                    View track →
+                  </Link>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
