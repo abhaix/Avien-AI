@@ -203,14 +203,16 @@ const Agency = () => {
               <div className="founder-presence-row">
                 <div className="founder-stacked-avatars">
                   <img
-                    src="/images/t1.jpg"
+                    src="/images/t1.webp"
                     alt="Alexander Black"
                     className="avatar-img avatar-1"
+                    decoding="async"
                   />
                   <img
-                    src="/images/t2.jpg"
+                    src="/images/t2.webp"
                     alt="Anna Kovalenko"
                     className="avatar-img avatar-2"
+                    decoding="async"
                   />
                 </div>
                 <span className="founder-presence-note">
@@ -532,9 +534,11 @@ const Agency = () => {
             <div className="leader-open-item">
               <div className="leader-image-frame">
                 <img
-                  src="/images/abhay.avienai.jpeg"
+                  src="/images/abhay.avienai.webp"
                   alt="Abhay Patel"
                   className="leader-img"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <h3 className="leader-name">Abhay Patel</h3>
@@ -548,9 +552,11 @@ const Agency = () => {
             <div className="leader-open-item">
               <div className="leader-image-frame">
                 <img
-                  src="/images/sunny.avienai.jpeg"
+                  src="/images/sunny.avienai.webp"
                   alt="Sunny Patel"
                   className="leader-img"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <h3 className="leader-name">Sunny Patel</h3>
@@ -564,9 +570,11 @@ const Agency = () => {
             <div className="leader-open-item">
               <div className="leader-image-frame">
                 <img
-                  src="/images/het.avienai.jpeg"
+                  src="/images/het.avienai.webp"
                   alt="Het Parmar"
                   className="leader-img"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <h3 className="leader-name">Het Parmar</h3>

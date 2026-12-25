@@ -244,15 +244,107 @@ const SHOWCASE_PROJECTS = [
     accentColor: "#a855f7",
     tiltAngle: "4deg",
     prevName: "Startech",
+    nextName: "AGCS",
+  },
+  {
+    id: "agcs-consulting",
+    num: "11",
+    title: "Abhijeet Gopal Consulting",
+    displayName: "AGCS",
+    client: "Abhijeet Gopal Consulting Services",
+    year: "2026",
+    category: "Fintech & SaaS",
+    categorySlug: "fintech",
+    cover: "/images/agcs_cover.webp",
+    chip: "/images/cyber_chip_3.webp",
+    link: "https://www.abhijeetgopalconsultingservices.com/",
+    domain: "abhijeetgopalconsultingservices.com",
+    tagline: "Execution-Led Strategy & Operations Advisory Platform",
+    description:
+      "Executive consulting platform built for India-focused businesses, presenting operational transformation capabilities, methodology, leadership, and client engagement workflows.",
+    impact: "Executive Strategy & Advisory Hub",
+    stack: ["Next.js", "React", "Modern CSS", "Responsive UI"],
+    accentColor: "#38bdf8",
+    tiltAngle: "-5deg",
+    prevName: "Venture Corp",
+    nextName: "Aranya Seva",
+  },
+  {
+    id: "aranya-seva",
+    num: "12",
+    title: "Aranya Seva",
+    displayName: "Aranya Seva",
+    client: "Aranya Seva",
+    year: "2026",
+    category: "Industrial & Precision",
+    categorySlug: "industrial",
+    cover: "/images/aranyaseva_cover.webp",
+    chip: "/images/cyber_chip_4.webp",
+    link: "https://aranyaseva.com/",
+    domain: "aranyaseva.com",
+    tagline: "Science-Backed Sustainable Agriculture & Land Development",
+    description:
+      "End-to-end plantation and land development web platform integrating botanical data, proposal flows, and multi-crop estimator tools for farms, estates, and campuses.",
+    impact: "Plantation Proposals & Land Estimator",
+    stack: ["Next.js", "React", "Interactive Estimator", "Responsive UI"],
+    accentColor: "#10b981",
+    tiltAngle: "5deg",
+    prevName: "AGCS",
+    nextName: "FindMyConsole",
+  },
+  {
+    id: "findmyconsole",
+    num: "13",
+    title: "FindMyConsole",
+    displayName: "FindMyConsole",
+    client: "FindMyConsole",
+    year: "2026",
+    category: "Fintech & SaaS",
+    categorySlug: "fintech",
+    cover: "/images/findmyconsole_cover.webp",
+    chip: "/images/cyber_chip_1.webp",
+    link: "https://findmyconsole.vercel.app/",
+    domain: "findmyconsole.vercel.app",
+    tagline: "Real-Time Gaming Cafe & Rig Availability Platform",
+    description:
+      "Live gaming arena discovery platform featuring walk-in rig availability, RTX 40-series and PS5 hardware specs, owner portal controls, and instant session reservations.",
+    impact: "Live Arena Radar & Owner Portal",
+    stack: ["Next.js", "React", "Real-Time State", "Vercel"],
+    accentColor: "#06b6d4",
+    tiltAngle: "-4deg",
+    prevName: "Aranya Seva",
+    nextName: "Matcha Monk",
+  },
+  {
+    id: "matcha-monk",
+    num: "14",
+    title: "Matcha Monk",
+    displayName: "Matcha Monk",
+    client: "Matcha Monk",
+    year: "2026",
+    category: "Luxury E-Commerce",
+    categorySlug: "commerce",
+    cover: "/images/matchamonk_cover.webp",
+    chip: "/images/cyber_chip_3.webp",
+    link: "https://matcha-monk-ivory.vercel.app/",
+    domain: "matcha-monk-ivory.vercel.app",
+    tagline: "First-Harvest Ceremonial Japanese Matcha Storefront",
+    description:
+      "Editorial direct-to-consumer storefront for Kagoshima ceremonial matcha featuring product bundles, subscription options, preparation guides, and cart checkout.",
+    impact: "D2C Storefront & Subscriptions",
+    stack: ["Next.js", "React", "E-Commerce UI", "Vercel"],
+    accentColor: "#22c55e",
+    tiltAngle: "4deg",
+    prevName: "FindMyConsole",
     nextName: "Khodiyar",
   },
 ];
 
 const CATEGORIES = [
-  { label: "All Works", slug: "all", count: 10 },
-  { label: "Industrial & Precision", slug: "industrial", count: 2 },
-  { label: "Fintech & SaaS", slug: "fintech", count: 3 },
-  { label: "Luxury Commerce", slug: "commerce", count: 2 },
+  { label: "All Works", slug: "all", count: 14 },
+  { label: "Industrial & Precision", slug: "industrial", count: 3 },
+  { label: "Fintech & SaaS", slug: "fintech", count: 5 },
+  { label: "Luxury Commerce", slug: "commerce", count: 3 },
   { label: "Athletics & Education", slug: "health", count: 3 },
 ];
 
@@ -271,12 +363,18 @@ const ShowCase = () => {
     [activeCategory]
   );
 
-  // Track active card while scrolling (rAF-throttled)
+  // Track active card while scrolling (Lenis + native fallback)
   useEffect(() => {
     let rafId = 0;
-    const handleScroll = () => {
+    let boundLenis = null;
+
+    const handleScroll = (scrollOverride) => {
       rafId = 0;
-      const scrollPos = window.scrollY + window.innerHeight * 0.4;
+      const baseScroll =
+        typeof scrollOverride === "number"
+          ? scrollOverride
+          : window.__lenis?.scroll ?? window.scrollY;
+      const scrollPos = baseScroll + window.innerHeight * 0.4;
       for (let i = filteredProjects.length - 1; i >= 0; i--) {
         const item = filteredProjects[i];
         const el = cardRefs.current[item.id];
@@ -288,12 +386,29 @@ const ShowCase = () => {
     };
 
     const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(handleScroll);
+      if (!rafId) rafId = window.requestAnimationFrame(() => handleScroll());
     };
 
+    const onLenisScroll = ({ scroll }) => {
+      handleScroll(scroll);
+    };
+
+    const attachLenis = () => {
+      const lenis = window.__lenis;
+      if (lenis && lenis !== boundLenis) {
+        if (boundLenis) boundLenis.off("scroll", onLenisScroll);
+        boundLenis = lenis;
+        boundLenis.on("scroll", onLenisScroll);
+      }
+    };
+
+    attachLenis();
+    window.addEventListener("lenis-ready", attachLenis);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
+      window.removeEventListener("lenis-ready", attachLenis);
       window.removeEventListener("scroll", onScroll);
+      if (boundLenis) boundLenis.off("scroll", onLenisScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [filteredProjects]);
@@ -356,7 +471,11 @@ const ShowCase = () => {
                   key={cat.slug}
                   onClick={() => {
                     setActiveCategory(cat.slug);
-                    window.scrollTo({ top: 350, behavior: "smooth" });
+                    if (typeof window !== "undefined" && window.__lenis) {
+                      window.__lenis.scrollTo(350);
+                    } else {
+                      window.scrollTo({ top: 350, behavior: "smooth" });
+                    }
                   }}
                   className={`category-nav-btn ${isActive ? "active" : ""}`}
                 >
@@ -539,38 +658,6 @@ const ShowCase = () => {
                       </a>
                     </div>
                   </div>
-
-                  {/* Floating 3D Cyber Keychain / Chip Token (Images 1, 3, 4) */}
-                  <motion.div
-                    className="floating-cyber-keychain-token"
-                    animate={{
-                      y: [-10, 10, -10],
-                      rotate: [-4, 4, -4],
-                    }}
-                    transition={{
-                      duration: 5,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                  >
-                    <div
-                      className="token-metallic-capsule"
-                      style={{
-                        borderColor: `${project.accentColor}66`,
-                        boxShadow: `0 20px 40px -10px ${project.accentColor}44`,
-                      }}
-                    >
-                      <img
-                        src={project.chip}
-                        alt="Cyber Chip Token"
-                        className="token-chip-image"
-                      />
-                      <div className="token-meta">
-                        <span className="token-tag">AVIEN AI // ASSET</span>
-                        <span className="token-serial">{project.num}</span>
-                      </div>
-                    </div>
-                  </motion.div>
                 </div>
               </div>
 

@@ -16,6 +16,14 @@ export default function SplashScreen({ onComplete }) {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
+    try {
+      if (window.sessionStorage.getItem("avien_splash_seen") === "1") {
+        setIsMounted(false);
+        if (onComplete) onComplete();
+        return;
+      }
+    } catch {}
+
     // Lock page scrolling while splash screen is active
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -62,6 +70,9 @@ export default function SplashScreen({ onComplete }) {
 
         // Brief hold at 100% before smooth cinematic fadeout
         setTimeout(() => {
+          try {
+            window.sessionStorage.setItem("avien_splash_seen", "1");
+          } catch {}
           setIsExiting(true);
           document.body.style.overflow = originalOverflow;
           if (onComplete) onComplete();
@@ -160,7 +171,7 @@ export default function SplashScreen({ onComplete }) {
         <div className="splash-logo-symbol">
           <div className="splash-symbol-ring" />
           <img
-            src="/images/logo_symbol.png"
+            src="/images/logo_symbol.webp"
             alt="Avien AI Logo"
             className="splash-symbol-img"
           />

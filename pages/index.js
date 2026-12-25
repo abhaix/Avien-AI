@@ -1,5 +1,6 @@
 import Head from "next/head"
 import { Hero } from "@/sections"
+import SplashScreen from "@/components/SplashScreen"
 import SeoHead from "@/components/common/SeoHead"
 import fs from "fs/promises"
 import path from "path"
@@ -51,6 +52,7 @@ export default function Home({ blogs }) {
           fetchPriority="high"
         />
       </Head>
+      <SplashScreen />
       <Hero blogs={blogs} />
     </>
   )

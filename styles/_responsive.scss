@@ -94,12 +94,11 @@ body {
       bottom: 2rem !important;
 
       &__inner {
-        min-height: 320px;
+        min-height: 220px;
       }
 
       &__visual {
-        height: 200px;
-        min-height: 200px;
+        aspect-ratio: 16 / 9;
       }
 
       &__content {
@@ -565,7 +564,8 @@ body {
       max-width: none !important;
 
       &__visual {
-        height: 180px;
+        height: auto;
+        aspect-ratio: 16 / 9;
       }
     }
   }
