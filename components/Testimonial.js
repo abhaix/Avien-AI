@@ -5,40 +5,47 @@ import React, { useEffect, useRef, useState } from "react";
 const TESTIMONIALS = [
   {
     id: "01",
-    logoText: "Circle®",
+    logoText: "Startech Engineers",
     quote:
-      "Working with Avien AI™ felt like having an internal team rather than an external agency. They were proactive, detail-oriented, and genuinely invested in the outcome.",
-    authorName: "John Doe",
-    authorTitle: "Head of design at Circle®",
-    avatar: "/images/t1.webp",
+      "Delivered a B2B industrial showcase detailing CNC tolerances, precision manufacturing machinery, ISO standards, and quotation inquiry workflows.",
+    authorName: "Startech Engineers",
+    domain: "startechengineers.vercel.app",
+    role: "Industrial & Precision",
+    url: "https://startechengineers.vercel.app/",
+    avatar: "/images/startechengineers_cover.webp",
   },
   {
     id: "02",
-    logoText: "Radius®",
+    logoText: "The Cheese Atelier",
     quote:
-      "We didn’t just get a website — we got a solid digital foundation. Avien AI™ is the kind of partner you want when building something meant to last.",
-    authorName: "Amantha Doe",
-    authorTitle: "Founder of Radius®",
-    avatar: "/images/t2.webp",
+      "Built a luxury digital storefront for artisanal gourmet collections featuring sensory storytelling, product lookbooks, and streamlined checkout.",
+    authorName: "The Cheese Atelier",
+    domain: "thecheeseatelier.com",
+    role: "Luxury E-Commerce",
+    url: "https://thecheeseatelier.com/",
+    avatar: "/images/thecheeseatelier.webp",
   },
   {
     id: "03",
-    logoText: "Light Studio®",
+    logoText: "Aranya Seva",
     quote:
-      "Their ability to listen, challenge assumptions, and translate complex ideas into a clean, intuitive digital system.",
-    authorName: "Max Trump",
-    authorTitle: "Founder of Light Studio®",
-    avatar: "/images/t3.webp",
-    coverImg: "/images/t3.webp",
+      "Engineered a science-backed plantation and land development web platform integrating botanical data, interactive crop estimation, and proposal flows.",
+    authorName: "Aranya Seva",
+    domain: "aranyaseva.com",
+    role: "Sustainable Agriculture",
+    url: "https://aranyaseva.com/",
+    avatar: "/images/aranyaseva_cover.webp",
   },
   {
     id: "04",
-    logoText: "LogoIpsum®",
+    logoText: "AGCS",
     quote:
-      "What stood out with Avien AI™ was the balance between design quality and technical execution. Everything was thoughtful, scalable, and built with long term use in mind.",
-    authorName: "Camila Verga",
-    authorTitle: "Head of design at LogoIpsum®",
-    avatar: "/images/t4.webp",
+      "Created an executive strategy and operations advisory platform presenting transformation capabilities, methodology, leadership, and client engagement.",
+    authorName: "Abhijeet Gopal Consulting",
+    domain: "abhijeetgopalconsultingservices.com",
+    role: "Strategy Advisory",
+    url: "https://www.abhijeetgopalconsultingservices.com/",
+    avatar: "/images/agcs_cover.webp",
   },
 ];
 
@@ -223,7 +230,7 @@ export default function Testimonial() {
         <div className="testimonials-width">
           {/* Left Column: Tag Label */}
           <div className="testimonials-left-label">
-            <span className="testimonials-pill-tag">(Testimonials)</span>
+            <span className="testimonials-pill-tag">(Client Work)</span>
           </div>
 
           {/* Center Column: Note Page Notebook Deck */}
@@ -257,11 +264,31 @@ export default function Testimonial() {
                   <img
                     src={TESTIMONIALS[0].avatar}
                     alt={TESTIMONIALS[0].authorName}
+                    loading="lazy"
+                    decoding="async"
                     className="author-circle"
                   />
                   <div>
                     <p className="top-text author-name">{TESTIMONIALS[0].authorName}</p>
-                    <p className="top-text sml">{TESTIMONIALS[0].authorTitle}</p>
+                    <p className="top-text sml" style={{ marginBottom: "2px" }}>
+                      {TESTIMONIALS[0].role}
+                    </p>
+                    <a
+                      href={TESTIMONIALS[0].url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="top-text sml"
+                      style={{
+                        color: "#76d9ff",
+                        textDecoration: "underline",
+                        textUnderlineOffset: "3px",
+                        display: "inline-block",
+                        letterSpacing: "0.04em",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      Visit website ↗
+                    </a>
                   </div>
                 </div>
               </div>
@@ -296,11 +323,31 @@ export default function Testimonial() {
                   <img
                     src={TESTIMONIALS[1].avatar}
                     alt={TESTIMONIALS[1].authorName}
+                    loading="lazy"
+                    decoding="async"
                     className="author-circle"
                   />
                   <div>
                     <p className="top-text author-name">{TESTIMONIALS[1].authorName}</p>
-                    <p className="top-text sml">{TESTIMONIALS[1].authorTitle}</p>
+                    <p className="top-text sml" style={{ marginBottom: "2px" }}>
+                      {TESTIMONIALS[1].role}
+                    </p>
+                    <a
+                      href={TESTIMONIALS[1].url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="top-text sml"
+                      style={{
+                        color: "#76d9ff",
+                        textDecoration: "underline",
+                        textUnderlineOffset: "3px",
+                        display: "inline-block",
+                        letterSpacing: "0.04em",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      Visit website ↗
+                    </a>
                   </div>
                 </div>
               </div>
@@ -336,18 +383,47 @@ export default function Testimonial() {
                   <img
                     src={TESTIMONIALS[2].avatar}
                     alt={TESTIMONIALS[2].authorName}
+                    loading="lazy"
+                    decoding="async"
                     className="author-circle"
                   />
                   <div>
                     <p className="top-text author-name light-text">{TESTIMONIALS[2].authorName}</p>
-                    <p className="top-text sml light-sub">{TESTIMONIALS[2].authorTitle}</p>
+                    <p className="top-text sml light-sub" style={{ marginBottom: "2px" }}>
+                      {TESTIMONIALS[2].role}
+                    </p>
+                    <a
+                      href={TESTIMONIALS[2].url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="top-text sml"
+                      style={{
+                        color: "#76d9ff",
+                        textDecoration: "underline",
+                        textUnderlineOffset: "3px",
+                        display: "inline-block",
+                        letterSpacing: "0.04em",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      Visit website ↗
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Card 4 (Final Card) */}
-            <div className="testimonials-card _04" style={{ zIndex: 1, opacity: 1 }}>
+            {/* Card 4 (Final Card - AGCS Portrait) */}
+            <div
+              className="testimonials-card _04 drk-card"
+              style={{
+                zIndex: 1,
+                opacity: 1,
+                backgroundImage: 'url("/images/agcs_card_bg.webp")',
+                backgroundSize: "cover",
+                backgroundPosition: "center top",
+              }}
+            >
               {/* Note Binder Holes & Tear Seam */}
               <div className="note-binder-holes">
                 {[...Array(8)].map((_, i) => (
@@ -357,9 +433,10 @@ export default function Testimonial() {
               <div className="note-tear-seam" />
               <div className="note-ruling-overlay" />
 
+              <div className="card-dark-overlay" />
               <div className="flex-btw make-flx" style={{ zIndex: 2 }}>
-                <span className="logo-text-brand">{TESTIMONIALS[3].logoText}</span>
-                <div className="start-flex">
+                <span className="logo-text-brand light">{TESTIMONIALS[3].logoText}</span>
+                <div className="start-flex invert">
                   <div className="circle-divider act"></div>
                   <div className="circle-divider act"></div>
                   <div className="circle-divider act"></div>
@@ -368,18 +445,38 @@ export default function Testimonial() {
               </div>
 
               <div className="card-testi" style={{ zIndex: 2 }}>
-                <div className="top-text for-tst">
+                <div className="top-text for-tst light-text">
                   “{TESTIMONIALS[3].quote}”
                 </div>
                 <div className="card-author">
                   <img
                     src={TESTIMONIALS[3].avatar}
                     alt={TESTIMONIALS[3].authorName}
+                    loading="lazy"
+                    decoding="async"
                     className="author-circle"
                   />
                   <div>
-                    <p className="top-text author-name">{TESTIMONIALS[3].authorName}</p>
-                    <p className="top-text sml">{TESTIMONIALS[3].authorTitle}</p>
+                    <p className="top-text author-name light-text">{TESTIMONIALS[3].authorName}</p>
+                    <p className="top-text sml light-sub" style={{ marginBottom: "2px" }}>
+                      {TESTIMONIALS[3].role}
+                    </p>
+                    <a
+                      href={TESTIMONIALS[3].url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="top-text sml"
+                      style={{
+                        color: "#76d9ff",
+                        textDecoration: "underline",
+                        textUnderlineOffset: "3px",
+                        display: "inline-block",
+                        letterSpacing: "0.04em",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      Visit website ↗
+                    </a>
                   </div>
                 </div>
               </div>
